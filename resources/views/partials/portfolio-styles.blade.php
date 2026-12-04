@@ -36,17 +36,17 @@
         .work-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; }
         .work-heading .section-header { margin-bottom: 0; }
         .work-heading .service-action { margin: 0 0 -.4rem auto; flex-shrink: 0; }
-        .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 2rem clamp(1rem, 2.5vw, 2.25rem); }
+        .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1.75rem clamp(1rem, 2vw, 1.75rem); }
         .work-tile { min-width: 0; border-bottom: 1px solid #dbe8f8; }
         .work-tile-link { display: block; height: 100%; padding-bottom: 1.25rem; border-radius: 1.25rem 1.25rem 0 0; }
-        .work-media { aspect-ratio: 1.55; overflow: hidden; border-radius: 1.25rem; background: #eef0f3; }
+        .work-media { aspect-ratio: 1.55; overflow: hidden; border-radius: 1rem; background: #eef0f3; }
         .work-media .project-preview-image { transition: transform .35s ease; }
-        .work-caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; }
-        .work-caption h3 { color: #142746; font-size: clamp(1.35rem, 2.1vw, 1.8rem); font-weight: 750; line-height: 1.12; overflow-wrap: anywhere; }
+        .work-caption { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-top: .85rem; }
+        .work-caption h3 { color: #142746; font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
         .work-industry { font-size: .82rem; color: #2454a5; font-weight: 700; margin-bottom: .3rem; }
-        .work-arrow { display: grid; place-items: center; flex: 0 0 2.75rem; height: 2.75rem; border: 1px solid #dbe8f8; border-radius: 50%; color: #2454a5; font-size: 1.25rem; }
+        .work-arrow { display: grid; place-items: center; flex: 0 0 2.25rem; height: 2.25rem; border: 1px solid #dbe8f8; border-radius: 50%; color: #2454a5; font-size: 1.05rem; }
         .work-tile-link:is(:hover, :focus-visible) .work-arrow { background: #2454a5; color: #fff; }
-        .work-description, .work-proof { margin-top: .65rem; color: #475569; overflow-wrap: anywhere; }
+        .work-description, .work-proof { margin-top: .5rem; color: #475569; font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
         .work-proof { width: fit-content; padding: .3rem .65rem; background: #eaf3ff; color: #193d7f; border-radius: .5rem; font-size: .86rem; font-weight: 700; }
         @media (hover: hover) and (prefers-reduced-motion: no-preference) {
             .work-tile-link:hover .project-preview-image { transform: scale(1.035); }

@@ -19,26 +19,28 @@
     }
     .work-detail a:focus-visible { outline: 3px solid #2454a5; outline-offset: 4px; }
     .case-wrap { width: min(calc(100% - clamp(2rem, 8vw, 7rem)), 74rem); margin-inline: auto; }
-    .case-hero { background: #f1f7ff; border-bottom: 1px solid #dbe8f8; padding: clamp(1.5rem, 5vw, 4rem) 0; }
+    .case-hero { background: #f1f7ff; border-bottom: 1px solid #dbe8f8; padding: clamp(1.25rem, 3.5vw, 2.5rem) 0 clamp(1.75rem, 4vw, 3rem); }
     .case-back { display: inline-flex; align-items: center; min-height: 44px; gap: .55rem; color: #2454a5; font-weight: 700; }
     .case-back:hover { text-decoration: underline; text-underline-offset: .2em; }
-    .case-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, .4fr); align-items: end; gap: 1.5rem 3rem; margin-top: 1.5rem; }
-    .case-intro:not(:has(.case-meta)) { grid-template-columns: 1fr; }
-    .case-title { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 700; max-width: 18ch; }
-    .case-subtitle { max-width: 60ch; margin-top: .9rem; color: #475569; font-size: clamp(1.05rem, 2vw, 1.3rem); }
-    .case-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
-    .case-meta > div { padding-top: .55rem; border-top: 1px solid #ccddf2; }
-    .case-meta dt { color: #526071; font-size: .82rem; }
-    .case-meta dd { font-weight: 700; margin: .1rem 0 0; }
-    .case-media { margin-top: clamp(1.5rem, 4vw, 2.6rem); padding: clamp(.45rem, 1.3vw, .85rem); background: #dbeaff; border-radius: clamp(1rem, 3vw, 1.75rem); }
-    .case-media > * { border-radius: clamp(.65rem, 2vw, 1.1rem); }
-    .case-media .project-preview-image { height: auto; max-height: 70vh; object-fit: contain; background: #eaf3ff; }
-    .case-media .project-preview-empty { min-height: clamp(10rem, 23vw, 17rem); }
+    .case-top { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 1.75rem 3rem; margin-top: 1rem; }
+    .case-title { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 700; max-width: 22ch; }
+    .case-subtitle { max-width: 52ch; margin-top: .85rem; color: #475569; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.6; }
+    .case-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem; margin-top: 1.5rem; max-width: 26rem; }
+    .case-meta > div { padding-top: .5rem; border-top: 1px solid #ccddf2; }
+    .case-meta dt { color: #526071; font-size: .78rem; }
+    .case-meta dd { font-size: .95rem; font-weight: 700; margin: .1rem 0 0; }
+    .case-media { padding: clamp(.35rem, 1vw, .6rem); background: #dbeaff; border-radius: clamp(.9rem, 2vw, 1.4rem); }
+    .case-media > * { border-radius: clamp(.6rem, 1.5vw, .95rem); }
+    .case-media .project-preview-image { height: auto; aspect-ratio: 1.55; object-fit: cover; background: #eaf3ff; }
+    .case-media .project-preview-empty { aspect-ratio: 1.55; min-height: 0; }
     .case-media:has(.project-preview-image[hidden]), .case-media:not(:has(img)) { background: #e5e7eb; }
-    .case-body { display: grid; gap: clamp(2.4rem, 6vw, 5rem); padding-block: clamp(2.5rem, 7vw, 6rem); }
+    @media (min-width: 62rem) {
+        .case-top { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+    }
+    .case-body { display: grid; gap: clamp(2rem, 5vw, 3.5rem); padding-block: clamp(2rem, 5vw, 4rem); }
     .case-section { display: grid; grid-template-columns: minmax(0, .44fr) minmax(0, 1fr); gap: 1rem 2.5rem; padding-top: 1.5rem; border-top: 1px solid #dbe8f8; }
-    .work-detail h2 { font-size: clamp(1.7rem, 4vw, 2.65rem); font-weight: 700; }
-    .case-copy { color: #475569; font-size: 1.06rem; line-height: 1.75; white-space: pre-line; }
+    .work-detail h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; }
+    .case-copy { color: #475569; font-size: 1rem; line-height: 1.7; white-space: pre-line; max-width: 62ch; }
     .case-evidence h2 { margin-bottom: 1.25rem; }
     .case-evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
     .case-evidence h3 { font: 700 1.08rem/1.4 Poppins, sans-serif; }
@@ -62,7 +64,7 @@
     @media (max-width: 768px) {
         .header-content { height: 4rem; }
         .work-detail { padding-top: 4rem; }
-        .case-intro, .case-section { grid-template-columns: 1fr; }
+        .case-section { grid-template-columns: 1fr; }
         .case-cta { flex-direction: column; align-items: start; }
     }
 </style>
@@ -73,30 +75,30 @@
     <section class="case-hero">
         <div class="case-wrap">
             <a class="case-back" href="{{ route('landing') }}#work"><span aria-hidden="true">←</span> Kembali ke portofolio</a>
-            <div class="case-intro">
-                <div>
+            @php
+                $metadata = array_filter(
+                    ['client' => 'Klien', 'industry' => 'Industri', 'year' => 'Tahun', 'duration' => 'Durasi'],
+                    fn ($field) => filled($project[$field]),
+                    ARRAY_FILTER_USE_KEY
+                );
+            @endphp
+            <div class="case-top">
+                <div class="case-head">
                     <h1 class="case-title">{{ $project['title'] }}</h1>
                     @if ($project['subtitle'])
                         <p class="case-subtitle">{{ $project['subtitle'] }}</p>
                     @endif
+                    @if ($metadata)
+                        <dl class="case-meta">
+                            @foreach ($metadata as $field => $label)
+                                <div><dt>{{ $label }}</dt><dd>{{ $project[$field] }}</dd></div>
+                            @endforeach
+                        </dl>
+                    @endif
                 </div>
-                @php
-                    $metadata = array_filter(
-                        ['client' => 'Klien', 'industry' => 'Industri', 'year' => 'Tahun', 'duration' => 'Durasi'],
-                        fn ($field) => filled($project[$field]),
-                        ARRAY_FILTER_USE_KEY
-                    );
-                @endphp
-                @if ($metadata)
-                    <dl class="case-meta">
-                        @foreach ($metadata as $field => $label)
-                            <div><dt>{{ $label }}</dt><dd>{{ $project[$field] }}</dd></div>
-                        @endforeach
-                    </dl>
-                @endif
-            </div>
-            <div class="case-media">
-                @include('partials.project-preview', ['image' => $project['image'], 'title' => $project['title'], 'loading' => 'eager'])
+                <div class="case-media">
+                    @include('partials.project-preview', ['image' => $project['image'], 'title' => $project['title'], 'loading' => 'eager'])
+                </div>
             </div>
         </div>
     </section>
