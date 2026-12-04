@@ -413,6 +413,8 @@
 
     <a href="#content" class="sr-only">Skip to content</a>
 
+    @hasSection('hide_header')
+    @else
     <header id="header">
         <div class="container">
             <div class="header-content">
@@ -433,6 +435,7 @@
             </div>
         </div>
     </header>
+    @endif
 
     @yield('content')
     @include('partials.floating-whatsapp', ['whatsappContext' => isset($project) ? ['context' => 'mobile_floating_work', 'project_id' => $project['id'], 'project_title' => $project['title']] : ['context' => 'mobile_floating']])

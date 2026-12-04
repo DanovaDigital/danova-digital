@@ -43,11 +43,12 @@
         .work-media .project-preview-image { transition: transform .35s ease; }
         .work-caption { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-top: .85rem; }
         .work-caption h3 { color: #142746; font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
-        .work-industry { font-size: .82rem; color: #2454a5; font-weight: 700; margin-bottom: .3rem; }
+        .work-industry { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: .78rem; color: #2454a5; font-weight: 700; margin-bottom: .3rem; }
         .work-arrow { display: grid; place-items: center; flex: 0 0 2.25rem; height: 2.25rem; border: 1px solid #dbe8f8; border-radius: 50%; color: #2454a5; font-size: 1.05rem; }
         .work-tile-link:is(:hover, :focus-visible) .work-arrow { background: #2454a5; color: #fff; }
         .work-description, .work-proof { margin-top: .5rem; color: #475569; font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
-        .work-proof { width: fit-content; padding: .3rem .65rem; background: #eaf3ff; color: #193d7f; border-radius: .5rem; font-size: .86rem; font-weight: 700; }
+        .work-description { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .work-proof { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; width: fit-content; max-width: 100%; padding: .3rem .65rem; background: #eaf3ff; color: #193d7f; border-radius: .5rem; font-size: .86rem; font-weight: 700; }
         @media (hover: hover) and (prefers-reduced-motion: no-preference) {
             .work-tile-link:hover .project-preview-image { transform: scale(1.035); }
         }

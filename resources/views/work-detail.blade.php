@@ -3,14 +3,14 @@
 @section('title'){{ $project['title'] }} · Danova @endsection
 @section('description'){{ $project['subtitle'] ?: $project['title'] }} · Portofolio Danova @endsection
 
+@section('hide_header', '1')
+
 @section('styles')
 <style>
     @include('partials.portfolio-styles')
 
     :root { --primary: #2454a5; }
-    .header-content { height: 4.75rem; }
-    #header.scrolled { box-shadow: 0 4px 16px rgb(20 39 70 / .06); }
-    .work-detail { padding-top: 4.75rem; color: #142746; overflow-wrap: anywhere; }
+    .work-detail { color: #142746; overflow-wrap: anywhere; }
     .work-detail h1, .work-detail h2 {
         font-family: 'Poppins', sans-serif;
         line-height: 1.06;
@@ -19,11 +19,13 @@
     }
     .work-detail a:focus-visible { outline: 3px solid #2454a5; outline-offset: 4px; }
     .case-wrap { width: min(calc(100% - clamp(2rem, 8vw, 7rem)), 74rem); margin-inline: auto; }
-    .case-hero { background: #f1f7ff; border-bottom: 1px solid #dbe8f8; padding: clamp(1.25rem, 3.5vw, 2.5rem) 0 clamp(1.75rem, 4vw, 3rem); }
-    .case-back { display: inline-flex; align-items: center; min-height: 44px; gap: .55rem; color: #2454a5; font-weight: 700; }
-    .case-back:hover { text-decoration: underline; text-underline-offset: .2em; }
-    .case-top { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 1.75rem 3rem; margin-top: 1rem; }
-    .case-title { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 700; max-width: 22ch; }
+    .case-hero { background: #f1f7ff; border-bottom: 1px solid #dbe8f8; padding: clamp(1.5rem, 4vw, 3rem) 0; }
+    .case-bar { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / .92); backdrop-filter: blur(8px); border-bottom: 1px solid #dbe8f8; }
+    .case-bar .case-wrap { display: flex; align-items: center; min-height: 3.5rem; }
+    .case-back { text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; gap: .5rem; padding: .35rem .9rem .35rem .75rem; border: 1px solid #cfe0f6; border-radius: 999px; background: #f1f7ff; color: #2454a5; font-size: .92rem; font-weight: 700; }
+    .case-back:hover { background: #e2eeff; }
+    .case-top { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 1.75rem 3rem; }
+    .case-title { font-size: clamp(1.75rem, 3.2vw, 2.6rem); font-weight: 700; max-width: 22ch; }
     .case-subtitle { max-width: 52ch; margin-top: .85rem; color: #475569; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.6; }
     .case-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem; margin-top: 1.5rem; max-width: 26rem; }
     .case-meta > div { padding-top: .5rem; border-top: 1px solid #ccddf2; }
@@ -46,7 +48,8 @@
     .case-evidence h3 { font: 700 1.08rem/1.4 Poppins, sans-serif; }
     .case-results { background: #eaf3ff; border-radius: 1.25rem; padding: clamp(1.25rem, 4vw, 2.5rem); color: #193d7f; }
     .case-results ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1.25rem; margin-top: 1.3rem; list-style: none; }
-    .case-results li { border-top: 1px solid #bed5f2; padding-top: .75rem; color: #234577; font-weight: 600; }
+    .case-results li { border-top: 1px solid #bed5f2; padding-top: .75rem; color: #234577; font-weight: 600; line-height: 1.45; }
+    .case-results .case-result-text { font-size: 1rem; font-weight: 600; }
     .case-results strong { display: block; color: #193d7f; font: 700 clamp(1.4rem, 3vw, 2.25rem)/1.15 'Poppins', sans-serif; }
     .case-features { list-style: none; color: #475569; }
     .case-features li { padding: .65rem 0; border-bottom: 1px solid #dbe8f8; }
@@ -62,8 +65,6 @@
     .case-cta a { flex-shrink: 0; display: inline-grid; place-items: center; min-height: 48px; padding: .65rem 1.15rem; border-radius: .75rem; background: #2454a5; color: #fff; font-weight: 700; }
     .case-cta a:hover { background: #193d7f; }
     @media (max-width: 768px) {
-        .header-content { height: 4rem; }
-        .work-detail { padding-top: 4rem; }
         .case-section { grid-template-columns: 1fr; }
         .case-cta { flex-direction: column; align-items: start; }
     }
@@ -72,9 +73,14 @@
 
 @section('content')
 <main id="content" class="work-detail">
+    <div class="case-bar">
+        <div class="case-wrap">
+            <a class="case-back" href="{{ route('landing') }}#work"><span aria-hidden="true">←</span> Kembali</a>
+        </div>
+    </div>
+
     <section class="case-hero">
         <div class="case-wrap">
-            <a class="case-back" href="{{ route('landing') }}#work"><span aria-hidden="true">←</span> Kembali ke portofolio</a>
             @php
                 $metadata = array_filter(
                     ['client' => 'Klien', 'industry' => 'Industri', 'year' => 'Tahun', 'duration' => 'Durasi'],
@@ -118,7 +124,7 @@
                                             @if (filled($result['metric'] ?? null))<strong>{{ $result['metric'] }}</strong>@endif
                                             {{ $result['label'] ?? '' }}
                                         @else
-                                            <strong>{{ $result }}</strong>
+                                            <span class="case-result-text">{{ $result }}</span>
                                         @endif
                                     </li>
                                 @endforeach
