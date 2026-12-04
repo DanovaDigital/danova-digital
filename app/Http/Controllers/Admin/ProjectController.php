@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class ProjectController extends Controller
 {
@@ -23,53 +24,9 @@ class ProjectController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'sort_order' => ['nullable', 'integer'],
-            'is_published' => ['nullable', 'boolean'],
-            'slug' => ['required', 'string', 'max:255', 'unique:projects,slug'],
-            'title' => ['required', 'string', 'max:255'],
-            'subtitle' => ['nullable', 'string', 'max:255'],
-            'client' => ['nullable', 'string', 'max:255'],
-            'industry' => ['nullable', 'string', 'max:255'],
-            'year' => ['nullable', 'string', 'max:255'],
-            'duration' => ['nullable', 'string', 'max:255'],
-            'hero_image' => ['nullable', 'file', 'image', 'max:10240'],
-            'hero_image_url' => ['nullable', 'string'],
-            'challenge' => ['nullable', 'string'],
-            'solution' => ['nullable', 'string'],
-            'results_json' => ['nullable', 'string'],
-            'features_json' => ['nullable', 'string'],
-            'tech_json' => ['nullable', 'string'],
-            'testimonial_json' => ['nullable', 'string'],
-        ]);
+        $data = $request->validate($this->rules());
 
-        // Handle hero image upload
-        $heroImagePath = null;
-        if ($request->hasFile('hero_image')) {
-            $file = $request->file('hero_image');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $heroImagePath = $file->storeAs('images/projects', $filename, 'public');
-        }
-
-        Project::create([
-            'sort_order' => (int) ($data['sort_order'] ?? 0),
-            'is_published' => (bool) ($data['is_published'] ?? false),
-            'slug' => $data['slug'],
-            'hero_image' => $heroImagePath,
-            'title' => $data['title'],
-            'subtitle' => $data['subtitle'] ?? null,
-            'client' => $data['client'] ?? null,
-            'industry' => $data['industry'] ?? null,
-            'year' => $data['year'] ?? null,
-            'duration' => $data['duration'] ?? null,
-            'hero_image_url' => $data['hero_image_url'] ?? null,
-            'challenge' => $data['challenge'] ?? null,
-            'solution' => $data['solution'] ?? null,
-            'results' => $this->decodeJsonOrNull($data['results_json'] ?? null),
-            'features' => $this->decodeJsonOrNull($data['features_json'] ?? null),
-            'tech' => $this->decodeJsonOrNull($data['tech_json'] ?? null),
-            'testimonial' => $this->decodeJsonOrNull($data['testimonial_json'] ?? null),
-        ]);
+        Project::create($this->payload($data, $this->storeHeroImage($request)));
 
         return redirect()->route('admin.projects.index');
     }
@@ -81,10 +38,34 @@ class ProjectController extends Controller
 
     public function update(Request $request, Project $project)
     {
-        $data = $request->validate([
+        $data = $request->validate($this->rules($project));
+
+        $heroImage = $project->hero_image;
+        if ($request->hasFile('hero_image')) {
+            $this->deleteHeroImage($project);
+            $heroImage = $this->storeHeroImage($request);
+        }
+
+        $project->update($this->payload($data, $heroImage));
+
+        return redirect()->route('admin.projects.index');
+    }
+
+    public function destroy(Project $project)
+    {
+        $this->deleteHeroImage($project);
+
+        $project->delete();
+
+        return redirect()->route('admin.projects.index');
+    }
+
+    private function rules(?Project $project = null): array
+    {
+        return [
             'sort_order' => ['nullable', 'integer'],
             'is_published' => ['nullable', 'boolean'],
-            'slug' => ['required', 'string', 'max:255', 'unique:projects,slug,' . $project->id],
+            'slug' => ['required', 'string', 'max:255', Rule::unique('projects', 'slug')->ignore($project?->id)],
             'title' => ['required', 'string', 'max:255'],
             'subtitle' => ['nullable', 'string', 'max:255'],
             'client' => ['nullable', 'string', 'max:255'],
@@ -95,30 +76,20 @@ class ProjectController extends Controller
             'hero_image_url' => ['nullable', 'string'],
             'challenge' => ['nullable', 'string'],
             'solution' => ['nullable', 'string'],
-            'results_json' => ['nullable', 'string'],
-            'features_json' => ['nullable', 'string'],
-            'tech_json' => ['nullable', 'string'],
-            'testimonial_json' => ['nullable', 'string'],
-        ]);
+            'results_json' => ['nullable', 'json'],
+            'features_json' => ['nullable', 'json'],
+            'tech_json' => ['nullable', 'json'],
+            'testimonial_json' => ['nullable', 'json'],
+        ];
+    }
 
-        // Handle hero image upload
-        $heroImagePath = $project->hero_image;
-        if ($request->hasFile('hero_image')) {
-            // Delete old image if exists
-            if ($project->hero_image && Storage::disk('public')->exists($project->hero_image)) {
-                Storage::disk('public')->delete($project->hero_image);
-            }
-
-            $file = $request->file('hero_image');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $heroImagePath = $file->storeAs('images/projects', $filename, 'public');
-        }
-
-        $project->update([
+    private function payload(array $data, ?string $heroImage): array
+    {
+        return [
             'sort_order' => (int) ($data['sort_order'] ?? 0),
             'is_published' => (bool) ($data['is_published'] ?? false),
             'slug' => $data['slug'],
-            'hero_image' => $heroImagePath,
+            'hero_image' => $heroImage,
             'title' => $data['title'],
             'subtitle' => $data['subtitle'] ?? null,
             'client' => $data['client'] ?? null,
@@ -132,21 +103,25 @@ class ProjectController extends Controller
             'features' => $this->decodeJsonOrNull($data['features_json'] ?? null),
             'tech' => $this->decodeJsonOrNull($data['tech_json'] ?? null),
             'testimonial' => $this->decodeJsonOrNull($data['testimonial_json'] ?? null),
-        ]);
-
-        return redirect()->route('admin.projects.index');
+        ];
     }
 
-    public function destroy(Project $project)
+    private function storeHeroImage(Request $request): ?string
     {
-        // Delete hero image if exists
+        if (! $request->hasFile('hero_image')) {
+            return null;
+        }
+
+        $file = $request->file('hero_image');
+
+        return $file->storeAs('images/projects', time() . '_' . $file->getClientOriginalName(), 'public');
+    }
+
+    private function deleteHeroImage(Project $project): void
+    {
         if ($project->hero_image && Storage::disk('public')->exists($project->hero_image)) {
             Storage::disk('public')->delete($project->hero_image);
         }
-
-        $project->delete();
-
-        return redirect()->route('admin.projects.index');
     }
 
     private function decodeJsonOrNull(?string $json): mixed
