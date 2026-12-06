@@ -6,8 +6,8 @@
         <input type="hidden" name="draft_id" value="{{ \Illuminate\Support\Str::uuid() }}">
         <input type="hidden" name="service" value="{{ $service }}">
         <div class="field">
-            <label for="{{ $context }}-brand">{{ $brandLabel ?? 'Nama usaha' }}</label>
-            <input id="{{ $context }}-brand" name="brand" maxlength="100" autocomplete="organization" required placeholder="{{ $brandPlaceholder ?? 'Contoh: Warung Bu Sari' }}">
+            <label for="{{ $context }}-brand">{{ $brandLabel ?? 'Nama usaha atau perusahaan' }}</label>
+            <input id="{{ $context }}-brand" name="brand" maxlength="100" autocomplete="organization" required placeholder="{{ $brandPlaceholder ?? 'Contoh: Toko Sari, CV Maju, Klinik Sehat' }}">
         </div>
         <div class="field">
             <label for="{{ $context }}-phone">Nomor WhatsApp</label>
@@ -15,7 +15,7 @@
         </div>
         <div class="field">
             <label for="{{ $context }}-notes">{{ $notesLabel ?? 'Kebutuhan singkat' }}</label>
-            <textarea id="{{ $context }}-notes" name="notes" maxlength="600" rows="3" placeholder="{{ $notesPlaceholder ?? 'Contoh: mau website untuk menu dan lokasi warung' }}"></textarea>
+            <textarea id="{{ $context }}-notes" name="notes" maxlength="600" rows="3" placeholder="{{ $notesPlaceholder ?? 'Contoh: mau website untuk katalog produk dan lokasi' }}"></textarea>
         </div>
         <button type="submit" class="btn btn-ghost btn-block">Kirim, kami hubungi via WhatsApp</button>
         <p class="form-status" role="status" hidden></p>

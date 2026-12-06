@@ -45,7 +45,7 @@ p { text-wrap: pretty; }
 .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,.9); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid rgba(220,230,245,.8); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 .brand { display: inline-flex; align-items: center; min-height: 44px; }
-.danova-logo { width: auto; height: 28px; max-width: 150px; object-fit: contain; object-position: left center; }
+.danova-logo { display: block; width: auto; height: 24px; max-width: 124px; object-fit: contain; object-position: left center; }
 .nav { display: flex; gap: 6px; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; transition: background-color .2s, color .2s; }
 .nav a:hover { color: var(--accent); background: var(--accent-soft); }
@@ -233,14 +233,43 @@ a.case h3::after { content: '↗'; color: var(--accent); }
 .quote figcaption { margin-top: auto; padding-top: 16px; font-size: .95rem; color: var(--muted); }
 
 /* FAQ */
-.faq { display: grid; gap: 12px; }
-.faq details { background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); transition: border-color .2s; }
-.faq details[open] { border-color: #BFD3F2; }
-.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; padding: 14px 22px; font-weight: 600; color: var(--ink); }
+.faq-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+.faq-side { position: sticky; top: 100px; }
+.faq-side p { margin: 12px 0 22px; }
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 18px 0; font-family: var(--head); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); font-size: 1.2rem; color: var(--accent); transition: transform .2s; }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { padding: 0 22px 20px; }
+.faq summary::after { content: ''; flex: none; width: 12px; height: 12px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg) translate(-3px, -3px); transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(-135deg); }
+.faq summary:hover { color: var(--accent); }
+.faq details p { padding: 0 32px 20px 0; color: var(--muted); }
+@media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; gap: 20px; } .faq-side { position: static; } .faq-side .btn { display: none; } }
+
+/* Portfolio */
+.split-head { max-width: none; display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+.split-head > p { margin: 0; color: var(--muted); }
+.works { display: grid; gap: 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.work { display: block; text-decoration: none; color: inherit; }
+.work-frame { border-radius: 16px; overflow: hidden; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .3s, box-shadow .3s; }
+.work-bar { display: flex; gap: 5px; padding: 9px 12px; background: #F1F5FB; border-bottom: 1px solid var(--line); }
+.work-bar i { width: 8px; height: 8px; border-radius: 50%; background: #CBD6E8; }
+.work-frame img, .work-empty { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+.work-empty { display: grid; place-items: center; background: var(--grad); color: #fff; font-family: var(--head); font-weight: 700; font-size: 1.2rem; padding: 20px; text-align: center; }
+.work:hover .work-frame { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.work-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 4px 0; }
+.work-meta h3 { font-size: 1.1rem; }
+.work-tag { display: inline-block; font-size: .78rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+.work-go { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); color: var(--accent); transition: background-color .2s, color .2s; }
+.work:hover .work-go { background: var(--accent); color: #fff; border-color: var(--accent); }
+.quotes { margin-top: 36px; }
+
+/* Process assurance strip */
+.assure { list-style: none; padding: 0; margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.assure li { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); }
+.assure .icon { width: 40px; height: 40px; flex: none; }
+.assure strong { display: block; color: var(--ink); }
+.assure span { font-size: .95rem; color: var(--muted); }
 
 /* Contact / form */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
@@ -254,6 +283,21 @@ a.case h3::after { content: '↗'; color: var(--accent); }
 .field input:focus, .field textarea:focus { outline: none; background: var(--white); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(59,130,246,.15); }
 .form-status { margin-top: 12px; font-size: .95rem; }
 
+/* Contact panel */
+.contact-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; background: linear-gradient(135deg, #0B1A36 0%, #173E80 60%, #2454A5 100%); color: #C9D7EF; border-radius: 28px; padding: clamp(28px, 5vw, 56px); }
+.contact-panel h2 { color: #fff; }
+.contact-panel .kicker { color: #9CC0FF; }
+.contact-copy > p { margin-top: 12px; font-size: 1.05rem; }
+.contact-panel .form-card { max-width: none; box-shadow: 0 24px 48px -20px rgba(0,0,0,.5); border: 0; }
+.contact-list { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 10px; }
+.contact-list li { display: flex; align-items: center; gap: 10px; }
+.contact-list a { color: #fff; }
+.contact-list .icon { width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,.12); box-shadow: none; color: #fff; }
+.contact-list .icon svg { stroke: #fff; width: 16px; height: 16px; }
+.btn-white { background: #fff; color: var(--ink); box-shadow: 0 12px 28px -10px rgba(0,0,0,.5); }
+.btn-white:hover { transform: translateY(-2px); }
+@media (max-width: 860px) { .contact-panel { grid-template-columns: 1fr; gap: 28px; border-radius: 22px; } }
+
 /* CTA band */
 .cta-band { position: relative; overflow: hidden; background: linear-gradient(135deg, #0B1A36 0%, #173E80 60%, #2454A5 100%); color: #D3E0F6; border-radius: 28px; padding: clamp(40px, 7vw, 72px) clamp(24px, 6vw, 64px); text-align: center; }
 .cta-band::before, .cta-band::after { content: ''; position: absolute; border-radius: 50%; border: 50px solid rgba(255,255,255,.05); }
@@ -266,14 +310,17 @@ a.case h3::after { content: '↗'; color: var(--accent); }
 .cta-band .btn-primary { background: var(--white); color: var(--ink); box-shadow: 0 12px 28px -10px rgba(0,0,0,.5); }
 
 /* Footer */
-.site-footer { background: var(--navy); color: #A9B8D3; padding: 48px 0 28px; }
-.site-footer .danova-logo { filter: brightness(0) invert(1); }
-.site-footer .muted { color: #A9B8D3; }
-.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,.08); }
-.footer-row p { margin-top: 10px; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-.footer-links a { color: #E2EAF8; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-.footer-links a:hover { color: #fff; text-decoration: underline; }
+.site-footer { background: var(--navy); color: #A9B8D3; padding: 64px 0 0; margin-top: 24px; }
+.site-footer .danova-logo { filter: brightness(0) invert(1); height: 26px; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 48px; }
+.footer-brand p { margin: 14px 0 20px; max-width: 30ch; font-size: .95rem; }
+.footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.footer-col h2 { font-family: var(--body); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6F84A8; margin-bottom: 10px; }
+.footer-col a, .footer-col span { color: #E2EAF8; text-decoration: none; font-size: .95rem; min-height: 36px; display: inline-flex; align-items: center; word-break: break-word; }
+.footer-col a:hover { color: #fff; text-decoration: underline; }
+.footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 20px 20px 28px; border-top: 1px solid rgba(255,255,255,.08); font-size: .85rem; color: #6F84A8; }
+@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; } .footer-brand { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .site-footer { padding-top: 44px; padding-bottom: 72px; } .footer-bottom { flex-direction: column; } }
 .mobile-whatsapp { color: #fff; }
 
 /* Phones: denser and shorter */

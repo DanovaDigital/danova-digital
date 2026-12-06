@@ -48,14 +48,10 @@
             </a>
 
             <nav class="nav" id="site-nav" aria-label="Navigasi utama">
-                @hasSection('nav')
-                    @yield('nav')
-                @else
-                    <a href="{{ route('landing') }}#layanan">Layanan</a>
-                    <a href="{{ route('bisnis') }}#portofolio">Portofolio</a>
-                    <a href="{{ route('umkm') }}#harga">Harga</a>
-                    <a href="{{ route('tentang') }}#kontak">Kontak</a>
-                @endif
+                <a href="{{ route('landing') }}#layanan">Layanan</a>
+                <a href="{{ route('landing') }}#portofolio">Portofolio</a>
+                <a href="{{ route('landing') }}#proses">Proses</a>
+                <a href="{{ route('tentang') }}">Tentang</a>
             </nav>
 
             <div class="header-actions">
@@ -77,21 +73,38 @@
     </main>
 
     <footer class="site-footer">
-        <div class="wrap footer-row">
-            <div>
+        <div class="wrap footer-grid">
+            <div class="footer-brand">
                 <a href="{{ route('landing') }}" class="brand" aria-label="Danova Digital, ke beranda">
-                    @include('partials.danova-logo', ['customLogo' => $setting('branding.header_logo')])
+                    @include('partials.danova-logo', ['customLogo' => null])
                 </a>
-                <p class="muted">Jasa pembuatan website untuk UMKM dan bisnis.</p>
+                <p>Jasa pembuatan website untuk UMKM dan bisnis. Dari konsultasi sampai website online.</p>
+                @include('partials.wa-button', ['label' => 'Chat WhatsApp', 'context' => 'footer', 'message' => 'Halo Danova, saya mau tanya soal pembuatan website.', 'class' => 'btn btn-white btn-sm'])
             </div>
-            <nav class="footer-links" aria-label="Tautan footer">
+            <nav class="footer-col" aria-label="Layanan">
+                <h2>Layanan</h2>
                 <a href="{{ route('umkm') }}">Website UMKM</a>
                 <a href="{{ route('bisnis') }}">Website Bisnis</a>
-                <a href="{{ route('tentang') }}">Tentang Kami</a>
-                <a href="{{ route('tentang') }}#kontak">Kontak</a>
+                <a href="{{ route('bisnis') }}#kontak">Audit Website Gratis</a>
             </nav>
+            <nav class="footer-col" aria-label="Perusahaan">
+                <h2>Perusahaan</h2>
+                <a href="{{ route('tentang') }}">Tentang Kami</a>
+                <a href="{{ route('landing') }}#portofolio">Portofolio</a>
+                <a href="{{ route('landing') }}#proses">Proses Kerja</a>
+            </nav>
+            <div class="footer-col">
+                <h2>Hubungi</h2>
+                <a href="{{ route('out.whatsapp', ['context' => 'footer_number']) }}" rel="nofollow" data-track-wa="footer_number">+{{ $waDigits }}</a>
+                @if ($setting('contact.email'))<a href="mailto:{{ $setting('contact.email') }}">{{ $setting('contact.email') }}</a>@endif
+                @if ($setting('contact.hours'))<span>{{ $setting('contact.hours') }}</span>@endif
+                @if ($setting('contact.city'))<span>{{ $setting('contact.city') }}</span>@endif
+            </div>
         </div>
-        <p class="wrap muted small">© {{ date('Y') }} Danova Digital</p>
+        <div class="wrap footer-bottom">
+            <span>© {{ date('Y') }} Danova Digital. Semua hak dilindungi.</span>
+            <span>Garansi 30 hari · Lihat dulu, baru lunas</span>
+        </div>
     </footer>
 
     @include('partials.floating-whatsapp', ['whatsappContext' => [
@@ -100,7 +113,7 @@
     ]])
 
     <script>window.DANOVA = { track: @json(route('track', [], false)), gid: @json($ga4Id), mid: @json($metaPixelId) };</script>
-    <script defer src="{{ asset('js/site.js') }}?v=3"></script>
+    <script defer src="{{ asset('js/site.js') }}?v=4"></script>
 </body>
 
 </html>

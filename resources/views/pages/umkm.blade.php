@@ -10,13 +10,6 @@
 @section('description', 'Website usaha mulai Rp500.000: hosting, domain .my.id, dan produk bisa kamu update sendiri dari HP. Tanpa biaya bulanan. Chat WhatsApp untuk tanya dulu.')
 @section('wa_message', $waMessage)
 
-@section('nav')
-    <a href="#cocok">Layanan</a>
-    <a href="#portofolio">Portofolio</a>
-    <a href="#harga">Harga</a>
-    <a href="#kontak">Kontak</a>
-@endsection
-
 @section('content')
     <section class="hero">
         <div class="wrap hero-grid">
@@ -86,91 +79,14 @@
         </div>
     </section>
 
-    <section class="section section-alt">
-        <div class="wrap">
-            <div class="section-head"><span class="kicker">Cara kerja</span><h2>Cuma 3 langkah</h2></div>
-            <ol class="steps">
-                <li><h3>Chat</h3><p>Ceritakan usahamu lewat WhatsApp.</p></li>
-                <li><h3>Kami buatkan</h3><p>Kirim foto dan info produk, kami yang susun websitenya.</p></li>
-                <li><h3>Online</h3><p>Cek hasilnya, lunasi, website langsung tayang.</p></li>
-            </ol>
-            <p class="muted" style="margin-top:20px">Kenapa dibuatkan? Kamu hemat waktu, hasilnya rapi, dan ada yang bantu kalau ada masalah.</p>
-        </div>
-    </section>
-
-    <section id="portofolio" class="section">
-        <div class="wrap">
-            <div class="section-head"><span class="kicker">Portofolio</span><h2>Contoh website UMKM</h2></div>
-            <div class="grid grid-3 scroll-x">
-                @forelse ($projects as $project)
-                    @php($img = $project->hero_image ? asset('storage/' . $project->hero_image) : $project->hero_image_url)
-                    <a href="{{ route('work.detail', $project->slug) }}" class="card case" style="text-decoration:none;color:inherit" data-track-portfolio="umkm" data-project-id="{{ $project->id }}">
-                        @if ($img)<img src="{{ $img }}" alt="Tampilan website {{ $project->title }}" loading="lazy" decoding="async" width="640" height="400">@endif
-                        <h3>{{ $project->title }}</h3>
-                        @if ($project->subtitle)<p>{{ $project->subtitle }}</p>@endif
-                    </a>
-                @empty
-                    @foreach ([1, 2, 3] as $i)
-                        <div class="card placeholder">
-                            <h3>[ISI: Contoh website UMKM {{ $i }}]</h3>
-                            <p>[ISI: nama usaha, jenis usaha, dan screenshot website. Tambahkan lewat admin → Proyek, isi industri dengan kata "UMKM".]</p>
-                        </div>
-                    @endforeach
-                @endforelse
-            </div>
-            <p class="swipe-hint">Geser untuk lihat lainnya →</p>
-        </div>
-    </section>
-
-    <section class="section section-alt">
-        <div class="wrap">
-            <div class="section-head"><span class="kicker">Testimoni</span><h2>Kata pelanggan</h2></div>
-            <div class="grid grid-3 scroll-x">
-                @forelse ($testimonials->take(3) as $t)
-                    <figure class="card quote">
-                        <blockquote>“{{ $t->quote }}”</blockquote>
-                        <figcaption><strong>{{ $t->name }}</strong>@if ($t->title), {{ $t->title }}@endif</figcaption>
-                    </figure>
-                @empty
-                    @foreach ([1, 2, 3] as $i)
-                        <div class="card placeholder">
-                            <p>[ISI: testimoni asli pelanggan UMKM {{ $i }}, boleh berupa screenshot chat (dengan izin). Tambahkan lewat admin → Testimoni.]</p>
-                        </div>
-                    @endforeach
-                @endforelse
-            </div>
-            <p class="swipe-hint">Geser untuk lihat lainnya →</p>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="wrap narrow">
-            <div class="section-head"><span class="kicker">FAQ</span><h2>Yang sering ditanyakan</h2></div>
-            <div class="faq">
-                @foreach ([
-                    ['Ada biaya bulanan?', 'Tidak ada. Perpanjangan tahunan hosting dan domain: [ISI: biaya perpanjangan per tahun].'],
-                    ['Berapa lama jadi?', '[ISI: perkiraan hari kerja] setelah foto dan info usaha kami terima.'],
-                    ['Kalau saya tidak cocok bagaimana?', 'Kamu bisa lihat hasilnya sebelum pelunasan dan minta revisi [ISI: jumlah revisi].'],
-                    ['Saya bisa ubah sendiri?', 'Bisa. Produk, harga, dan foto bisa kamu ubah dari HP. Kami ajari caranya.'],
-                    ['Domain milik siapa?', '[ISI: konfirmasi, mis. domain didaftarkan atas nama usahamu].'],
-                    ['Bayarnya bagaimana?', '50% di awal sebagai DP, 50% setelah kamu cek hasilnya dan setuju. Transfer ke [ISI: rekening atas nama].'],
-                ] as [$q, $a])
-                    <details><summary>{{ $q }}</summary><p>{{ $a }}</p></details>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <section id="kontak" class="section section-alt">
-        <div class="wrap contact-grid">
-            <div class="section-head">
-                <h2>Mau tanya dulu?</h2>
-                <p>Paling cepat lewat WhatsApp. Atau tinggalkan nomormu, kami yang hubungi.</p>
-                <div class="btn-row">
-                    @include('partials.wa-button', ['label' => 'Chat WhatsApp', 'context' => 'umkm_contact', 'message' => $waMessage])
-                </div>
-            </div>
-            @include('partials.quick-brief', ['service' => 'umkm', 'context' => 'umkm_form'])
-        </div>
-    </section>
+    @include('partials.sections.portfolio', ['context' => 'umkm', 'title' => 'Contoh website buatan kami', 'alt' => true])
+    @include('partials.sections.process')
+    @include('partials.sections.faq', ['alt' => true, 'context' => 'umkm_faq', 'message' => $waMessage, 'items' => [
+        ['Ada biaya bulanan?', 'Tidak ada. Yang ada hanya perpanjangan hosting dan domain per tahun, dan biayanya kami jelaskan di awal sebelum kamu bayar.'],
+        ['Kalau saya tidak cocok dengan hasilnya?', 'Kamu lihat hasilnya dulu sebelum pelunasan, dan bisa minta revisi sampai sesuai.'],
+        ['Saya bisa ubah sendiri?', 'Bisa. Produk, harga, dan foto bisa kamu ubah dari HP. Kami ajari caranya.'],
+        ['Bayarnya bagaimana?', '50% di awal, 50% setelah kamu cek hasilnya dan setuju.'],
+        ['Saya belum punya foto produk yang bagus, bagaimana?', 'Foto dari HP sudah cukup. Kami bantu rapikan tampilannya di website.'],
+    ]])
+    @include('partials.sections.contact', ['service' => 'umkm', 'context' => 'umkm_contact', 'message' => $waMessage, 'title' => 'Mau tanya dulu?'])
 @endsection

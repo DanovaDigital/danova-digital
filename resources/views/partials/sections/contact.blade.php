@@ -1,0 +1,24 @@
+{{-- Shared contact block: WhatsApp + short form. --}}
+@php
+    $email = optional($settings->get('contact.email'))->value ?? 'danovaagency@gmail.com';
+    $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) (optional($settings->get('contact.whatsapp'))->value ?? '6281234567890'));
+@endphp
+<section id="{{ $id ?? 'kontak' }}" class="section">
+    <div class="wrap">
+        <div class="contact-panel">
+            <div class="contact-copy">
+                <span class="kicker">{{ $kicker ?? 'Kontak' }}</span>
+                <h2>{{ $title ?? 'Siap punya website?' }}</h2>
+                <p>{{ $text ?? 'Paling cepat lewat WhatsApp. Atau tinggalkan nomor, kami yang hubungi.' }}</p>
+                <div class="btn-row">
+                    @include('partials.wa-button', ['label' => $waLabel ?? 'Chat WhatsApp', 'context' => $context, 'message' => $message, 'class' => 'btn btn-white'])
+                </div>
+                <ul class="contact-list">
+                    <li>@include('partials.icon', ['name' => 'chat'])+{{ $waDigits }}</li>
+                    <li>@include('partials.icon', ['name' => 'mail'])<a href="mailto:{{ $email }}">{{ $email }}</a></li>
+                </ul>
+            </div>
+            @include('partials.quick-brief', array_merge(['service' => $service, 'context' => $context . '_form'], $form ?? []))
+        </div>
+    </div>
+</section>

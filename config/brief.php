@@ -2,6 +2,7 @@
 
 return [
     'services' => [
+        'konsultasi' => 'Konsultasi Umum',
         'umkm' => 'Website UMKM (mulai Rp500.000)',
         'bisnis' => 'Website Bisnis / Company Profile',
         'audit' => 'Gratis Audit Website & Konsep Awal (Rp 0)',

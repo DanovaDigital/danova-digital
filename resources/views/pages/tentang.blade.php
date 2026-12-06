@@ -18,24 +18,12 @@
         </div>
     </section>
 
-    <section class="section section-alt">
-        <div class="wrap narrow">
-            <div class="card placeholder feature">
-                <div>
-                    <h2 style="font-size:1.3rem">[ISI: Nama pemilik / tim]</h2>
-                    <p>[ISI: foto tim, peran masing-masing, dan cerita singkat sejak kapan membuat website.]</p>
-                    <p>[ISI: legalitas jika ada, mis. NIB atau badan usaha.]</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section class="section">
         <div class="wrap narrow">
             <div class="section-head"><h2>Cara kerja yang jelas</h2></div>
             <ul class="checklist">
                 <li><span><strong>Pembayaran 50% + 50%.</strong> DP setelah kesepakatan. Pelunasan setelah Anda melihat pratinjau dan setuju.</span></li>
-                <li><span><strong>Garansi 30 hari.</strong> Perbaikan bug dan error tanpa biaya. Perubahan desain atau konten di luar brief dihitung terpisah. [ISI: konfirmasi detail garansi]</span></li>
+                <li><span><strong>Garansi 30 hari.</strong> Perbaikan bug dan error tanpa biaya. Perubahan desain atau konten di luar brief dihitung terpisah.</span></li>
             </ul>
         </div>
     </section>
@@ -52,14 +40,18 @@
                     @include('partials.icon', ['name' => 'mail'])
                     <div><h3>Email</h3><p><a href="mailto:{{ $email }}">{{ $email }}</a></p></div>
                 </div>
+                @if ($setting('contact.hours'))
                 <div class="card feature">
                     @include('partials.icon', ['name' => 'clock'])
-                    <div><h3>Jam respons</h3><p>{{ $setting('contact.hours', '[ISI: mis. Senin–Sabtu, 09.00–18.00 WIB]') }}</p></div>
+                    <div><h3>Jam respons</h3><p>{{ $setting('contact.hours') }}</p></div>
                 </div>
+                @endif
+                @if ($setting('contact.city'))
                 <div class="card feature">
                     @include('partials.icon', ['name' => 'building'])
-                    <div><h3>Kota</h3><p>{{ $setting('contact.city', '[ISI: kota / alamat]') }}</p></div>
+                    <div><h3>Kota</h3><p>{{ $setting('contact.city') }}</p></div>
                 </div>
+                @endif
             </div>
             <div class="btn-row">
                 @include('partials.wa-button', ['label' => 'Chat WhatsApp', 'context' => 'tentang_contact', 'message' => 'Halo Danova, saya mau tanya soal pembuatan website.'])

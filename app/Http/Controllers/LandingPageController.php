@@ -12,14 +12,14 @@ class LandingPageController extends Controller
 {
     public function home(): View
     {
-        return view('pages.home', $this->shared() + ['projects' => $this->projects()->take(3)]);
+        return view('pages.home', $this->shared() + ['projects' => $this->projects()->take(6)]);
     }
 
     public function umkm(): View
     {
         return view('pages.umkm', $this->shared() + [
             'testimonials' => $this->testimonials(),
-            'projects' => $this->projects()->filter(fn (Project $p) => str_contains(mb_strtolower((string) $p->industry), 'umkm'))->values(),
+            'projects' => $this->projects(),
         ]);
     }
 
