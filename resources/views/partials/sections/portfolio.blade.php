@@ -7,7 +7,7 @@
                 <span class="kicker">Portofolio</span>
                 <h2>{{ $title ?? 'Hasil karya kami' }}</h2>
             </div>
-            <p>{{ $sub ?? 'Klik untuk lihat detail tiap proyek.' }}</p>
+            @if (($sub ?? 'x') !== '')<p class="hint">@include('partials.icon', ['name' => 'pointer']){{ $sub ?? 'Klik untuk lihat detail tiap proyek.' }}</p>@endif
         </div>
         <div class="works scroll-x">
             @foreach ($projects as $project)
