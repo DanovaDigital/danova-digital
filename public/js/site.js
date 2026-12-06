@@ -118,6 +118,7 @@
             const link = done.querySelector('a');
             link.href = box.dataset.wa + '?text=' + encodeURIComponent(text);
             form.hidden = true;
+            box.querySelector('.form-title')?.setAttribute('hidden', '');
             done.hidden = false;
             done.querySelector('h3')?.focus();
         });

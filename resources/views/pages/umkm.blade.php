@@ -19,22 +19,38 @@
 
 @section('content')
     <section class="hero">
-        <div class="wrap">
-            <span class="eyebrow">Untuk UMKM</span>
-            <h1>Website usaha Rp500 ribu. Hosting, domain, dan bisa kamu update sendiri.</h1>
-            <p class="lead">Biar pelanggan gampang menemukan usahamu dan makin percaya.</p>
-            <div class="btn-row">
-                @include('partials.wa-button', ['label' => 'Chat WhatsApp', 'context' => 'umkm_hero', 'message' => $waMessage])
+        <div class="wrap hero-grid">
+            <div>
+                <span class="eyebrow">Untuk UMKM</span>
+                <h1>Website usaha <span class="hl">Rp500 ribu.</span> Hosting, domain, dan bisa kamu update sendiri.</h1>
+                <p class="lead">Biar pelanggan gampang menemukan usahamu dan makin percaya.</p>
+                <div class="btn-row">
+                    @include('partials.wa-button', ['label' => 'Chat WhatsApp', 'context' => 'umkm_hero', 'message' => $waMessage])
+                </div>
+                <ul class="trust-row">
+                    <li>Tanpa biaya bulanan</li>
+                    <li>Lihat dulu, baru lunas</li>
+                    <li>Bisa diubah dari HP</li>
+                </ul>
             </div>
-            <p class="hero-note">Bayar bertahap. Lihat hasilnya dulu sebelum lunas.</p>
+            @include('partials.hero-mockup', ['variant' => 'umkm'])
         </div>
     </section>
 
     <section id="harga" class="section section-alt">
-        <div class="wrap">
+        <div class="wrap package-wrap">
+            <div class="section-head" style="margin-bottom:0">
+                <span class="kicker">Harga</span>
+                <h2>Satu paket, semua sudah beres</h2>
+                <p>Tidak ada paket yang membingungkan. Kamu tinggal kirim foto dan info usaha, sisanya kami kerjakan.</p>
+            </div>
             <div class="package">
-                <h2>Paket UMKM</h2>
-                <p class="price"><small>mulai</small> Rp500.000</p>
+                <div class="package-top">
+                    <h2>Paket UMKM</h2>
+                    <p class="price"><small>mulai</small>Rp500.000</p>
+                    <p class="price-note">Bayar 50% di awal, 50% setelah kamu setuju dengan hasilnya.</p>
+                </div>
+                <div class="package-body">
                 <ul class="checklist">
                     <li><span><strong>Hosting.</strong> Website online 24 jam, tanpa urus server dan tanpa bayar bulanan.</span></li>
                     <li><span><strong>Domain .my.id.</strong> Alamat website sendiri (namausaha.my.id), lebih dipercaya pelanggan dibanding hanya link Instagram atau WhatsApp.</span></li>
@@ -45,13 +61,14 @@
                     @include('partials.wa-button', ['label' => 'Chat WhatsApp', 'context' => 'umkm_package', 'message' => $waMessage, 'class' => 'btn btn-primary btn-block'])
                 </div>
                 <p class="small muted center" style="margin-top:12px">Butuh fitur lebih? Konsultasi dulu, gratis.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <section id="cocok" class="section">
         <div class="wrap">
-            <div class="section-head"><h2>Cocok untuk usaha seperti ini</h2></div>
+            <div class="section-head"><span class="kicker">Cocok untuk</span><h2>Usaha apa saja bisa</h2></div>
             <div class="grid grid-3 grid-chips">
                 @foreach ([
                     ['food', 'Kuliner', 'Menu, harga, dan lokasi dalam satu link.'],
@@ -60,7 +77,7 @@
                     ['tools', 'Jasa lokal', 'Laundry, bengkel, salon: tampilkan layanan dan jam buka.'],
                     ['gift', 'Oleh-oleh & kerajinan', 'Kenalkan produkmu ke pembeli dari luar kota.'],
                 ] as [$icon, $title, $copy])
-                    <div class="card feature">
+                    <div class="card feature lift">
                         @include('partials.icon', ['name' => $icon])
                         <div><h3>{{ $title }}</h3><p>{{ $copy }}</p></div>
                     </div>
@@ -71,7 +88,7 @@
 
     <section class="section section-alt">
         <div class="wrap">
-            <div class="section-head"><h2>Cuma 3 langkah</h2></div>
+            <div class="section-head"><span class="kicker">Cara kerja</span><h2>Cuma 3 langkah</h2></div>
             <ol class="steps">
                 <li><h3>Chat</h3><p>Ceritakan usahamu lewat WhatsApp.</p></li>
                 <li><h3>Kami buatkan</h3><p>Kirim foto dan info produk, kami yang susun websitenya.</p></li>
@@ -83,7 +100,7 @@
 
     <section id="portofolio" class="section">
         <div class="wrap">
-            <div class="section-head"><h2>Contoh website UMKM</h2></div>
+            <div class="section-head"><span class="kicker">Portofolio</span><h2>Contoh website UMKM</h2></div>
             <div class="grid grid-3 scroll-x">
                 @forelse ($projects as $project)
                     @php($img = $project->hero_image ? asset('storage/' . $project->hero_image) : $project->hero_image_url)
@@ -107,7 +124,7 @@
 
     <section class="section section-alt">
         <div class="wrap">
-            <div class="section-head"><h2>Kata pelanggan</h2></div>
+            <div class="section-head"><span class="kicker">Testimoni</span><h2>Kata pelanggan</h2></div>
             <div class="grid grid-3 scroll-x">
                 @forelse ($testimonials->take(3) as $t)
                     <figure class="card quote">
@@ -128,7 +145,7 @@
 
     <section class="section">
         <div class="wrap narrow">
-            <div class="section-head"><h2>Yang sering ditanyakan</h2></div>
+            <div class="section-head"><span class="kicker">FAQ</span><h2>Yang sering ditanyakan</h2></div>
             <div class="faq">
                 @foreach ([
                     ['Ada biaya bulanan?', 'Tidak ada. Perpanjangan tahunan hosting dan domain: [ISI: biaya perpanjangan per tahun].'],
@@ -145,7 +162,7 @@
     </section>
 
     <section id="kontak" class="section section-alt">
-        <div class="wrap">
+        <div class="wrap contact-grid">
             <div class="section-head">
                 <h2>Mau tanya dulu?</h2>
                 <p>Paling cepat lewat WhatsApp. Atau tinggalkan nomormu, kami yang hubungi.</p>

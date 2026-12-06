@@ -30,8 +30,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Instrument+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Instrument+Sans:wght@400;600&display=swap"></noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Instrument+Sans:wght@400;600&display=optional">
 
     <style>
         @include('partials.site-styles')
@@ -101,7 +100,7 @@
     ]])
 
     <script>window.DANOVA = { track: @json(route('track', [], false)), gid: @json($ga4Id), mid: @json($metaPixelId) };</script>
-    <script defer src="{{ asset('js/site.js') }}?v=2"></script>
+    <script defer src="{{ asset('js/site.js') }}?v=3"></script>
 </body>
 
 </html>

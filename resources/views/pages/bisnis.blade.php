@@ -26,20 +26,29 @@
 
 @section('content')
     <section class="hero">
-        <div class="wrap">
-            <span class="eyebrow">Untuk bisnis dan profesional</span>
-            <h1>Website yang membuat calon klien percaya dan menghubungi Anda.</h1>
-            <p class="lead">Penawaran jelas, kredibel di Google, dan setiap prospek tercatat.</p>
-            <div class="btn-row">
-                @include('partials.wa-button', ['label' => 'Konsultasi via WhatsApp', 'context' => 'bisnis_hero', 'message' => $waMessage])
-                <a href="#audit" class="btn btn-ghost">Minta Audit Website</a>
+        <div class="wrap hero-grid">
+            <div>
+                <span class="eyebrow">Untuk bisnis dan profesional</span>
+                <h1>Website yang membuat calon klien <span class="hl">percaya</span> dan menghubungi Anda.</h1>
+                <p class="lead">Penawaran jelas, kredibel di Google, dan setiap prospek tercatat.</p>
+                <div class="btn-row">
+                    @include('partials.wa-button', ['label' => 'Konsultasi via WhatsApp', 'context' => 'bisnis_hero', 'message' => $waMessage])
+                    <a href="#audit" class="btn btn-ghost">Minta Audit Website</a>
+                </div>
+                <ul class="trust-row">
+                    <li>Kode milik Anda</li>
+                    <li>Penawaran tertulis</li>
+                    <li>Garansi 30 hari</li>
+                </ul>
             </div>
+            @include('partials.hero-mockup', ['variant' => 'bisnis'])
         </div>
     </section>
 
     <section id="layanan" class="section section-alt">
         <div class="wrap">
             <div class="section-head">
+                <span class="kicker">Layanan</span>
                 <h2>Layanan dan manfaatnya</h2>
             </div>
             <div class="grid grid-3" data-collapse="4">
@@ -55,9 +64,9 @@
                     ['mail', 'Domain dan email profesional', 'Alamat nama@usaha.com yang lebih dipercaya.'],
                     ['shield', 'Perawatan dan pengembangan', 'Update, perbaikan, dan fitur baru, termasuk untuk website buatan vendor lain.'],
                 ] as [$icon, $title, $copy])
-                    <div class="card feature">
+                    <div class="card feature-stack lift">
                         @include('partials.icon', ['name' => $icon])
-                        <div><h3>{{ $title }}</h3><p>{{ $copy }}</p></div>
+                        <h3>{{ $title }}</h3><p>{{ $copy }}</p>
                     </div>
                 @endforeach
             </div>
@@ -67,6 +76,7 @@
     <section id="portofolio" class="section">
         <div class="wrap">
             <div class="section-head">
+                <span class="kicker">Portofolio</span>
                 <h2>Studi kasus</h2>
                 <p>Masalah, solusi, dan hasilnya.</p>
             </div>
@@ -111,7 +121,7 @@
 
     <section class="section section-alt">
         <div class="wrap">
-            <div class="section-head"><h2>Proses kerja</h2></div>
+            <div class="section-head"><span class="kicker">Cara kerja</span><h2>Proses kerja</h2></div>
             <ol class="steps">
                 <li><h3>Konsultasi</h3><p>Kami pelajari tujuan dan target klien Anda.</p></li>
                 <li><h3>Penawaran</h3><p>Lingkup, biaya, dan jadwal tertulis. DP 50%.</p></li>
@@ -124,6 +134,7 @@
     <section id="harga" class="section">
         <div class="wrap">
             <div class="section-head">
+                <span class="kicker">Harga</span>
                 <h2>Harga disesuaikan kebutuhan</h2>
                 <p>Konsultasi dulu, gratis, lalu Anda terima penawaran tertulis. [ISI: kisaran harga, tentukan dengan pemilik]</p>
             </div>
@@ -151,7 +162,7 @@
     </section>
 
     <section id="audit" class="section section-alt">
-        <div class="wrap grid grid-2" style="align-items:start">
+        <div class="wrap contact-grid">
             <div class="section-head">
                 <span class="eyebrow">Gratis</span>
                 <h2>Audit website gratis</h2>
