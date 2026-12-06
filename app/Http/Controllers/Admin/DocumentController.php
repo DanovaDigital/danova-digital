@@ -210,7 +210,7 @@ class DocumentController extends Controller
     private function pdfPayload(BusinessDocument $document, bool $isPdf): array
     {
         $settings = SiteSetting::query()->get()->keyBy('key');
-        $email = (string) (optional($settings->get('contact.email'))->value ?? 'danovaagency@gmail.com');
+        $email = (string) (optional($settings->get('contact.email'))->value ?? 'tanya@danovadigital.com');
         $whatsapp = (string) (optional($settings->get('contact.whatsapp'))->value ?? '');
         $whatsappDigits = $whatsapp !== '' ? SiteSetting::normalizeWhatsappNumber($whatsapp) : '';
 

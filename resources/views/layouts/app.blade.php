@@ -403,7 +403,7 @@
 
 <body>
     @php
-    $danovaGmail = 'danovaagency@gmail.com';
+    $danovaGmail = 'tanya@danovadigital.com';
     $danovaGmailSubject = 'Project Inquiry — Danova';
     $danovaGmailBody = "Hi Danova Team,\n\nNama:\nBrand/Usaha:\nWebsite/Sosmed:\nLayanan yang dibutuhkan: (Website / Landing Page / Brand System)\nBudget range:\nTimeline:\nTujuan:\n\nThanks,\n";
     $danovaGmailHref = 'https://mail.google.com/mail/?view=cm&fs=1&to=' . rawurlencode($danovaGmail)

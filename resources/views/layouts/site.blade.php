@@ -1,6 +1,6 @@
 @php
     $setting = fn (string $key, $default = null) => optional($settings->get($key))->value ?? $default;
-    $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) $setting('contact.whatsapp', '6281234567890'));
+    $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) $setting('contact.whatsapp', '6285111044812'));
     $ga4Id = $setting('tracking.ga4_id');
     $metaPixelId = $setting('tracking.meta_pixel_id');
     $pageTitle = trim($__env->yieldContent('title', 'Danova Digital — Jasa Pembuatan Website'));

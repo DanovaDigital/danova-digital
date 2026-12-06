@@ -32,7 +32,7 @@ return optional($settings->firstWhere('key', $key))->value ?? $default;
         <div style="padding: 24px; display: grid; gap: 20px;">
             <div class="form-group" style="margin-bottom: 0;">
                 <label>Nomor WhatsApp</label>
-                <input type="text" name="settings[contact.whatsapp]" value="{{ $getValue('contact.whatsapp', '6281234567890') }}" placeholder="6281234567890" />
+                <input type="text" name="settings[contact.whatsapp]" value="{{ $getValue('contact.whatsapp', '6285111044812') }}" placeholder="6285111044812" />
                 <small class="muted" style="font-size: 12px; display: block; margin-top: 4px;">Format 62xxx tanpa tanda +. Dipakai semua tombol WhatsApp.</small>
             </div>
             <div class="form-group" style="margin-bottom: 0;">
@@ -42,7 +42,7 @@ return optional($settings->firstWhere('key', $key))->value ?? $default;
             </div>
             <div class="form-group" style="margin-bottom: 0;">
                 <label>Email</label>
-                <input type="email" name="settings[contact.email]" value="{{ $getValue('contact.email', 'danovaagency@gmail.com') }}" placeholder="nama@domain.com" />
+                <input type="email" name="settings[contact.email]" value="{{ $getValue('contact.email', 'tanya@danovadigital.com') }}" placeholder="nama@domain.com" />
             </div>
             <div class="form-group" style="margin-bottom: 0;">
                 <label>Jam respons</label>

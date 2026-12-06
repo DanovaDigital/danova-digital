@@ -70,7 +70,7 @@ class DashboardController extends Controller
 
         // Operational readiness check
         $whatsappValue = (string) (SiteSetting::where('key', 'contact.whatsapp')->value('value') ?? '');
-        $isDummyWhatsapp = $whatsappValue === '' || SiteSetting::normalizeWhatsappNumber($whatsappValue) === '6281234567890';
+        $isDummyWhatsapp = $whatsappValue === '' || SiteSetting::normalizeWhatsappNumber($whatsappValue) === '6285111044812';
 
         $payload = compact(
             'range',

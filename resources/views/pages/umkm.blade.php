@@ -2,7 +2,7 @@
 
 @php
     $setting = fn (string $key, $default = null) => optional($settings->get($key))->value ?? $default;
-    $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) $setting('contact.whatsapp', '6281234567890'));
+    $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) $setting('contact.whatsapp', '6285111044812'));
     $waMessage = 'Halo Danova, saya mau tanya paket website UMKM';
 @endphp
 

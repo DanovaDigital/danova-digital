@@ -16,7 +16,7 @@ class OutboundController extends Controller
         $settings = SiteSetting::query()->get()->keyBy('key');
         $setting = fn(string $key, $default = null) => optional($settings->get($key))->value ?? $default;
 
-        $whatsappNumber = (string) $setting('contact.whatsapp', '6281234567890');
+        $whatsappNumber = (string) $setting('contact.whatsapp', '6285111044812');
         $whatsappNumberDigits = SiteSetting::normalizeWhatsappNumber($whatsappNumber);
 
         $projectTitle = $request->query('project_title');
@@ -45,7 +45,7 @@ class OutboundController extends Controller
         $settings = SiteSetting::query()->get()->keyBy('key');
         $setting = fn(string $key, $default = null) => optional($settings->get($key))->value ?? $default;
 
-        $gmail = (string) $setting('contact.email', 'danovaagency@gmail.com');
+        $gmail = (string) $setting('contact.email', 'tanya@danovadigital.com');
 
         $subject = $request->query('subject');
         if (!is_string($subject) || trim($subject) === '') {
@@ -76,7 +76,7 @@ class OutboundController extends Controller
         $settings = SiteSetting::query()->get()->keyBy('key');
         $setting = fn(string $key, $default = null) => optional($settings->get($key))->value ?? $default;
 
-        $whatsappNumber = (string) $setting('contact.whatsapp', '6281234567890');
+        $whatsappNumber = (string) $setting('contact.whatsapp', '6285111044812');
         $whatsappNumberDigits = SiteSetting::normalizeWhatsappNumber($whatsappNumber);
 
         $packageName = (string) $request->query('package', '');

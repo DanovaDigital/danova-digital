@@ -1,7 +1,7 @@
 {{-- Shared contact block: WhatsApp + short form. --}}
 @php
-    $email = optional($settings->get('contact.email'))->value ?? 'danovaagency@gmail.com';
-    $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) (optional($settings->get('contact.whatsapp'))->value ?? '6281234567890'));
+    $email = optional($settings->get('contact.email'))->value ?? 'tanya@danovadigital.com';
+    $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) (optional($settings->get('contact.whatsapp'))->value ?? '6285111044812'));
 @endphp
 <section id="{{ $id ?? 'kontak' }}" class="section">
     <div class="wrap">

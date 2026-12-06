@@ -14,10 +14,10 @@ class CmsSeeder extends Seeder
     public function run(): void
     {
         // Site settings - Contact
-        $this->upsertSetting('contact.email', 'danovaagency@gmail.com', 'contact');
+        $this->upsertSetting('contact.email', 'tanya@danovadigital.com', 'contact');
         $this->upsertSetting('contact.email_subject', 'Project Inquiry — Danova', 'contact');
         $this->upsertSetting('contact.email_body', "Hi Danova Team,\n\nNama:\nBrand/Usaha:\nWebsite/Sosmed:\nLayanan yang dibutuhkan: (Website / Landing Page / Brand System)\nBudget range:\nTimeline:\nTujuan:\n\nThanks,", 'contact');
-        $this->upsertSetting('contact.whatsapp', '6281234567890', 'contact');
+        $this->upsertSetting('contact.whatsapp', '6285111044812', 'contact');
         $this->upsertSetting('contact.whatsapp_prefill', 'Hi Danova, saya tertarik diskusi project website.', 'contact');
         $this->upsertSetting('contact.whatsapp_label', 'WhatsApp Kami', 'contact');
         $this->upsertSetting('contact.email_label', 'Email Danova', 'contact');

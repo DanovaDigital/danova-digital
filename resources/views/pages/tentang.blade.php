@@ -2,8 +2,8 @@
 
 @php
     $setting = fn (string $key, $default = null) => optional($settings->get($key))->value ?? $default;
-    $email = $setting('contact.email', 'danovaagency@gmail.com');
-    $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) $setting('contact.whatsapp', '6281234567890'));
+    $email = $setting('contact.email', 'tanya@danovadigital.com');
+    $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) $setting('contact.whatsapp', '6285111044812'));
     $waMessage = 'Halo Danova, saya mau tanya soal pembuatan website.';
 @endphp
 
