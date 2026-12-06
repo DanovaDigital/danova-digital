@@ -37,30 +37,38 @@
         </div>
     </section>
 
-    <section id="layanan" class="section section-alt">
+    <section id="layanan" class="section">
         <div class="wrap">
             <div class="section-head">
                 <span class="kicker">Layanan</span>
-                <h2>Layanan dan manfaatnya</h2>
+                <h2>Tiga hal yang paling sering bisnis butuhkan</h2>
             </div>
-            <div class="grid grid-3" data-collapse="4">
-                @foreach ([
-                    ['building', 'Website company profile', 'Kredibel di Google, lolos cek vendor dan tender, menggantikan brosur PDF.'],
-                    ['edit', 'Panel admin mandiri', 'Ubah layanan, artikel, dan harga tanpa developer.'],
-                    ['chart', 'Landing page siap iklan', 'Dengan Meta Pixel dan GA4 (alat ukur iklan): tahu leads datang dari mana, anggaran tidak terbuang.'],
-                    ['search', 'Audit dan redesain', 'Temukan penyebab pengunjung tidak menghubungi. Konversi naik tanpa tambah anggaran iklan.'],
-                    ['cog', 'Sistem kustom', 'Kalkulator, booking, CRM ringan (catatan prospek), API (sambungan antarsistem), dan pembayaran: kurangi proses manual.'],
-                    ['users', 'WhatsApp multi-admin', 'Chat dibagi ke beberapa admin, tidak ada yang telat dibalas.'],
-                    ['globe', 'Multibahasa ID/EN', 'Siap menjangkau buyer luar negeri.'],
-                    ['key', 'Kode dan akses milik Anda', 'Akses penuh diserahkan. Tidak terkunci pada satu vendor.'],
-                    ['mail', 'Domain dan email profesional', 'Alamat nama@usaha.com yang lebih dipercaya.'],
-                    ['shield', 'Perawatan dan pengembangan', 'Update, perbaikan, dan fitur baru, termasuk untuk website buatan vendor lain.'],
-                ] as [$icon, $title, $copy])
-                    <div class="card feature-stack lift">
-                        @include('partials.icon', ['name' => $icon])
-                        <h3>{{ $title }}</h3><p>{{ $copy }}</p>
-                    </div>
-                @endforeach
+            <div class="core">
+                <article class="core-item core-main">
+                    <span class="core-no">01</span>
+                    <h3>Website company profile</h3>
+                    <p>Calon klien mengecek Anda di Google sebelum menghubungi. Website yang rapi membuat Anda lolos cek vendor dan tender, dan menggantikan brosur PDF.</p>
+                    <ul class="core-points"><li>Panel admin untuk ubah isi sendiri</li><li>Bahasa Indonesia dan Inggris</li><li>Email nama@perusahaan.com</li></ul>
+                </article>
+                <article class="core-item">
+                    <span class="core-no">02</span>
+                    <h3>Landing page untuk iklan</h3>
+                    <p>Satu halaman fokus yang mengubah klik iklan jadi chat. Anda tahu iklan mana yang mendatangkan prospek.</p>
+                </article>
+                <article class="core-item">
+                    <span class="core-no">03</span>
+                    <h3>Sistem kustom</h3>
+                    <p>Booking, kalkulator harga, catatan prospek, atau pembayaran. Kurangi pekerjaan manual tim Anda.</p>
+                </article>
+            </div>
+            <div class="included">
+                <p class="included-title">Untuk semua proyek</p>
+                <ul>
+                    <li>Kode dan akses milik Anda</li>
+                    <li>Chat WhatsApp untuk beberapa admin</li>
+                    <li>Audit dan redesain website lama</li>
+                    <li>Perawatan, termasuk website buatan vendor lain</li>
+                </ul>
             </div>
         </div>
     </section>
