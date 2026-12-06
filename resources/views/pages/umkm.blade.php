@@ -79,9 +79,8 @@
         </div>
     </section>
 
-    @include('partials.sections.portfolio', ['context' => 'umkm', 'title' => 'Contoh website buatan kami', 'alt' => true])
-    @include('partials.sections.process')
-    @include('partials.sections.faq', ['alt' => true, 'context' => 'umkm_faq', 'message' => $waMessage, 'items' => [
+    @include('partials.sections.portfolio', ['context' => 'umkm', 'title' => 'Contoh website UMKM', 'sub' => 'Website usaha yang sudah kami buatkan.', 'alt' => true])
+    @include('partials.sections.faq', ['context' => 'umkm_faq', 'message' => $waMessage, 'items' => [
         ['Ada biaya bulanan?', 'Tidak ada. Yang ada hanya perpanjangan hosting dan domain per tahun, dan biayanya kami jelaskan di awal sebelum kamu bayar.'],
         ['Kalau saya tidak cocok dengan hasilnya?', 'Kamu lihat hasilnya dulu sebelum pelunasan, dan bisa minta revisi sampai sesuai.'],
         ['Saya bisa ubah sendiri?', 'Bisa. Produk, harga, dan foto bisa kamu ubah dari HP. Kami ajari caranya.'],

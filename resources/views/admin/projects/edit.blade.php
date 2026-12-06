@@ -50,6 +50,21 @@
             </div>
 
             <div class="field">
+                <label>Kategori</label>
+                <select name="segment">
+                    <option value="">Umum (tampil di beranda saja)</option>
+                    <option value="umkm" @selected(old('segment', $project->segment) === 'umkm')>UMKM (tampil juga di halaman UMKM)</option>
+                    <option value="bisnis" @selected(old('segment', $project->segment) === 'bisnis')>Bisnis (tampil juga di halaman Bisnis)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Alamat website (live)</label>
+                <input type="url" name="live_url" value="{{ old('live_url', $project->live_url) }}" placeholder="https://namausaha.com" />
+                <div class="help">Opsional. Isi hanya jika website masih online dan masih sesuai hasil kerja kita. Domainnya tampil di kartu portofolio.</div>
+            </div>
+
+            <div class="field">
                 <label>Year</label>
                 <input type="text" name="year" value="{{ old('year', $project->year) }}" />
             </div>

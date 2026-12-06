@@ -14,7 +14,7 @@
                     @include('partials.wa-button', ['label' => $waLabel ?? 'Chat WhatsApp', 'context' => $context, 'message' => $message, 'class' => 'btn btn-white'])
                 </div>
                 <ul class="contact-list">
-                    <li>@include('partials.icon', ['name' => 'chat'])+{{ $waDigits }}</li>
+                    <li>@include('partials.icon', ['name' => 'whatsapp'])<a href="{{ route('out.whatsapp', ['context' => $context . '_number', 'message' => $message]) }}" rel="nofollow" data-track-wa="{{ $context }}_number">+{{ $waDigits }}</a></li>
                     <li>@include('partials.icon', ['name' => 'mail'])<a href="mailto:{{ $email }}">{{ $email }}</a></li>
                 </ul>
             </div>

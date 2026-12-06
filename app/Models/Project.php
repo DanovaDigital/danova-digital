@@ -18,6 +18,8 @@ class Project extends Model
         'year',
         'duration',
         'hero_image_url',
+        'live_url',
+        'segment',
         'challenge',
         'solution',
         'results',
@@ -33,4 +35,14 @@ class Project extends Model
         'testimonial' => 'array',
         'is_published' => 'boolean',
     ];
+
+    public function liveDomain(): ?string
+    {
+        if (! $this->live_url) {
+            return null;
+        }
+        $host = parse_url($this->live_url, PHP_URL_HOST) ?: $this->live_url;
+
+        return preg_replace('/^www\./', '', $host);
+    }
 }

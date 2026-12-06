@@ -7,14 +7,14 @@
                 <span class="kicker">Portofolio</span>
                 <h2>{{ $title ?? 'Hasil karya kami' }}</h2>
             </div>
-            <p>Klik untuk lihat detail tiap proyek.</p>
+            <p>{{ $sub ?? 'Klik untuk lihat detail tiap proyek.' }}</p>
         </div>
         <div class="works scroll-x">
             @foreach ($projects as $project)
                 @php($img = $project->hero_image ? asset('storage/' . $project->hero_image) : $project->hero_image_url)
                 <a href="{{ route('work.detail', $project->slug) }}" class="work" data-track-portfolio="{{ $context ?? 'portfolio' }}" data-project-id="{{ $project->id }}">
                     <div class="work-frame">
-                        <div class="work-bar"><i></i><i></i><i></i></div>
+                        <div class="work-bar"><i></i><i></i><i></i>@if ($project->liveDomain())<span>{{ $project->liveDomain() }}</span>@endif</div>
                         @if ($img)
                             <img src="{{ $img }}" alt="Tampilan website {{ $project->title }}" loading="lazy" decoding="async" width="640" height="400">
                         @else
@@ -25,9 +25,17 @@
                         <div>
                             @if ($project->industry)<span class="work-tag">{{ $project->industry }}</span>@endif
                             <h3>{{ $project->title }}</h3>
+                            @if ($project->liveDomain())<span class="work-domain">@include('partials.icon', ['name' => 'globe']){{ $project->liveDomain() }}</span>@endif
                         </div>
                         <span class="work-go" aria-hidden="true">→</span>
                     </div>
+                    @if (($detailed ?? false) && $project->challenge)
+                        @php($firstResult = collect($project->results)->first())
+                        <p class="work-desc">{{ \Illuminate\Support\Str::limit($project->challenge, 110) }}</p>
+                        @if (is_array($firstResult) && ! empty($firstResult['metric']))
+                            <p class="work-result"><strong>{{ $firstResult['metric'] }}</strong> {{ $firstResult['label'] ?? '' }}</p>
+                        @endif
+                    @endif
                 </a>
             @endforeach
         </div>

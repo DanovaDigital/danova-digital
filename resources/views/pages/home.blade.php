@@ -49,5 +49,29 @@
 
     @include('partials.sections.portfolio', ['context' => 'home', 'title' => 'Hasil karya kami'])
     @include('partials.sections.process', ['alt' => true])
+
+    <section id="kenapa" class="section">
+        <div class="wrap why">
+            <div>
+                <span class="kicker">Kenapa Danova</span>
+                <h2>Jelas sejak awal, tanpa was-was</h2>
+                <p>Kami tim kecil yang fokus membuat website untuk usaha di Indonesia. Anda bicara langsung dengan orang yang mengerjakan website Anda.</p>
+                <a href="{{ route('tentang') }}" class="text-link">Kenalan dengan kami <span aria-hidden="true">→</span></a>
+            </div>
+            <ul class="why-list">
+                <li>@include('partials.icon', ['name' => 'eye'])<div><h3>Lihat dulu, baru lunas</h3><p>Bayar 50% di awal. Sisanya setelah Anda cek dan setuju.</p></div></li>
+                <li>@include('partials.icon', ['name' => 'shield'])<div><h3>Garansi 30 hari</h3><p>Ada error setelah online? Kami perbaiki tanpa biaya.</p></div></li>
+                <li>@include('partials.icon', ['name' => 'key'])<div><h3>Website milik Anda</h3><p>Akses penuh diserahkan. Tidak terkunci pada kami.</p></div></li>
+            </ul>
+        </div>
+    </section>
+
+    @include('partials.sections.faq', ['alt' => true, 'context' => 'home_faq', 'items' => [
+        ['Berapa biaya pembuatan website?', 'Website UMKM mulai dari paket hemat yang sudah termasuk hosting dan domain. Untuk website bisnis, biaya disesuaikan kebutuhan dan Anda terima penawaran tertulis setelah konsultasi gratis.'],
+        ['Berapa lama pengerjaannya?', 'Tergantung jumlah halaman dan fitur. Perkiraan waktunya kami sampaikan di awal, sebelum Anda membayar.'],
+        ['Saya belum tahu butuh website seperti apa.', 'Tidak masalah. Ceritakan usaha Anda lewat WhatsApp, kami bantu sarankan yang paling pas.'],
+        ['Bagaimana sistem pembayarannya?', '50% di awal, 50% setelah Anda melihat hasilnya dan setuju.'],
+        ['Kalau ada masalah setelah website online?', 'Ada garansi 30 hari untuk perbaikan error tanpa biaya. Setelah itu kami tetap bisa bantu perawatan.'],
+    ]])
     @include('partials.sections.contact', ['service' => 'konsultasi', 'context' => 'home_contact', 'message' => 'Halo Danova, saya mau konsultasi soal website untuk usaha saya.'])
 @endsection

@@ -12,22 +12,23 @@ class LandingPageController extends Controller
 {
     public function home(): View
     {
-        return view('pages.home', $this->shared() + ['projects' => $this->projects()->take(6)]);
+        return view('pages.home', $this->shared() + [
+            'projects' => $this->projects()->take(6),
+            'testimonials' => $this->testimonials(),
+        ]);
     }
 
     public function umkm(): View
     {
         return view('pages.umkm', $this->shared() + [
-            'testimonials' => $this->testimonials(),
-            'projects' => $this->projects(),
+            'projects' => $this->projects()->where('segment', 'umkm')->values(),
         ]);
     }
 
     public function bisnis(): View
     {
         return view('pages.bisnis', $this->shared() + [
-            'testimonials' => $this->testimonials(),
-            'projects' => $this->projects(),
+            'projects' => $this->projects()->where('segment', 'bisnis')->values(),
             'faqs' => Faq::query()->where('is_published', true)->orderBy('sort_order')->orderBy('id')->get(),
         ]);
     }

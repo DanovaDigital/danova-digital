@@ -73,8 +73,7 @@
         </div>
     </section>
 
-    @include('partials.sections.portfolio', ['context' => 'bisnis', 'title' => 'Hasil karya kami'])
-    @include('partials.sections.process', ['alt' => true])
+    @include('partials.sections.portfolio', ['context' => 'bisnis', 'title' => 'Studi kasus', 'sub' => 'Masalah klien, solusi kami, dan hasilnya.', 'detailed' => true, 'alt' => true])
     @include('partials.sections.faq', ['context' => 'bisnis_faq', 'message' => $waMessage, 'items' => $faqs->isNotEmpty()
         ? $faqs->map(fn ($f) => [$f->question, $f->answer])->all()
         : [
