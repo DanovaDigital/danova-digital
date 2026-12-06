@@ -101,7 +101,7 @@
     ]])
 
     <script>window.DANOVA = { track: @json(route('track', [], false)), gid: @json($ga4Id), mid: @json($metaPixelId) };</script>
-    <script defer src="{{ asset('js/site.js') }}?v=1"></script>
+    <script defer src="{{ asset('js/site.js') }}?v=2"></script>
 </body>
 
 </html>

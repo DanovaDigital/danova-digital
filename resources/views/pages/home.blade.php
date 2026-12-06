@@ -44,7 +44,7 @@
         <section class="section">
             <div class="wrap">
                 <div class="section-head"><h2>Hasil karya</h2></div>
-                <div class="grid grid-3">
+                <div class="grid grid-3 scroll-x">
                     @foreach ($projects as $project)
                         @php($img = $project->hero_image ? asset('storage/' . $project->hero_image) : $project->hero_image_url)
                         <a href="{{ route('work.detail', $project->slug) }}" class="card case" style="text-decoration:none;color:inherit" data-track-portfolio="home" data-project-id="{{ $project->id }}">
@@ -53,6 +53,7 @@
                         </a>
                     @endforeach
                 </div>
+                <p class="swipe-hint">Geser untuk lihat lainnya →</p>
             </div>
         </section>
     @endif

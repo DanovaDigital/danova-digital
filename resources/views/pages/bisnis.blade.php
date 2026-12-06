@@ -42,7 +42,7 @@
             <div class="section-head">
                 <h2>Layanan dan manfaatnya</h2>
             </div>
-            <div class="grid grid-3">
+            <div class="grid grid-3" data-collapse="4">
                 @foreach ([
                     ['building', 'Website company profile', 'Kredibel di Google, lolos cek vendor dan tender, menggantikan brosur PDF.'],
                     ['edit', 'Panel admin mandiri', 'Ubah layanan, artikel, dan harga tanpa developer.'],
@@ -70,7 +70,7 @@
                 <h2>Studi kasus</h2>
                 <p>Masalah, solusi, dan hasilnya.</p>
             </div>
-            <div class="grid grid-2">
+            <div class="grid grid-2 scroll-x">
                 @forelse ($projects as $project)
                     @php
                         $img = $project->hero_image ? asset('storage/' . $project->hero_image) : $project->hero_image_url;
@@ -92,11 +92,12 @@
                     <div class="card placeholder"><p>[ISI: studi kasus Masalah → Solusi → Hasil. Isi lewat admin → Proyek.]</p></div>
                 @endforelse
             </div>
+            <p class="swipe-hint">Geser untuk lihat lainnya →</p>
             <div class="card placeholder" style="margin-top:16px">
                 <p>[ISI: logo/nama klien (dengan izin).]</p>
             </div>
             @if ($testimonials->isNotEmpty())
-                <div class="grid grid-3" style="margin-top:16px">
+                <div class="grid grid-3 scroll-x" style="margin-top:16px">
                     @foreach ($testimonials->take(3) as $t)
                         <figure class="card quote">
                             <blockquote>“{{ $t->quote }}”</blockquote>

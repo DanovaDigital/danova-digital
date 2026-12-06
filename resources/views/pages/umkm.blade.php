@@ -52,7 +52,7 @@
     <section id="cocok" class="section">
         <div class="wrap">
             <div class="section-head"><h2>Cocok untuk usaha seperti ini</h2></div>
-            <div class="grid grid-3">
+            <div class="grid grid-3 grid-chips">
                 @foreach ([
                     ['food', 'Kuliner', 'Menu, harga, dan lokasi dalam satu link.'],
                     ['store', 'Toko & reseller', 'Katalog produk rapi, pesan langsung lewat WhatsApp.'],
@@ -84,7 +84,7 @@
     <section id="portofolio" class="section">
         <div class="wrap">
             <div class="section-head"><h2>Contoh website UMKM</h2></div>
-            <div class="grid grid-3">
+            <div class="grid grid-3 scroll-x">
                 @forelse ($projects as $project)
                     @php($img = $project->hero_image ? asset('storage/' . $project->hero_image) : $project->hero_image_url)
                     <a href="{{ route('work.detail', $project->slug) }}" class="card case" style="text-decoration:none;color:inherit" data-track-portfolio="umkm" data-project-id="{{ $project->id }}">
@@ -101,13 +101,14 @@
                     @endforeach
                 @endforelse
             </div>
+            <p class="swipe-hint">Geser untuk lihat lainnya →</p>
         </div>
     </section>
 
     <section class="section section-alt">
         <div class="wrap">
             <div class="section-head"><h2>Kata pelanggan</h2></div>
-            <div class="grid grid-3">
+            <div class="grid grid-3 scroll-x">
                 @forelse ($testimonials->take(3) as $t)
                     <figure class="card quote">
                         <blockquote>“{{ $t->quote }}”</blockquote>
@@ -121,6 +122,7 @@
                     @endforeach
                 @endforelse
             </div>
+            <p class="swipe-hint">Geser untuk lihat lainnya →</p>
         </div>
     </section>
 

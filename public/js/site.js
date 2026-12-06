@@ -64,6 +64,18 @@
     nav?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
+    // Long card lists: show the first few on phones, the rest behind one tap.
+    document.querySelectorAll('[data-collapse]').forEach(list => {
+        if (list.children.length <= Number(list.dataset.collapse)) return;
+        list.classList.add('is-collapsed');
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'btn btn-ghost btn-block show-more';
+        more.textContent = 'Lihat semua ' + list.children.length + ' layanan';
+        more.addEventListener('click', () => { list.classList.remove('is-collapsed'); more.remove(); });
+        list.after(more);
+    });
+
     // Short brief forms
     document.querySelectorAll('.quick-brief').forEach(box => {
         const form = box.querySelector('form');
