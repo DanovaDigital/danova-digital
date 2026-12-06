@@ -46,8 +46,8 @@ h1, h2, h3, h4, h5, h6, strong, b, th, dt, summary { font-weight: 600; }
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,.9); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid rgba(220,230,245,.8); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
-.brand { display: inline-flex; align-items: center; min-height: 44px; }
-.danova-logo { display: block; width: auto; height: 24px; max-width: 124px; object-fit: contain; object-position: left center; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+@include('partials.logo-styles')
 .nav { display: flex; gap: 6px; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; transition: background-color .2s, color .2s; }
 .nav a:hover { color: var(--accent); background: var(--accent-soft); }
@@ -277,7 +277,7 @@ a.case h3::after { content: '↗'; color: var(--accent); }
 
 /* Footer */
 .site-footer { background: var(--navy); color: #A9B8D3; padding: 64px 0 0; margin-top: 24px; }
-.site-footer .danova-logo { filter: brightness(0) invert(1); height: 26px; }
+.site-footer .danova-logo { color: #fff; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 48px; }
 .footer-brand p { margin: 14px 0 20px; max-width: 30ch; font-size: .95rem; }
 .footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }

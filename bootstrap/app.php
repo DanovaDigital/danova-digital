@@ -21,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Add analytics tracking to web middleware group
         $middleware->web(append: [
+            \App\Http\Middleware\SecurityHeaders::class,
             \App\Http\Middleware\TrackPageView::class,
         ]);
     })

@@ -62,36 +62,6 @@ return optional($settings->firstWhere('key', $key))->value ?? $default;
     </div>
     <div class="card" style="margin-bottom: 24px;">
         <div style="padding: 24px; border-bottom: 1px solid var(--light-gray);">
-            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">Branding</h3>
-            <p class="muted" style="font-size: 13px;">Logo website.</p>
-        </div>
-        <div style="padding: 24px; display: grid; gap: 20px;">
-            <div class="form-group" style="margin-bottom: 0;">
-                <label>Header Logo (Optional)</label>
-                <small class="muted" style="font-size: 12px; display: block; margin-bottom: 8px;">Tampil di menu atas dan footer (tinggi 24px). Pakai PNG/SVG transparan yang sudah dipotong rapat tanpa ruang kosong, supaya tidak terlihat terlalu besar atau terlalu kecil. Kosongkan untuk memakai logo bawaan.</small>
-
-                <div class="upload-zone" id="headerLogoZone">
-                    <input type="file" name="branding_header_logo" id="headerLogoInput" accept="image/*" style="display: none;" />
-                    <div class="upload-placeholder" @if($getValue('branding.header_logo')) style="display: none;" @endif>
-                        <svg width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                        </svg>
-                        <div class="upload-text">
-                            <strong>Click to upload</strong> or drag and drop
-                        </div>
-                        <div class="upload-hint">PNG, SVG with transparent background</div>
-                    </div>
-                    <div class="upload-preview" @if($getValue('branding.header_logo')) style="display: block;" @else style="display: none;" @endif>
-                        <img src="@if($getValue('branding.header_logo')){{ asset('storage/' . $getValue('branding.header_logo')) }}@endif" alt="Preview" />
-                        <button type="button" class="upload-remove">×</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        </div>
-    </div>
-    <div class="card" style="margin-bottom: 24px;">
-        <div style="padding: 24px; border-bottom: 1px solid var(--light-gray);">
             <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">Tracking iklan</h3>
             <p class="muted" style="font-size: 13px;">Opsional. Kosongkan jika tidak memakai iklan.</p>
         </div>
