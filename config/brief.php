@@ -2,6 +2,8 @@
 
 return [
     'services' => [
+        'umkm' => 'Website UMKM (mulai Rp500.000)',
+        'bisnis' => 'Website Bisnis / Company Profile',
         'audit' => 'Gratis Audit Website & Konsep Awal (Rp 0)',
         'website' => 'Website Profil Bisnis',
         'landing-page' => 'Landing Page Iklan',

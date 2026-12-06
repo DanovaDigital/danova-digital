@@ -1,4 +1,4 @@
-@php($defaultLogo = asset('images/DanovaBlue.png'))
+@php($defaultLogo = asset('images/DanovaBlue-480.webp'))
 <img
     class="danova-logo"
     src="{{ $customLogo ? asset('storage/' . $customLogo) : $defaultLogo }}"
@@ -7,6 +7,6 @@
         data-fallback="{{ $defaultLogo }}"
         onerror="this.onerror = null; this.src = this.dataset.fallback;"
     @else
-        width="2816" height="569"
+        width="480" height="97"
     @endif
 >

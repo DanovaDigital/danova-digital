@@ -75,7 +75,7 @@
 <main id="content" class="work-detail">
     <div class="case-bar">
         <div class="case-wrap">
-            <a class="case-back" href="{{ route('landing') }}#work"><span aria-hidden="true">←</span> Kembali</a>
+            <a class="case-back" href="{{ route('bisnis') }}#portofolio"><span aria-hidden="true">←</span> Kembali</a>
         </div>
     </div>
 

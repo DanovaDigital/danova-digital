@@ -1,4 +1,5 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /out/
 
-Sitemap: /sitemap.xml
+Sitemap: https://danovadigital.com/sitemap.xml

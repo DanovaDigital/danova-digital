@@ -1,14 +1,30 @@
 @php
     $siteUrl = route('landing');
     $organization = [
-        '@type' => 'Organization',
+        '@type' => ['Organization', 'ProfessionalService'],
         '@id' => $siteUrl . '#organization',
         'name' => 'Danova Digital',
         'url' => $siteUrl,
-        'logo' => asset('images/DanovaFavicon.png'),
+        'logo' => asset('images/DanovaFavicon-192.png'),
+        'image' => asset('images/DanovaBlue-480.png'),
+        'description' => 'Jasa pembuatan website untuk UMKM dan bisnis di Indonesia.',
+        'areaServed' => ['@type' => 'Country', 'name' => 'Indonesia'],
+        'priceRange' => 'Rp500.000+',
     ];
     if (!empty($organizationEmail)) {
         $organization['email'] = $organizationEmail;
+    }
+    if (!empty($organizationPhone)) {
+        $organization['telephone'] = $organizationPhone;
+    }
+    // Address is only published once the owner fills it in (site settings: contact.address / contact.city).
+    if (!empty($organizationAddress) || !empty($organizationCity)) {
+        $organization['address'] = array_filter([
+            '@type' => 'PostalAddress',
+            'streetAddress' => $organizationAddress ?? null,
+            'addressLocality' => $organizationCity ?? null,
+            'addressCountry' => 'ID',
+        ]);
     }
     $schema = [
         '@context' => 'https://schema.org',
@@ -19,6 +35,7 @@
                 '@id' => $siteUrl . '#website',
                 'name' => 'Danova Digital',
                 'url' => $siteUrl,
+                'inLanguage' => 'id-ID',
                 'publisher' => ['@id' => $organization['@id']],
             ],
         ],

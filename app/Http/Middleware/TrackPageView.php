@@ -35,7 +35,7 @@ class TrackPageView
         }
 
         // Exclude outbound tracking routes (these are tracked in analytics_events)
-        if ($request->is('out') || $request->is('out/*')) {
+        if ($request->is('out') || $request->is('out/*') || $request->is('track')) {
             return $response;
         }
 
@@ -67,9 +67,11 @@ class TrackPageView
         $pageKey = null;
         $projectId = null;
 
-        if ($routeName === 'landing' || $request->path() === '/') {
+        $landingKeys = ['landing' => 'home', 'umkm' => 'umkm', 'bisnis' => 'bisnis', 'tentang' => 'tentang'];
+
+        if (isset($landingKeys[$routeName]) || $request->path() === '/') {
             $pageType = 'landing';
-            $pageKey = 'home';
+            $pageKey = $landingKeys[$routeName] ?? 'home';
         } elseif ($routeName === 'work.detail') {
             $pageType = 'work_detail';
             $slug = $request->route('slug');

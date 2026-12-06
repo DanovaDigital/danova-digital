@@ -1,0 +1,107 @@
+@php
+    $setting = fn (string $key, $default = null) => optional($settings->get($key))->value ?? $default;
+    $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) $setting('contact.whatsapp', '6281234567890'));
+    $ga4Id = $setting('tracking.ga4_id');
+    $metaPixelId = $setting('tracking.meta_pixel_id');
+    $pageTitle = trim($__env->yieldContent('title', 'Danova Digital — Jasa Pembuatan Website'));
+    $pageDescription = trim($__env->yieldContent('description', 'Jasa pembuatan website untuk UMKM dan bisnis. Konsultasi gratis via WhatsApp.'));
+@endphp
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDescription }}">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#2454A5">
+    <link rel="icon" type="image/png" href="/images/DanovaFavicon-192.png">
+    <link rel="apple-touch-icon" href="/images/DanovaFavicon-192.png">
+    @include('partials.social-meta', ['socialTitle' => $pageTitle, 'socialDescription' => $pageDescription, 'socialImage' => null])
+    @include('partials.organization-schema', [
+        'organizationEmail' => $setting('contact.email'),
+        'organizationPhone' => $waDigits ? '+' . $waDigits : null,
+        'organizationCity' => $setting('contact.city'),
+        'organizationAddress' => $setting('contact.address'),
+    ])
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Instrument+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Instrument+Sans:wght@400;600&display=swap"></noscript>
+
+    <style>
+        @include('partials.site-styles')
+        @include('partials.floating-whatsapp-styles')
+    </style>
+</head>
+
+<body>
+    <a href="#content" class="skip-link">Langsung ke isi</a>
+
+    <header class="site-header" id="header">
+        <div class="wrap header-row">
+            <a href="{{ route('landing') }}" class="brand" aria-label="Danova Digital, ke beranda">
+                @include('partials.danova-logo', ['customLogo' => $setting('branding.header_logo')])
+            </a>
+
+            <nav class="nav" id="site-nav" aria-label="Navigasi utama">
+                @hasSection('nav')
+                    @yield('nav')
+                @else
+                    <a href="{{ route('landing') }}#layanan">Layanan</a>
+                    <a href="{{ route('bisnis') }}#portofolio">Portofolio</a>
+                    <a href="{{ route('umkm') }}#harga">Harga</a>
+                    <a href="{{ route('tentang') }}#kontak">Kontak</a>
+                @endif
+            </nav>
+
+            <div class="header-actions">
+                @include('partials.wa-button', [
+                    'label' => 'Chat WhatsApp',
+                    'context' => 'header',
+                    'message' => trim($__env->yieldContent('wa_message', 'Halo Danova, saya mau tanya soal pembuatan website.')),
+                    'class' => 'btn btn-primary btn-sm',
+                ])
+                <button type="button" class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="site-nav">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="content">
+        @yield('content')
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-row">
+            <div>
+                <a href="{{ route('landing') }}" class="brand" aria-label="Danova Digital, ke beranda">
+                    @include('partials.danova-logo', ['customLogo' => $setting('branding.header_logo')])
+                </a>
+                <p class="muted">Jasa pembuatan website untuk UMKM dan bisnis.</p>
+            </div>
+            <nav class="footer-links" aria-label="Tautan footer">
+                <a href="{{ route('umkm') }}">Website UMKM</a>
+                <a href="{{ route('bisnis') }}">Website Bisnis</a>
+                <a href="{{ route('tentang') }}">Tentang Kami</a>
+                <a href="{{ route('tentang') }}#kontak">Kontak</a>
+            </nav>
+        </div>
+        <p class="wrap muted small">© {{ date('Y') }} Danova Digital</p>
+    </footer>
+
+    @include('partials.floating-whatsapp', ['whatsappContext' => [
+        'context' => 'mobile_floating',
+        'message' => trim($__env->yieldContent('wa_message', 'Halo Danova, saya mau tanya soal pembuatan website.')),
+    ]])
+
+    <script>window.DANOVA = { track: @json(route('track', [], false)), gid: @json($ga4Id), mid: @json($metaPixelId) };</script>
+    <script defer src="{{ asset('js/site.js') }}?v=1"></script>
+</body>
+
+</html>

@@ -18,6 +18,8 @@
         .mobile-whatsapp svg { width: 1.55rem; height: 1.55rem; }
         .mobile-whatsapp:focus-visible { outline: 3px solid #2454a5; outline-offset: 3px; }
         body:has(#briefForm :focus) .mobile-whatsapp,
-        body:has(.mobile-nav.is-open) .mobile-whatsapp { display: none; }
+        body:has(.quick-brief :focus) .mobile-whatsapp,
+        body:has(.mobile-nav.is-open) .mobile-whatsapp,
+        body:has(.nav.is-open) .mobile-whatsapp { display: none; }
         footer { padding-bottom: max(5rem, calc(4.5rem + env(safe-area-inset-bottom))); }
     }

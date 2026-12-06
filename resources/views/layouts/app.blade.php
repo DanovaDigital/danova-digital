@@ -423,14 +423,14 @@
                 </a>
 
                 <nav class="nav-desktop" aria-label="Navigasi utama">
-                    <a href="/#services">Layanan</a>
-                    <a href="/#work">Portofolio</a>
-                    <a href="/#pricing">Harga</a>
-                    <a href="/#faq">FAQ</a>
+                    <a href="/#layanan">Layanan</a>
+                    <a href="/bisnis#portofolio">Portofolio</a>
+                    <a href="/umkm#harga">Harga</a>
+                    <a href="/tentang#kontak">Kontak</a>
                 </nav>
 
                 <div class="header-actions">
-                    <a href="/#brief" class="cta-button">Mulai brief</a>
+                    <a href="{{ route('out.whatsapp', ['context' => 'work_header'] + (isset($project) ? ['project_title' => $project['title']] : [])) }}" class="cta-button" rel="nofollow">Chat WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -448,26 +448,26 @@
                         @include('partials.danova-logo', ['customLogo' => $siteSettings['header_logo'] ?? null])
                     </a>
                     <p class="footer-desc">
-                        Danova adalah creative partner untuk web & visual system premium. Detail, hierarchy, dan craftsmanship yang terasa.
+                        Jasa pembuatan website untuk UMKM dan bisnis.
                     </p>
                 </div>
 
                 <div>
                     <div class="footer-heading">Jelajahi</div>
                     <ul class="footer-links">
-                        <li><a href="/#services">Layanan</a></li>
-                        <li><a href="/#work">Portofolio</a></li>
-                        <li><a href="/#pricing">Harga</a></li>
-                        <li><a href="/#faq">FAQ</a></li>
+                        <li><a href="/umkm">Website UMKM</a></li>
+                        <li><a href="/bisnis">Website Bisnis</a></li>
+                        <li><a href="/bisnis#portofolio">Portofolio</a></li>
+                        <li><a href="/tentang">Tentang Kami</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <div class="footer-heading">Layanan</div>
                     <ul class="footer-links">
-                        <li><a href="/#services">Website Profil Bisnis</a></li>
-                        <li><a href="/#services">Landing Page Iklan</a></li>
-                        <li><a href="/#services">Identitas Visual &amp; UI</a></li>
+                        <li><a href="/bisnis#layanan">Website Company Profile</a></li>
+                        <li><a href="/bisnis#layanan">Landing Page Iklan</a></li>
+                        <li><a href="/bisnis#audit">Audit Website Gratis</a></li>
                     </ul>
                 </div>
 
@@ -475,7 +475,7 @@
                     <div class="footer-heading">Kontak</div>
                     <ul class="footer-links">
                         <li><a href="{{ $danovaGmailHref }}" target="_blank" rel="noreferrer noopener">Email (Gmail)</a></li>
-                        <li><a href="/#brief">Mulai brief</a></li>
+                        <li><a href="/tentang#kontak">Kontak</a></li>
                     </ul>
                 </div>
             </div>
