@@ -53,6 +53,7 @@
                     ['globe', 'Multibahasa ID/EN', 'Siap menjangkau buyer luar negeri.'],
                     ['key', 'Kode dan akses milik Anda', 'Akses penuh diserahkan. Tidak terkunci pada satu vendor.'],
                     ['mail', 'Domain dan email profesional', 'Alamat nama@usaha.com yang lebih dipercaya.'],
+                    ['shield', 'Perawatan dan pengembangan', 'Update, perbaikan, dan fitur baru, termasuk untuk website buatan vendor lain.'],
                 ] as [$icon, $title, $copy])
                     <div class="card feature">
                         @include('partials.icon', ['name' => $icon])
@@ -153,7 +154,7 @@
             <div class="section-head">
                 <span class="eyebrow">Gratis</span>
                 <h2>Audit website gratis</h2>
-                <p>Website sepi pertanyaan? Kirim link-nya. Kami cek kecepatan, penawaran, dan alur kontak, lalu kirim catatan perbaikan. Tanpa kewajiban.</p>
+                <p>Website sepi pertanyaan? Kirim link-nya. Kami cek dan kirim catatan perbaikan. Tanpa kewajiban.</p>
                 <div class="btn-row">
                     @include('partials.wa-button', ['label' => 'Kirim link via WhatsApp', 'context' => 'bisnis_audit', 'message' => $auditMessage])
                 </div>

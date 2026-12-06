@@ -39,7 +39,25 @@
         </div>
     </section>
 
-    {{-- 3. Trust --}}
+    {{-- 3. Real work (only shown when projects exist) --}}
+    @if ($projects->isNotEmpty())
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head"><h2>Hasil karya</h2></div>
+                <div class="grid grid-3">
+                    @foreach ($projects as $project)
+                        @php($img = $project->hero_image ? asset('storage/' . $project->hero_image) : $project->hero_image_url)
+                        <a href="{{ route('work.detail', $project->slug) }}" class="card case" style="text-decoration:none;color:inherit" data-track-portfolio="home" data-project-id="{{ $project->id }}">
+                            @if ($img)<img src="{{ $img }}" alt="Tampilan website {{ $project->title }}" loading="lazy" decoding="async" width="640" height="400">@endif
+                            <h3>{{ $project->title }}</h3>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- 4. Trust --}}
     <section class="section">
         <div class="wrap">
             <div class="section-head">
@@ -71,7 +89,7 @@
         </div>
     </section>
 
-    {{-- 4. Closing CTA --}}
+    {{-- 5. Closing CTA --}}
     <section class="section">
         <div class="wrap">
             <div class="cta-band">

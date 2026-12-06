@@ -12,7 +12,7 @@ class LandingPageController extends Controller
 {
     public function home(): View
     {
-        return view('pages.home', $this->shared());
+        return view('pages.home', $this->shared() + ['projects' => $this->projects()->take(3)]);
     }
 
     public function umkm(): View
