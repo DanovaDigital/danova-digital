@@ -3,7 +3,7 @@
 @section('title', 'FAQ — Admin')
 
 @section('header-title', 'FAQ')
-@section('header-subtitle', 'Kelola pertanyaan yang sering ditanyakan di website')
+@section('header-subtitle', 'Kelola FAQ yang tampil di halaman Bisnis')
 
 @section('header-actions')
 <a class="btn btn-primary" href="{{ route('admin.faqs.create') }}">
@@ -19,8 +19,8 @@
     <table>
         <thead>
             <tr>
-                <th>Order</th>
-                <th>Question</th>
+                <th>Urutan</th>
+                <th>Pertanyaan</th>
                 <th>Status</th>
                 <th></th>
             </tr>
@@ -35,9 +35,9 @@
                 </td>
                 <td>
                     @if ($faq->is_published)
-                    <span class="pill" style="background: rgba(34, 197, 94, 0.1); color: #15803d;">Published</span>
+                    <span class="pill" style="background: rgba(34, 197, 94, 0.1); color: #15803d;">Tayang</span>
                     @else
-                    <span class="pill" style="background: rgba(107,107,107,0.1); color: #2A2A2A;">Draft</span>
+                    <span class="pill" style="background: rgba(107,107,107,0.1); color: #2A2A2A;">Draf</span>
                     @endif
                 </td>
                 <td>

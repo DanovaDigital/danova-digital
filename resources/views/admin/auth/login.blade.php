@@ -14,62 +14,51 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Instrument+Sans:wght@400;600&display=swap">
 
     <style>
+        @include('partials.brand-tokens')
         @include('partials.logo-styles')
 
-        :root {
-            --ink: #0F1E3A;
-            --text: #475569;
-            --muted: #64748B;
-            --accent: #2454A5;
-            --accent-2: #3B82F6;
-            --line: #DCE6F5;
-            --paper: #F5F8FE;
-            --navy: #0B1A36;
-            --danger: #B91C1C;
-        }
-
+        :root { --danger: #B91C1C; }
         * { box-sizing: border-box; margin: 0; }
+        :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
 
         body {
-            min-height: 100vh;
-            font: 400 16px/1.6 'Instrument Sans', system-ui, sans-serif;
+            font: 400 16px/1.6 var(--body);
             color: var(--text);
             background: var(--paper);
             -webkit-font-smoothing: antialiased;
         }
 
-        .login { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+        .login { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
 
-        /* Brand panel */
         .panel {
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 48px clamp(32px, 5vw, 72px);
-            background: linear-gradient(150deg, #0B1A36 0%, #173E80 70%, #2454A5 100%);
-            color: #C9D7EF;
+            display: grid;
+            align-content: center;
+            justify-items: start;
+            gap: clamp(22px, 3.5vw, 44px);
+            padding: clamp(32px, 6vw, 88px);
+            background-color: var(--navy);
+            background-image: linear-gradient(#FFFFFF09 1px, transparent 1px), linear-gradient(90deg, #FFFFFF09 1px, transparent 1px);
+            background-size: 44px 44px;
         }
-        .panel::before, .panel::after { content: ''; position: absolute; border-radius: 50%; border: 60px solid rgba(255, 255, 255, .04); }
-        .panel::before { width: 460px; height: 460px; right: -180px; top: -160px; }
-        .panel::after { width: 360px; height: 360px; left: -140px; bottom: -160px; }
-        .panel > * { position: relative; z-index: 1; }
-        .panel .danova-logo { color: #fff; }
-        .panel .danova-sub { color: #9FB2D3; }
-        .panel h1 { font: 600 clamp(1.8rem, 3vw, 2.5rem)/1.2 'Poppins', sans-serif; color: #fff; max-width: 16ch; letter-spacing: -.01em; }
-        .panel p { margin-top: 16px; max-width: 34ch; font-size: 1.05rem; }
-        .panel ul { list-style: none; padding: 0; margin-top: 32px; display: grid; gap: 12px; }
-        .panel li { display: flex; align-items: center; gap: 12px; font-size: .95rem; color: #E2EAF8; }
-        .panel li svg { flex: none; width: 20px; height: 20px; color: #9CC0FF; }
-        .panel small { font-size: .85rem; color: #8DA2C6; }
+        .panel .danova-logo { color: var(--white); }
+        .panel .danova-sub { color: #BCCDEA; }
+        .panel a { text-decoration: none; }
+        .panel-preview { width: 100%; max-width: 640px; color: #DCE6F5; }
+        .panel-preview img { display: block; width: 100%; height: auto; border: 1px solid #FFFFFF28; border-radius: 16px; }
+        .panel-preview figcaption { margin-top: 10px; font-size: .9rem; }
 
-        /* Form side */
-        .side { display: grid; place-items: center; padding: 48px 24px; }
-        .card { width: 100%; max-width: 400px; }
-        .card .danova-logo { display: none; margin-bottom: 32px; }
-        .card h2 { font: 600 1.6rem/1.25 'Poppins', sans-serif; color: var(--ink); }
-        .card .sub { margin: 6px 0 28px; color: var(--muted); }
+        .side { display: grid; place-items: center; padding: 36px 20px; }
+        .card {
+            width: 100%;
+            max-width: 460px;
+            padding: clamp(24px, 4vw, 42px);
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+        }
+        .mobile-brand { display: none; text-decoration: none; }
+        .card h1 { font: 600 clamp(1.6rem, 3vw, 2.1rem)/1.2 var(--head); color: var(--ink); letter-spacing: -.025em; }
+        .card .sub { margin: 8px 0 24px; color: var(--muted); }
 
         .alert { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; font-size: .92rem; margin-bottom: 20px; }
         .alert svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
@@ -83,7 +72,7 @@
             width: 100%;
             min-height: 52px;
             padding: 12px 14px;
-            font: 16px/1.4 'Instrument Sans', system-ui, sans-serif;
+            font: 16px/1.4 var(--body);
             color: var(--ink);
             background: #fff;
             border: 1px solid var(--line);
@@ -108,8 +97,8 @@
             width: 100%; min-height: 52px; margin-top: 8px;
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
             border: 0; border-radius: 12px; cursor: pointer;
-            font: 600 1rem 'Instrument Sans', system-ui, sans-serif; color: #fff;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            font: 600 1rem var(--body); color: #fff;
+            background: var(--grad);
             transition: opacity .2s;
         }
         .btn:hover { opacity: .92; }
@@ -119,42 +108,40 @@
         .btn.loading .spin { display: block; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        .foot { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; font-size: .88rem; color: var(--muted); }
-        .foot a { color: var(--accent); text-decoration: none; font-weight: 600; white-space: nowrap; }
+        .foot { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+        .foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: none; font-size: .9rem; font-weight: 600; }
         .foot a:hover { text-decoration: underline; }
-        .secure { display: inline-flex; align-items: center; gap: 6px; }
-        .secure svg { width: 15px; height: 15px; }
 
-        @media (max-width: 900px) {
+        @media (max-width: 820px) {
             .login { grid-template-columns: 1fr; }
             .panel { display: none; }
-            .card .danova-logo { display: inline-flex; }
-            .side { align-items: start; padding-top: 56px; }
+            .mobile-brand { display: inline-flex; margin-bottom: 24px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; animation: none !important; }
         }
     </style>
 </head>
 
 <body>
     <main class="login">
-        <section class="panel" aria-hidden="true">
-            @include('partials.danova-logo')
-            <div>
-                <h1>Kelola website dan leads dari satu tempat.</h1>
-                <p>Panel admin Danova Digital untuk tim internal.</p>
-                <ul>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Leads dan brief dari website</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>Portofolio, testimoni, dan FAQ</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Penawaran, invoice, dan dokumen</li>
-                </ul>
-            </div>
-            <small>© {{ date('Y') }} Danova Digital</small>
-        </section>
-
-        <section class="side">
-            <div class="card">
+        <div class="panel">
+            <a href="{{ route('landing') }}" aria-label="Danova Digital, ke beranda">
                 @include('partials.danova-logo')
-                <h2>Masuk ke admin</h2>
-                <p class="sub">Gunakan akun admin yang sudah disiapkan.</p>
+            </a>
+            <figure class="panel-preview">
+                <img src="{{ asset('images/showcase/kopergrosir-d.webp') }}" alt="Tampilan katalog di website Koper Grosir" width="1000" height="625">
+                <figcaption>Koper Grosir, salah satu karya Danova Digital</figcaption>
+            </figure>
+        </div>
+
+        <section class="side" aria-labelledby="login-title">
+            <div class="card">
+                <a href="{{ route('landing') }}" class="mobile-brand" aria-label="Danova Digital, ke beranda">
+                    @include('partials.danova-logo')
+                </a>
+                <h1 id="login-title">Masuk ke admin</h1>
+                <p class="sub">Kelola portofolio dan brief dari website Danova Digital.</p>
 
                 @if (! $isConfigured)
                     <div class="alert alert-error" role="alert">
@@ -175,14 +162,14 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('admin.login.submit') }}" id="login-form" novalidate>
+                <form method="POST" action="{{ route('admin.login.submit') }}" id="login-form">
                     @csrf
                     <div class="field">
                         <label for="username">Username</label>
                         <div class="control">
                             <input type="text" id="username" name="username" value="{{ old('username') }}"
                                 autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="100" required
-                                @if ($errors->any()) aria-invalid="true" aria-describedby="login-error" @endif
+                                @if ($errors->has('login')) aria-invalid="true" aria-describedby="login-error" @endif
                                 @if (! old('username')) autofocus @endif>
                         </div>
                     </div>
@@ -191,7 +178,7 @@
                         <div class="control">
                             <input type="password" id="password" name="password" class="with-toggle"
                                 autocomplete="current-password" maxlength="200" required
-                                @if ($errors->any()) aria-invalid="true" aria-describedby="login-error" @endif
+                                @if ($errors->has('login')) aria-invalid="true" aria-describedby="login-error" @endif
                                 @if (old('username')) autofocus @endif>
                             <button type="button" class="toggle" id="toggle-password" aria-label="Tampilkan password" aria-pressed="false">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
@@ -206,10 +193,6 @@
                 </form>
 
                 <div class="foot">
-                    <span class="secure">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        Sesi otomatis keluar setelah 60 menit tidak aktif
-                    </span>
                     <a href="{{ route('landing') }}">Ke website</a>
                 </div>
             </div>

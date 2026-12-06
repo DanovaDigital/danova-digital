@@ -3,19 +3,18 @@
 @section('title', 'Dashboard — Danova Admin')
 
 @section('header-title', 'Dashboard')
-@section('header-subtitle', 'Analytics & Operasional Website — ' . ($rangeLabel ?? '7 Hari Terakhir'))
+@section('header-subtitle', 'Aktivitas website dan brief klien · ' . ($rangeLabel ?? '7 Hari Terakhir'))
 
 @section('header-actions')
-<div style="display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 4px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm); background: var(--surface);" id="rangeFilterGroup">
+<nav class="dashboard-range" aria-label="Periode laporan">
     @foreach(['7d' => '7 Hari', '30d' => '30 Hari', 'month' => 'Bulan Ini', '90d' => '90 Hari'] as $key => $label)
         <a href="{{ route('admin.dashboard', ['range' => $key]) }}"
-           data-range="{{ $key }}"
-           class="btn btn-sm range-filter-btn {{ ($range ?? '7d') === $key ? 'btn-primary' : '' }}"
-           style="{{ ($range ?? '7d') === $key ? '' : 'border-color: transparent; background: transparent;' }}">
+           class="btn btn-sm"
+           @if ($range === $key) aria-current="true" @endif>
             {{ $label }}
         </a>
     @endforeach
-</div>
+</nav>
 @endsection
 
 @section('content')
@@ -25,14 +24,14 @@
         <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="flex-shrink: 0;">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
         </svg>
-        <span>Nomor WhatsApp bisnis masih menggunakan default dummy (<strong>6285111044812</strong>). Segera perbarui sebelum traffic masuk.</span>
+        <span>Nomor WhatsApp belum diisi di Pengaturan. Isi dulu supaya semua tombol WhatsApp di website tersambung.</span>
     </div>
     <a href="{{ route('admin.settings.index') }}" class="btn btn-sm" style="border-color: #F59E0B; color: #92400E;">Atur Sekarang</a>
 </div>
 @endif
 
 <!-- Analytics KPI Cards -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-bottom: 24px;">
     <div class="kpi-card">
         <div class="kpi-icon" style="background: var(--primary-light);">
             <svg width="24" height="24" fill="none" stroke="var(--primary)" viewBox="0 0 24 24">
@@ -43,7 +42,7 @@
         <div>
             <div class="kpi-label">Hari Ini</div>
             <div class="kpi-value">{{ number_format($todayViews) }}</div>
-            <div class="kpi-sublabel">{{ number_format($todayVisitors) }} unique visitors</div>
+            <div class="kpi-sublabel">{{ number_format($todayVisitors) }} pengunjung unik</div>
         </div>
     </div>
 
@@ -56,7 +55,7 @@
         <div>
             <div class="kpi-label" id="kpiPeriodLabel">{{ $rangeLabel ?? '7 Hari Terakhir' }}</div>
             <div class="kpi-value" id="kpiPeriodViews">{{ number_format($periodViews) }}</div>
-            <div class="kpi-sublabel" id="kpiPeriodVisitors">{{ number_format($periodVisitors) }} unique visitors</div>
+            <div class="kpi-sublabel" id="kpiPeriodVisitors">{{ number_format($periodVisitors) }} pengunjung unik</div>
         </div>
     </div>
 
@@ -69,7 +68,7 @@
         <div>
             <div class="kpi-label">Brief Masuk</div>
             <div class="kpi-value" id="kpiPeriodLeads">{{ number_format($periodLeads ?? 0) }}</div>
-            <div class="kpi-sublabel" id="kpiLeadSub">Total {{ number_format($totalLeads ?? 0) }} · {{ $leadConversionRate ?? 0 }}% conv.</div>
+            <div class="kpi-sublabel" id="kpiLeadSub">Total {{ number_format($totalLeads ?? 0) }} · {{ $leadConversionRate ?? 0 }}% konversi</div>
         </div>
     </div>
 
@@ -80,9 +79,9 @@
             </svg>
         </div>
         <div>
-            <div class="kpi-label">CTA Clicks</div>
-            <div class="kpi-value" id="kpiPeriodCta">{{ number_format($periodOutboundTotal ?? 0) }}</div>
-            <div class="kpi-sublabel" id="kpiCtaSub">{{ $ctaClickRate ?? 0 }}% klik · WA {{ number_format($periodWhatsAppClicks ?? 0) }}, Email {{ number_format($periodEmailClicks ?? 0) }}</div>
+            <div class="kpi-label">Klik WhatsApp</div>
+            <div class="kpi-value" id="kpiPeriodCta">{{ number_format($periodWhatsAppClicks) }}</div>
+            <div class="kpi-sublabel" id="kpiCtaSub">{{ $rangeLabel }}</div>
         </div>
     </div>
 </div>
@@ -97,7 +96,7 @@
                 </svg>
                 Brief Masuk Terbaru
             </h3>
-            <p class="muted" style="font-size: 13px;">Prospek terbaru dari kalkulator proyek landing page</p>
+            <p class="muted" style="font-size: 13px;">Calon klien yang mengisi formulir di website</p>
         </div>
         <a href="{{ route('admin.leads.index') }}" class="btn btn-sm">Lihat Semua</a>
     </div>
@@ -107,8 +106,7 @@
             <thead>
                 <tr>
                     <th>Brand / Usaha</th>
-                    <th>Layanan & Paket</th>
-                    <th>Estimasi</th>
+                    <th>Layanan</th>
                     <th>Waktu</th>
                     <th></th>
                 </tr>
@@ -122,11 +120,7 @@
                     </td>
                     <td>
                         <div style="font-weight: 500;">{{ $lead->service }}</div>
-                        @if($lead->plan)
-                        <div class="muted" style="font-size: 12px;">Paket {{ $lead->plan }}</div>
-                        @endif
                     </td>
-                    <td style="font-weight: 600; color: var(--primary);">{{ $lead->estimate ?: '—' }}</td>
                     <td class="muted" style="font-size: 12px; white-space: nowrap;">{{ $lead->updated_at->timezone(config('app.timezone'))->format('d/m/Y H:i') }}</td>
                     <td style="text-align: right;">
                         <a href="https://wa.me/{{ $lead->phone }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Hubungi WA</a>
@@ -139,7 +133,7 @@
     @else
         @include('admin.partials.empty-state', [
             'title' => 'Belum ada brief masuk',
-            'description' => 'Data calon klien dari kalkulator proyek akan tampil di sini untuk langsung Anda tindak lanjuti.',
+            'description' => 'Brief dari formulir website akan tampil di sini.',
         ])
     @endif
 </div>
@@ -152,7 +146,7 @@
                 <svg width="18" height="18" fill="none" stroke="var(--primary)" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
                 </svg>
-                Pageview Trend
+                Tren kunjungan
             </h3>
             <p class="muted" style="font-size: 13px;">{{ $rangeLabel ?? '7 Hari Terakhir' }}</p>
         </div>
@@ -167,7 +161,7 @@
                 <svg width="18" height="18" fill="none" stroke="var(--primary)" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
                 </svg>
-                Top Referrers
+                Sumber kunjungan
             </h3>
             <p class="muted" style="font-size: 13px;">{{ $rangeLabel ?? '7 Hari Terakhir' }}</p>
         </div>
@@ -191,51 +185,7 @@
     </div>
 </div>
 
-<!-- CTA Events Widget -->
-<div class="card" style="margin-bottom: 24px;">
-    <div style="padding: 20px 24px; border-bottom: 1px solid var(--light-gray);">
-        <h3 class="dash-heading">
-            <svg width="18" height="18" fill="none" stroke="var(--primary)" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
-            </svg>
-            CTA Performance
-        </h3>
-        <p class="muted" style="font-size: 13px;">Klik WhatsApp/Email/Pricing ({{ $rangeLabel ?? '7 Hari Terakhir' }})</p>
-    </div>
-    <div style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
-        <div style="padding: 14px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm); background: var(--surface);">
-            <div class="muted" style="font-size: 12px; margin-bottom: 6px;">WhatsApp</div>
-            <div style="font-size: 22px; font-weight: 600; color: var(--black);">{{ number_format($periodWhatsAppClicks ?? 0) }}</div>
-        </div>
-        <div style="padding: 14px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm); background: var(--surface);">
-            <div class="muted" style="font-size: 12px; margin-bottom: 6px;">Email (Gmail)</div>
-            <div style="font-size: 22px; font-weight: 600; color: var(--black);">{{ number_format($periodEmailClicks ?? 0) }}</div>
-        </div>
-        <div style="padding: 14px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm); background: var(--surface);">
-            <div class="muted" style="font-size: 12px; margin-bottom: 6px;">Pricing CTA</div>
-            <div style="font-size: 22px; font-weight: 600; color: var(--black);">{{ number_format($periodPricingClicks ?? 0) }}</div>
-        </div>
-    </div>
-
-    <div style="padding: 0 20px 20px;">
-        <div style="font-weight: 600; font-size: 13px; margin-bottom: 10px;">Top pricing (by clicks)</div>
-        @forelse($topPricingPackages ?? [] as $row)
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--light-gray);">
-            <div style="min-width: 0;">
-                <div style="font-size: 13px; font-weight: 600; color: var(--black); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ $row['package_name'] ?? 'Unknown' }}</div>
-                <div class="muted" style="font-size: 12px;">{{ $row['package_price'] ?? '' }}</div>
-            </div>
-            <div style="font-size: 13px; color: var(--primary); font-weight: 600; padding-left: 12px;">{{ number_format($row['clicks'] ?? 0) }}</div>
-        </div>
-        @empty
-        <div class="muted" style="text-align: center; padding: 18px; font-size: 13px;">
-            Belum ada data klik pricing
-        </div>
-        @endforelse
-    </div>
-</div>
-
-<!-- Top Projects & Device Breakdown -->
+<!-- Proyek terpopuler & Device Breakdown -->
 <div class="card" style="margin-bottom: 24px;">
     <div style="padding: 20px 24px; border-bottom: 1px solid var(--light-gray);">
         <h3 class="dash-heading">
@@ -271,14 +221,14 @@
     </div>
 </div>
 
-<!-- Top Projects Table -->
+<!-- Proyek terpopuler Table -->
 <div class="card">
     <div style="padding: 20px 24px; border-bottom: 1px solid var(--light-gray);">
         <h3 class="dash-heading">
             <svg width="18" height="18" fill="none" stroke="var(--primary)" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
             </svg>
-            Top Projects
+            Proyek terpopuler
         </h3>
         <p class="muted" style="font-size: 13px;">Project paling banyak dilihat ({{ $rangeLabel ?? '7 Hari Terakhir' }})</p>
     </div>
@@ -287,7 +237,7 @@
             <tr>
                 <th>Project</th>
                 <th style="text-align: center;">Views</th>
-                <th style="text-align: center;">Unique Visitors</th>
+                <th style="text-align: center;">Pengunjung unik</th>
                 <th></th>
             </tr>
         </thead>
@@ -319,7 +269,7 @@
     </table>
 </div>
 
-<!-- Top Projects End -->
+<!-- Proyek terpopuler End -->
 
 <style>
     .dash-heading {
@@ -333,7 +283,7 @@
 
     .dashboard-charts-grid {
         display: grid;
-        grid-template-columns: 2fr 1fr;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
         gap: 24px;
         margin-bottom: 24px;
     }
@@ -369,8 +319,6 @@
         color: var(--medium-gray);
         font-weight: 600;
         margin-bottom: 4px;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
     }
 
     .kpi-value {
@@ -387,39 +335,28 @@
         color: var(--medium-gray);
     }
 
-    .quick-action-card {
+    .dashboard-range {
         display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 14px;
-        background: var(--surface);
-        border: 1px solid var(--light-gray);
+        flex-wrap: wrap;
+        padding: 4px;
+        gap: 3px;
+        background: var(--paper);
+        border: 1px solid var(--line);
         border-radius: var(--radius-sm);
-        text-decoration: none;
-        color: var(--black);
-        transition: all 0.2s ease;
     }
 
-    .quick-action-card:hover {
-        background: var(--white);
-        border-color: var(--primary);
-        transform: translateY(-2px);
-    }
+    .dashboard-range .btn { min-height: 36px; padding-inline: 10px; border-color: transparent; background: transparent; }
+    .dashboard-range .btn:hover { color: var(--accent); background: var(--accent-soft); }
+    .dashboard-range .btn[aria-current] { color: var(--white); background: var(--accent); }
 
-    .quick-action-card svg {
-        color: var(--primary);
-        flex-shrink: 0;
+    @media (max-width: 768px) {
+        .dashboard-range .btn { min-height: 44px; }
     }
 </style>
 
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-    $(function () {
-        function formatNum(n) {
-            return Number(n || 0).toLocaleString('id-ID');
-        }
-
+    if (typeof Chart !== 'undefined') {
         function formatLabels(trendData) {
             return (trendData || []).map(function (d) {
                 var date = new Date(d.date);
@@ -429,12 +366,12 @@
 
         var initialTrend = @json($dailyTrend);
         var ctx = document.getElementById('trendChart').getContext('2d');
-        var trendChart = new Chart(ctx, {
+        new Chart(ctx, {
             type: 'line',
             data: {
                 labels: formatLabels(initialTrend),
                 datasets: [{
-                    label: 'Total Views',
+                    label: 'Total kunjungan',
                     data: initialTrend.map(function (d) { return d.views; }),
                     borderColor: '#2454A5',
                     backgroundColor: 'rgba(36, 84, 165, 0.1)',
@@ -442,7 +379,7 @@
                     fill: true,
                     tension: 0.4
                 }, {
-                    label: 'Unique Visitors',
+                    label: 'Pengunjung unik',
                     data: initialTrend.map(function (d) { return d.unique_visitors; }),
                     borderColor: '#059669',
                     backgroundColor: 'rgba(5, 150, 105, 0.1)',
@@ -475,40 +412,6 @@
                 }
             }
         });
-
-        $('.range-filter-btn').on('click', function (e) {
-            e.preventDefault();
-            var $btn = $(this);
-            var url = $btn.attr('href');
-            var range = $btn.data('range');
-
-            $('.range-filter-btn')
-                .removeClass('btn-primary')
-                .css({ borderColor: 'transparent', background: 'transparent' });
-            $btn
-                .addClass('btn-primary')
-                .css({ borderColor: '', background: '' });
-
-            $.getJSON(url, { format: 'json' }).done(function (res) {
-                $('#kpiPeriodLabel').text(res.rangeLabel);
-                $('#kpiPeriodViews').text(formatNum(res.periodViews));
-                $('#kpiPeriodVisitors').text(formatNum(res.periodVisitors) + ' unique visitors');
-                $('#kpiPeriodLeads').text(formatNum(res.periodLeads));
-                $('#kpiLeadSub').text('Total ' + formatNum(res.totalLeads) + ' · ' + res.leadConversionRate + '% conv.');
-                $('#kpiPeriodCta').text(formatNum(res.periodOutboundTotal));
-                $('#kpiCtaSub').text(res.ctaClickRate + '% klik · WA ' + formatNum(res.periodWhatsAppClicks) + ', Email ' + formatNum(res.periodEmailClicks));
-                $('.header-subtitle').text('Analytics & Operasional Website — ' + res.rangeLabel);
-
-                trendChart.data.labels = formatLabels(res.dailyTrend);
-                trendChart.data.datasets[0].data = (res.dailyTrend || []).map(function (d) { return d.views; });
-                trendChart.data.datasets[1].data = (res.dailyTrend || []).map(function (d) { return d.unique_visitors; });
-                trendChart.update();
-
-                if (window.history && window.history.replaceState) {
-                    window.history.replaceState(null, '', url);
-                }
-            });
-        });
-    });
+    }
 </script>
 @endsection

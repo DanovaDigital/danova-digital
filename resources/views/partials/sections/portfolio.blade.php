@@ -11,7 +11,7 @@
         </div>
         <div class="works scroll-x">
             @foreach ($projects as $project)
-                @php($img = $project->hero_image ? asset('storage/' . $project->hero_image) : $project->hero_image_url)
+                @php($img = $project->previewImageUrl())
                 <a href="{{ route('work.detail', $project->slug) }}" class="work" data-track-portfolio="{{ $context ?? 'portfolio' }}" data-project-id="{{ $project->id }}">
                     <div class="work-frame">
                         <div class="work-bar"><i></i><i></i><i></i>@if ($project->liveDomain())<span>{{ $project->liveDomain() }}</span>@endif</div>

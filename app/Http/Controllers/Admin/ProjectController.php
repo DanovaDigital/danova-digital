@@ -78,9 +78,13 @@ class ProjectController extends Controller
             'hero_image_url' => ['nullable', 'string'],
             'challenge' => ['nullable', 'string'],
             'solution' => ['nullable', 'string'],
+            'results_text' => ['nullable', 'string', 'max:2000'],
+            'features_text' => ['nullable', 'string', 'max:3000'],
+            'testimonial_text' => ['nullable', 'string', 'max:1000'],
+            'testimonial_author' => ['nullable', 'string', 'max:120'],
+            'testimonial_role' => ['nullable', 'string', 'max:160'],
             'results_json' => ['nullable', 'json'],
             'features_json' => ['nullable', 'json'],
-            'tech_json' => ['nullable', 'json'],
             'testimonial_json' => ['nullable', 'json'],
         ];
     }
@@ -103,10 +107,15 @@ class ProjectController extends Controller
             'hero_image_url' => $data['hero_image_url'] ?? null,
             'challenge' => $data['challenge'] ?? null,
             'solution' => $data['solution'] ?? null,
-            'results' => $this->decodeJsonOrNull($data['results_json'] ?? null),
-            'features' => $this->decodeJsonOrNull($data['features_json'] ?? null),
-            'tech' => $this->decodeJsonOrNull($data['tech_json'] ?? null),
-            'testimonial' => $this->decodeJsonOrNull($data['testimonial_json'] ?? null),
+            'results' => array_key_exists('results_text', $data)
+                ? $this->parseResults($data['results_text'])
+                : $this->decodeJsonOrNull($data['results_json'] ?? null),
+            'features' => array_key_exists('features_text', $data)
+                ? $this->parseLines($data['features_text'])
+                : $this->decodeJsonOrNull($data['features_json'] ?? null),
+            'testimonial' => array_key_exists('testimonial_text', $data)
+                ? $this->parseTestimonial($data)
+                : $this->decodeJsonOrNull($data['testimonial_json'] ?? null),
         ];
     }
 
@@ -138,5 +147,38 @@ class ProjectController extends Controller
         $decoded = json_decode($json, true);
 
         return json_last_error() === JSON_ERROR_NONE ? $decoded : null;
+    }
+
+    /** "angka | keterangan" per line. */
+    private function parseResults(?string $text): ?array
+    {
+        $rows = [];
+        foreach ($this->parseLines($text) ?? [] as $line) {
+            [$metric, $label] = array_pad(array_map('trim', explode('|', $line, 2)), 2, '');
+            $rows[] = $label === '' ? ['metric' => '', 'label' => $metric] : ['metric' => $metric, 'label' => $label];
+        }
+
+        return $rows ?: null;
+    }
+
+    private function parseLines(?string $text): ?array
+    {
+        $lines = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $text) ?: [])));
+
+        return $lines ?: null;
+    }
+
+    private function parseTestimonial(array $data): ?array
+    {
+        $text = trim((string) ($data['testimonial_text'] ?? ''));
+        if ($text === '') {
+            return null;
+        }
+
+        return [
+            'text' => $text,
+            'author' => trim((string) ($data['testimonial_author'] ?? '')) ?: null,
+            'role' => trim((string) ($data['testimonial_role'] ?? '')) ?: null,
+        ];
     }
 }

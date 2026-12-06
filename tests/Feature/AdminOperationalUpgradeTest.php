@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Http\Middleware\AdminSessionAuth;
+use App\Models\AnalyticsEvent;
 use App\Models\BusinessDocument;
 use App\Models\Lead;
+use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -71,6 +73,76 @@ class AdminOperationalUpgradeTest extends TestCase
                 ->get(route('admin.dashboard', ['range' => $range]))
                 ->assertOk();
         }
+    }
+
+    public function test_admin_keeps_website_modules_and_business_documents(): void
+    {
+        $this->withSession([AdminSessionAuth::SESSION_KEY => true]);
+
+        foreach (['/admin/pricing-plans', '/admin/media', '/admin/settings/create'] as $path) {
+            $this->get($path)->assertNotFound();
+        }
+
+        $this->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee(route('admin.projects.index'))
+            ->assertSee(route('admin.testimonials.index'))
+            ->assertSee(route('admin.faqs.index'))
+            ->assertSee(route('admin.documents.index'))
+            ->assertDontSee('Paket Harga');
+
+        $this->get(route('admin.leads.index'))->assertOk()->assertDontSee('Kalkulator proyek');
+    }
+
+    public function test_settings_only_update_fields_consumed_by_the_website(): void
+    {
+        SiteSetting::setValue('hero.feature1_title', 'Konten lama');
+
+        $this->withSession([AdminSessionAuth::SESSION_KEY => true])
+            ->get(route('admin.settings.index'))
+            ->assertOk()
+            ->assertDontSee('Konten lama')
+            ->assertDontSee('Advanced Settings');
+
+        $this->post(route('admin.settings.bulk-update'), [
+            'settings' => ['hero.feature1_title' => 'Jangan diubah'],
+        ])->assertSessionHasErrors('settings');
+
+        $this->post(route('admin.settings.bulk-update'), [
+            'settings' => ['contact.email' => 'invalid'],
+        ])->assertSessionHasErrors('settings.contact.email');
+
+        $this->post(route('admin.settings.bulk-update'), [
+            'settings' => ['contact.whatsapp' => '0812-3456-7890', 'contact.email' => 'halo@example.com'],
+        ])->assertRedirect(route('admin.settings.index'))->assertSessionHas('success');
+
+        $this->assertSame('Konten lama', SiteSetting::getValue('hero.feature1_title'));
+        $this->get(route('landing'))
+            ->assertOk()
+            ->assertSee('+6281234567890')
+            ->assertSee('mailto:halo@example.com');
+    }
+
+    public function test_dashboard_counts_whatsapp_clicks_from_both_current_website_flows(): void
+    {
+        foreach ([
+            ['outbound', 'whatsapp', now()->subMinute()],
+            ['interaction', 'whatsapp_click', now()->subMinute()],
+            ['outbound', 'pricing', now()->subMinute()],
+            ['outbound', 'whatsapp', now()->subDays(8)],
+        ] as [$type, $name, $time]) {
+            AnalyticsEvent::create([
+                'event_type' => $type,
+                'event_name' => $name,
+                'occurred_at' => $time,
+                'visitor_token' => 'test-visitor',
+            ]);
+        }
+
+        $this->withSession([AdminSessionAuth::SESSION_KEY => true])
+            ->getJson(route('admin.dashboard', ['range' => '7d']))
+            ->assertOk()
+            ->assertJsonPath('periodWhatsAppClicks', 2);
     }
 
     public function test_business_document_lifecycle_conversion_and_pdf_generation(): void

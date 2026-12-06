@@ -3,14 +3,14 @@
 @section('title', 'Pricing — Admin')
 
 @section('header-title', 'Paket Harga')
-@section('header-subtitle', 'Kelola paket harga layanan')
+@section('header-subtitle', 'Hanya dipakai untuk catatan brief. Tidak tampil di website.')
 
 @section('header-actions')
 <a class="btn btn-primary" href="{{ route('admin.pricing-plans.create') }}">
     <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
     </svg>
-    Tambah Pricing
+    Tambah Paket Harga
 </a>
 @endsection
 
@@ -19,7 +19,7 @@
     <table>
         <thead>
             <tr>
-                <th>Order</th>
+                <th>Urutan</th>
                 <th>Nama</th>
                 <th>Harga</th>
                 <th>Status</th>
@@ -39,9 +39,9 @@
                 <td>{{ $plan->price }}</td>
                 <td>
                     @if ($plan->is_published)
-                    <span class="pill" style="background: rgba(34, 197, 94, 0.1); color: #15803d;">Published</span>
+                    <span class="pill" style="background: rgba(34, 197, 94, 0.1); color: #15803d;">Tayang</span>
                     @else
-                    <span class="pill" style="background: rgba(107,107,107,0.1); color: #2A2A2A;">Draft</span>
+                    <span class="pill" style="background: rgba(107,107,107,0.1); color: #2A2A2A;">Draf</span>
                     @endif
                 </td>
                 <td>
@@ -70,7 +70,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
                     </svg>
                     <div style="font-weight: 500;">Belum ada pricing plan</div>
-                    <div style="font-size: 12px; margin-top: 4px;">Klik tombol "Tambah Pricing" untuk membuat yang pertama</div>
+                    <div style="font-size: 12px; margin-top: 4px;">Klik tombol "Tambah Paket Harga" untuk membuat yang pertama</div>
                 </td>
             </tr>
             @endforelse

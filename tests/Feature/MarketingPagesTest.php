@@ -44,10 +44,15 @@ class MarketingPagesTest extends TestCase
 
         $this->get(route('out.whatsapp', ['context' => 'umkm_hero', 'message' => 'Halo Danova, saya mau tanya paket website UMKM']))
             ->assertRedirectContains('text=Halo%20Danova%2C%20saya%20mau%20tanya%20paket%20website%20UMKM');
+
+        $this->assertDatabaseCount('leads', 0);
     }
 
     public function test_short_brief_saves_umkm_lead(): void
     {
+        $this->get(route('landing'))->assertSee('Atau isi form singkat');
+        $this->get(route('umkm'))->assertSee('Atau isi form singkat');
+
         $this->postJson(route('brief.store'), [
             'draft_id' => (string) Str::uuid(),
             'brand' => 'Warung Bu Sari',

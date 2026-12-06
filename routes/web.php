@@ -5,8 +5,6 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DocumentController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\LeadController as AdminLeadController;
-use App\Http\Controllers\Admin\MediaController;
-use App\Http\Controllers\Admin\PricingPlanController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Admin\TestimonialController;
@@ -41,7 +39,7 @@ Route::get('/sitemap.xml', function () {
         ];
     }
 
-    foreach (Project::query()->select(['slug', 'updated_at'])->orderBy('id')->get() as $project) {
+    foreach (Project::query()->where('is_published', true)->select(['slug', 'updated_at'])->orderBy('id')->get() as $project) {
         $urls[] = [
             'loc' => $baseUrl . route('work.detail', ['slug' => $project->slug], false),
             'lastmod' => optional($project->updated_at)->toAtomString() ?: $now,
@@ -79,12 +77,11 @@ Route::prefix('admin')
 
             Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-            Route::resource('pricing-plans', PricingPlanController::class);
-            Route::resource('projects', ProjectController::class);
-            Route::resource('testimonials', TestimonialController::class);
-            Route::resource('faqs', FaqController::class);
-            Route::resource('settings', SiteSettingController::class)->except(['show']);
+            Route::resource('projects', ProjectController::class)->except(['show']);
+            Route::get('/projects/{project}', [WorkController::class, 'preview'])->name('projects.show');
+            Route::resource('testimonials', TestimonialController::class)->except(['show']);
+            Route::resource('faqs', FaqController::class)->except(['show']);
+            Route::get('/settings', [SiteSettingController::class, 'index'])->name('settings.index');
             Route::post('/settings/bulk-update', [SiteSettingController::class, 'bulkUpdate'])->name('settings.bulk-update');
-            Route::resource('media', MediaController::class)->except(['show']);
         });
     });

@@ -419,7 +419,7 @@
         <div class="container">
             <div class="header-content">
                 <a href="/" class="logo">
-                    @include('partials.danova-logo', ['customLogo' => $siteSettings['header_logo'] ?? null])
+                    @include('partials.danova-logo')
                 </a>
 
                 <nav class="nav-desktop" aria-label="Navigasi utama">
@@ -445,7 +445,7 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="/" class="footer-logo">
-                        @include('partials.danova-logo', ['customLogo' => $siteSettings['header_logo'] ?? null])
+                        @include('partials.danova-logo')
                     </a>
                     <p class="footer-desc">
                         Jasa pembuatan website untuk UMKM dan bisnis.

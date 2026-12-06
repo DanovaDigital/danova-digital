@@ -53,24 +53,21 @@ class DashboardController extends Controller
         $periodLeads = Lead::whereBetween('created_at', [$start, $end])->count();
         $recentLeads = Lead::latest('updated_at')->limit(5)->get();
 
-        // Outbound / CTA events by selected range
-        $periodOutboundTotal = AnalyticsEvent::getOutboundTotalBetween($start, $end);
-        $periodOutboundCounts = AnalyticsEvent::getOutboundCountsBetween($start, $end);
-        $periodWhatsAppClicks = $periodOutboundCounts['whatsapp'] ?? 0;
-        $periodEmailClicks = $periodOutboundCounts['email'] ?? 0;
-        $periodPricingClicks = $periodOutboundCounts['pricing'] ?? 0;
-        $topPricingPackages = AnalyticsEvent::getTopPricingPackagesBetween($start, $end, 5);
+        // Redirected buttons and the direct WhatsApp link shown after the brief.
+        $periodWhatsAppClicks = AnalyticsEvent::query()
+            ->whereBetween('occurred_at', [$start, $end])
+            ->where(fn ($events) => $events
+                ->where(fn ($outbound) => $outbound->where('event_type', 'outbound')->where('event_name', 'whatsapp'))
+                ->orWhere(fn ($interaction) => $interaction->where('event_type', 'interaction')->where('event_name', 'whatsapp_click')))
+            ->count();
 
         $leadConversionRate = $periodVisitors > 0
             ? round(($periodLeads / $periodVisitors) * 100, 1)
             : 0.0;
-        $ctaClickRate = $periodVisitors > 0
-            ? round(($periodOutboundTotal / $periodVisitors) * 100, 1)
-            : 0.0;
 
         // Operational readiness check
         $whatsappValue = (string) (SiteSetting::where('key', 'contact.whatsapp')->value('value') ?? '');
-        $isDummyWhatsapp = $whatsappValue === '' || SiteSetting::normalizeWhatsappNumber($whatsappValue) === '6285111044812';
+        $isDummyWhatsapp = $whatsappValue === '' || SiteSetting::normalizeWhatsappNumber($whatsappValue) === '6281234567890';
 
         $payload = compact(
             'range',
@@ -86,13 +83,8 @@ class DashboardController extends Controller
             'totalLeads',
             'periodLeads',
             'recentLeads',
-            'periodOutboundTotal',
             'periodWhatsAppClicks',
-            'periodEmailClicks',
-            'periodPricingClicks',
-            'topPricingPackages',
             'leadConversionRate',
-            'ctaClickRate',
             'isDummyWhatsapp'
         );
 

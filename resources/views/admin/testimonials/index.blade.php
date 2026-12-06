@@ -10,7 +10,7 @@
     <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
     </svg>
-    Tambah Testimonial
+    Tambah Testimoni
 </a>
 @endsection
 
@@ -19,9 +19,9 @@
     <table>
         <thead>
             <tr>
-                <th>Order</th>
+                <th>Urutan</th>
                 <th>Nama</th>
-                <th>Quote</th>
+                <th>Kutipan</th>
                 <th>Avatar</th>
                 <th>Status</th>
                 <th></th>
@@ -50,9 +50,9 @@
                 </td>
                 <td>
                     @if ($t->is_published)
-                    <span class="pill" style="background: rgba(34, 197, 94, 0.1); color: #15803d;">Published</span>
+                    <span class="pill" style="background: rgba(34, 197, 94, 0.1); color: #15803d;">Tayang</span>
                     @else
-                    <span class="pill" style="background: rgba(107,107,107,0.1); color: #2A2A2A;">Draft</span>
+                    <span class="pill" style="background: rgba(107,107,107,0.1); color: #2A2A2A;">Draf</span>
                     @endif
                 </td>
                 <td>
@@ -81,7 +81,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
                     </svg>
                     <div style="font-weight: 500;">Belum ada testimonial</div>
-                    <div style="font-size: 12px; margin-top: 4px;">Klik tombol "Tambah Testimonial" untuk membuat yang pertama</div>
+                    <div style="font-size: 12px; margin-top: 4px;">Klik tombol "Tambah Testimoni" untuk membuat yang pertama</div>
                 </td>
             </tr>
             @endforelse

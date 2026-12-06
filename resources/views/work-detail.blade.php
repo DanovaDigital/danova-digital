@@ -1,13 +1,18 @@
 @extends('layouts.site')
 
 @php
-    $img = $project->hero_image ? asset('storage/' . $project->hero_image) : $project->hero_image_url;
-    $results = collect($project->results ?? [])->filter();
-    $features = collect($project->features ?? [])->filter();
-    $tech = collect($project->tech ?? [])->filter();
+    $image = $project->previewImageUrl();
+    $domain = $project->liveDomain();
+    $results = collect($project->results ?? [])->map(fn ($result) => is_array($result)
+        ? ['metric' => $result['metric'] ?? null, 'label' => $result['label'] ?? null]
+        : ['metric' => null, 'label' => $result]
+    )->filter(fn ($result) => filled($result['metric']) || filled($result['label']));
+    $features = collect($project->features ?? [])->filter(fn ($feature) => filled($feature));
     $quote = $project->testimonial ?? [];
+    $attribution = array_filter([$quote['author'] ?? null, $quote['role'] ?? null]);
     $waMessage = 'Halo Danova, saya lihat portofolio "' . $project->title . '". Saya mau website serupa.';
-    $meta = array_filter(['Klien' => $project->client, 'Industri' => $project->industry, 'Tahun' => $project->year, 'Durasi' => $project->duration]);
+    $meta = array_filter(['Klien' => $project->client, 'Tahun' => $project->year, 'Durasi' => $project->duration]);
+    $hasStory = $project->challenge || $project->solution;
 @endphp
 
 @section('title', $project->title . ' — Portofolio Danova Digital')
@@ -15,106 +20,109 @@
 @section('wa_message', $waMessage)
 
 @section('content')
-    <section class="case-head-sec">
+    <header class="case-hero">
         <div class="wrap">
-            <nav class="crumbs" aria-label="Breadcrumb">
-                <a href="{{ route('landing') }}">Beranda</a><span aria-hidden="true">/</span>
-                <a href="{{ route('landing') }}#portofolio">Portofolio</a><span aria-hidden="true">/</span>
-                <span aria-current="page">{{ $project->title }}</span>
-            </nav>
-            <div class="case-intro">
-                <div>
-                    @if ($project->industry)<span class="work-tag">{{ $project->industry }}</span>@endif
+            @if ($preview)
+                <a href="{{ route('admin.projects.edit', $project) }}" class="case-back text-link"><span aria-hidden="true">←</span> Kembali ke editor proyek</a>
+            @else
+                <a href="{{ route('landing') }}#portofolio" class="case-back text-link"><span aria-hidden="true">←</span> Kembali ke portofolio</a>
+            @endif
+            <div class="case-overview @if ($image) case-overview-with-image @endif">
+                <div class="case-intro">
+                    @if ($project->industry)
+                        <p class="case-industry">{{ $project->industry }}</p>
+                    @endif
                     <h1>{{ $project->title }}</h1>
-                    @if ($project->subtitle)<p class="lead">{{ $project->subtitle }}</p>@endif
+                    @if ($project->subtitle)
+                        <p class="case-lead">{{ $project->subtitle }}</p>
+                    @endif
                     <div class="btn-row">
                         @if ($project->live_url)
-                            <a href="{{ $project->live_url }}" class="btn btn-primary" target="_blank" rel="noopener nofollow" data-track-portfolio="work_live" data-project-id="{{ $project->id }}">Kunjungi website @include('partials.icon', ['name' => 'external'])</a>
+                            <a href="{{ $project->live_url }}" class="btn btn-primary" target="_blank" rel="noopener nofollow" data-track-portfolio="work_live" data-project-id="{{ $project->id }}">
+                                Kunjungi website @include('partials.icon', ['name' => 'external'])
+                            </a>
                         @endif
-                        @include('partials.wa-button', ['label' => 'Mau yang serupa', 'context' => 'work_detail', 'message' => $waMessage, 'class' => $project->live_url ? 'btn btn-ghost' : 'btn btn-primary'])
+                        @include('partials.wa-button', ['label' => 'Diskusikan proyek serupa', 'context' => 'work_detail', 'message' => $waMessage, 'class' => $project->live_url ? 'btn btn-ghost' : 'btn btn-primary'])
                     </div>
+
+                    @if ($meta)
+                        <dl class="case-facts">
+                            @foreach ($meta as $label => $value)
+                                <div><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>
+                            @endforeach
+                        </dl>
+                    @endif
                 </div>
-                @if ($meta)
-                    <dl class="case-facts">
-                        @foreach ($meta as $label => $value)
-                            <div><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>
-                        @endforeach
-                        @if ($project->liveDomain())
-                            <div><dt>Website</dt><dd><a href="{{ $project->live_url }}" target="_blank" rel="noopener nofollow">{{ $project->liveDomain() }}</a></dd></div>
-                        @endif
-                    </dl>
-                @endif
-            </div>
-            <div class="case-shot">
-                <div class="work-bar"><i></i><i></i><i></i><span>{{ $project->liveDomain() ?? \Illuminate\Support\Str::slug($project->title) . '.com' }}</span></div>
-                @if ($img)
-                    <img src="{{ $img }}" alt="Tampilan website {{ $project->title }}" width="1200" height="750" fetchpriority="high">
-                @else
-                    <div class="work-empty">{{ $project->title }}</div>
+
+                @if ($image)
+                    <figure class="case-showcase">
+                        <div class="case-screen">
+                            <div class="work-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ $domain ?? 'Pratinjau website' }}</span></div>
+                            @include('partials.project-preview', ['image' => $image, 'title' => 'website ' . $project->title, 'loading' => 'eager', 'priority' => 'high'])
+                        </div>
+                    </figure>
                 @endif
             </div>
         </div>
-    </section>
+    </header>
 
     @if ($results->isNotEmpty())
-        <section class="section section-alt">
+        <section class="case-section" aria-labelledby="case-results-title">
             <div class="wrap">
-                <div class="section-head"><span class="kicker">Hasil</span><h2>Dampak untuk klien</h2></div>
-                <ul class="case-metrics">
-                    @foreach ($results as $r)
-                        <li>
-                            @if (is_array($r))
-                                @if (filled($r['metric'] ?? null))<strong>{{ $r['metric'] }}</strong>@endif
-                                <span>{{ $r['label'] ?? '' }}</span>
-                            @else
-                                <span>{{ $r }}</span>
-                            @endif
-                        </li>
-                    @endforeach
-                </ul>
-                <p class="case-note">Angka adalah hasil bisnis klien setelah website online.</p>
+                <div class="case-results">
+                    <h2 id="case-results-title">Hasil untuk klien</h2>
+                    <ul>
+                        @foreach ($results as $result)
+                            <li>
+                                @if (filled($result['metric']))
+                                    <strong>{{ $result['metric'] }}</strong>
+                                @endif
+                                @if (filled($result['label']))
+                                    <span>{{ $result['label'] }}</span>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
             </div>
         </section>
     @endif
 
-    @if ($project->challenge || $project->solution)
-        <section class="section">
-            <div class="wrap case-story">
-                @if ($project->challenge)
-                    <div><span class="kicker">Masalah</span><h2>Tantangan klien</h2><p>{{ $project->challenge }}</p></div>
+    @if ($hasStory || $features->isNotEmpty())
+        <section class="case-section" aria-label="Pengerjaan proyek">
+            <div class="wrap case-story {{ $hasStory && $features->isNotEmpty() ? 'case-story-split' : '' }}">
+                @if ($hasStory)
+                    <div class="case-narrative">
+                        @if ($project->challenge)
+                            <div><h2>Tantangan klien</h2><p>{{ $project->challenge }}</p></div>
+                        @endif
+                        @if ($project->solution)
+                            <div><h2>Yang kami kerjakan</h2><p>{{ $project->solution }}</p></div>
+                        @endif
+                    </div>
                 @endif
-                @if ($project->solution)
-                    <div><span class="kicker">Solusi</span><h2>Yang kami kerjakan</h2><p>{{ $project->solution }}</p></div>
-                @endif
-            </div>
-        </section>
-    @endif
-
-    @if ($features->isNotEmpty() || $tech->isNotEmpty())
-        <section class="section section-alt">
-            <div class="wrap case-story">
                 @if ($features->isNotEmpty())
-                    <div>
-                        <span class="kicker">Fitur</span><h2>Fitur utama</h2>
-                        <ul class="checklist">@foreach ($features as $f)<li><span>{{ $f }}</span></li>@endforeach</ul>
-                    </div>
-                @endif
-                @if ($tech->isNotEmpty())
-                    <div>
-                        <span class="kicker">Teknologi</span><h2>Dibangun dengan</h2>
-                        <ul class="chips">@foreach ($tech as $t)<li>{{ $t }}</li>@endforeach</ul>
+                    <div class="case-features">
+                        <h2>Fitur utama</h2>
+                        <ul class="checklist">
+                            @foreach ($features as $feature)
+                                <li><span>{{ $feature }}</span></li>
+                            @endforeach
+                        </ul>
                     </div>
                 @endif
             </div>
         </section>
     @endif
 
-    @if (! empty($quote['text']))
-        <section class="section">
-            <div class="wrap narrow">
+    @if (filled($quote['text'] ?? null))
+        <section class="case-section" aria-label="Testimoni klien">
+            <div class="wrap">
                 <figure class="case-quote">
                     <blockquote>“{{ $quote['text'] }}”</blockquote>
-                    <figcaption>{{ implode(' · ', array_filter([$quote['author'] ?? null, $quote['role'] ?? null])) }}</figcaption>
+                    @if ($attribution)
+                        <figcaption>{{ implode(', ', $attribution) }}</figcaption>
+                    @endif
                 </figure>
             </div>
         </section>

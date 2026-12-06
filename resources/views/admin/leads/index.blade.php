@@ -150,7 +150,7 @@
                 'title' => array_filter($filters) ? 'Brief tidak ditemukan' : 'Belum ada brief yang masuk',
                 'description' => array_filter($filters)
                     ? 'Coba ubah kata kunci pencarian atau reset filter untuk melihat semua data brief.'
-                    : 'Brief dari kalkulator proyek di halaman utama akan otomatis tercatat di sini sebelum calon klien diarahkan ke WhatsApp.',
+                    : 'Data masuk saat pengunjung mengirim formulir kontak di website.',
                 'actionUrl' => array_filter($filters) ? route('admin.leads.index') : null,
                 'actionLabel' => array_filter($filters) ? 'Reset Filter' : null,
             ])

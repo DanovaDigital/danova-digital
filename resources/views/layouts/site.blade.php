@@ -15,8 +15,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDescription }}">
-    <link rel="canonical" href="{{ url()->current() }}">
-    <meta name="robots" content="index,follow">
+    @unless ($preview ?? false)
+        <link rel="canonical" href="{{ url()->current() }}">
+    @endunless
+    <meta name="robots" content="{{ ($preview ?? false) ? 'noindex,nofollow' : 'index,follow' }}">
     <meta name="theme-color" content="#2454A5">
     <link rel="icon" type="image/png" href="/images/DanovaFavicon-192.png">
     <link rel="apple-touch-icon" href="/images/DanovaFavicon-192.png">
@@ -44,7 +46,7 @@
     <header class="site-header" id="header">
         <div class="wrap header-row">
             <a href="{{ route('landing') }}" class="brand" aria-label="Danova Digital, ke beranda">
-                @include('partials.danova-logo', ['customLogo' => $setting('branding.header_logo')])
+                @include('partials.danova-logo')
             </a>
 
             <nav class="nav" id="site-nav" aria-label="Navigasi utama">
@@ -76,7 +78,7 @@
         <div class="wrap footer-grid">
             <div class="footer-brand">
                 <a href="{{ route('landing') }}" class="brand" aria-label="Danova Digital, ke beranda">
-                    @include('partials.danova-logo', ['customLogo' => null])
+                    @include('partials.danova-logo')
                 </a>
                 <p>Jasa pembuatan website untuk UMKM dan bisnis. Dari konsultasi sampai website online.</p>
                 @include('partials.wa-button', ['label' => 'Chat WhatsApp', 'context' => 'footer', 'message' => 'Halo Danova, saya mau tanya soal pembuatan website.', 'class' => 'btn btn-white btn-sm'])
@@ -112,7 +114,9 @@
         'message' => trim($__env->yieldContent('wa_message', 'Halo Danova, saya mau tanya soal pembuatan website.')),
     ]])
 
-    <script>window.DANOVA = { track: @json(route('track', [], false)), gid: @json($ga4Id), mid: @json($metaPixelId) };</script>
+    @unless ($preview ?? false)
+        <script>window.DANOVA = { track: @json(route('track', [], false)), gid: @json($ga4Id), mid: @json($metaPixelId) };</script>
+    @endunless
     <script defer src="{{ asset('js/site.js') }}?v=4"></script>
 </body>
 

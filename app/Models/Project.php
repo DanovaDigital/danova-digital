@@ -36,6 +36,11 @@ class Project extends Model
         'is_published' => 'boolean',
     ];
 
+    public function previewImageUrl(): ?string
+    {
+        return $this->hero_image ? asset('storage/' . $this->hero_image) : $this->hero_image_url;
+    }
+
     public function liveDomain(): ?string
     {
         if (! $this->live_url) {
