@@ -7,6 +7,20 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Deploying the landing page on an SSH host
+
+The landing page loads Tailwind through Laravel Vite. From the Laravel project root, build the assets for each release with Node.js 20.19+ on the Node 20 line, or Node.js 22.12+.
+
+```sh
+npm ci --include=dev
+npm run build
+rm -f public/hot
+```
+
+If the host has no Node.js, run the build on another machine and deploy the entire `public/build/` directory alongside the matching application release. The build directory is ignored by Git. The `public/hot` file is for Vite development only. When present, Laravel uses the development server URL stored in that file.
+
+Point the web server document root at the Laravel `public/` directory. After deployment, open the landing page and check that its `/build/assets/...css` request returns HTTP 200 with a `text/css` content type. `php artisan optimize:clear` clears Laravel caches. Vite generates the asset manifest and stylesheet in the build step above.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
