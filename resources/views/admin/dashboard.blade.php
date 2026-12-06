@@ -205,15 +205,15 @@
     <div style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
         <div style="padding: 14px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm); background: var(--surface);">
             <div class="muted" style="font-size: 12px; margin-bottom: 6px;">WhatsApp</div>
-            <div style="font-size: 22px; font-weight: 700; color: var(--black);">{{ number_format($periodWhatsAppClicks ?? 0) }}</div>
+            <div style="font-size: 22px; font-weight: 600; color: var(--black);">{{ number_format($periodWhatsAppClicks ?? 0) }}</div>
         </div>
         <div style="padding: 14px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm); background: var(--surface);">
             <div class="muted" style="font-size: 12px; margin-bottom: 6px;">Email (Gmail)</div>
-            <div style="font-size: 22px; font-weight: 700; color: var(--black);">{{ number_format($periodEmailClicks ?? 0) }}</div>
+            <div style="font-size: 22px; font-weight: 600; color: var(--black);">{{ number_format($periodEmailClicks ?? 0) }}</div>
         </div>
         <div style="padding: 14px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm); background: var(--surface);">
             <div class="muted" style="font-size: 12px; margin-bottom: 6px;">Pricing CTA</div>
-            <div style="font-size: 22px; font-weight: 700; color: var(--black);">{{ number_format($periodPricingClicks ?? 0) }}</div>
+            <div style="font-size: 22px; font-weight: 600; color: var(--black);">{{ number_format($periodPricingClicks ?? 0) }}</div>
         </div>
     </div>
 
@@ -225,7 +225,7 @@
                 <div style="font-size: 13px; font-weight: 600; color: var(--black); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ $row['package_name'] ?? 'Unknown' }}</div>
                 <div class="muted" style="font-size: 12px;">{{ $row['package_price'] ?? '' }}</div>
             </div>
-            <div style="font-size: 13px; color: var(--primary); font-weight: 700; padding-left: 12px;">{{ number_format($row['clicks'] ?? 0) }}</div>
+            <div style="font-size: 13px; color: var(--primary); font-weight: 600; padding-left: 12px;">{{ number_format($row['clicks'] ?? 0) }}</div>
         </div>
         @empty
         <div class="muted" style="text-align: center; padding: 18px; font-size: 13px;">
@@ -258,7 +258,7 @@
                     @endphp
                     <div style="padding: 14px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm); background: var(--surface);">
                         <div class="muted" style="font-size: 12px; text-transform: capitalize; margin-bottom: 4px;">{{ $device }}</div>
-                        <div style="font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 700; color: var(--black);">{{ number_format($count) }} <span style="font-size: 13px; color: var(--primary); font-weight: 600;">({{ $pct }}%)</span></div>
+                        <div style="font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 600; color: var(--black);">{{ number_format($count) }} <span style="font-size: 13px; color: var(--primary); font-weight: 600;">({{ $pct }}%)</span></div>
                     </div>
                 @endforeach
             </div>
@@ -324,7 +324,7 @@
 <style>
     .dash-heading {
         font-size: 16px;
-        font-weight: 700;
+        font-weight: 600;
         margin-bottom: 4px;
         display: flex;
         align-items: center;
@@ -376,7 +376,7 @@
     .kpi-value {
         font-family: 'Poppins', sans-serif;
         font-size: 28px;
-        font-weight: 700;
+        font-weight: 600;
         color: var(--black);
         line-height: 1;
         margin-bottom: 4px;

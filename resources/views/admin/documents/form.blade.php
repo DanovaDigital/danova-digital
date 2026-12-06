@@ -26,7 +26,7 @@
 <div class="card" style="padding: 16px 20px; margin-bottom: 20px; background: var(--surface);">
     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
         <div>
-            <div style="font-weight: 700; font-size: 14px; color: var(--black);">Lanjutkan Siklus Dokumen</div>
+            <div style="font-weight: 600; font-size: 14px; color: var(--black);">Lanjutkan Siklus Dokumen</div>
             <div class="muted" style="font-size: 12px;">Salin data klien & item pekerjaan dari dokumen ini ke tahap berikutnya secara otomatis.</div>
         </div>
         <form method="POST" action="{{ route('admin.documents.convert', $document) }}" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
@@ -206,19 +206,19 @@
             <div style="padding: 16px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm); background: var(--primary-light); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;">
                 <div>
                     <div class="muted" style="font-size: 12px;">Subtotal</div>
-                    <div id="liveSubtotal" style="font-weight: 700; font-size: 16px;">Rp 0</div>
+                    <div id="liveSubtotal" style="font-weight: 600; font-size: 16px;">Rp 0</div>
                 </div>
                 <div>
                     <div class="muted" style="font-size: 12px;">Total Nilai Proyek</div>
-                    <div id="liveGrandTotal" style="font-weight: 700; font-size: 18px; color: var(--primary);">Rp 0</div>
+                    <div id="liveGrandTotal" style="font-weight: 600; font-size: 18px; color: var(--primary);">Rp 0</div>
                 </div>
                 <div>
                     <div class="muted" style="font-size: 12px;">Nilai DP (<span id="liveDpPct">50</span>%)</div>
-                    <div id="liveDpAmount" style="font-weight: 700; font-size: 16px;">Rp 0</div>
+                    <div id="liveDpAmount" style="font-weight: 600; font-size: 16px;">Rp 0</div>
                 </div>
                 <div>
                     <div class="muted" style="font-size: 12px;">Sisa Tagihan</div>
-                    <div id="liveBalance" style="font-weight: 700; font-size: 18px; color: var(--black);">Rp 0</div>
+                    <div id="liveBalance" style="font-weight: 600; font-size: 18px; color: var(--black);">Rp 0</div>
                 </div>
             </div>
         </div>
@@ -274,7 +274,7 @@
             <div class="form-grid">
                 <!-- Pihak Danova -->
                 <div style="padding: 16px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm); background: var(--surface);">
-                    <div style="font-weight: 700; margin-bottom: 12px;">Tanda Tangan Pihak Danova</div>
+                    <div style="font-weight: 600; margin-bottom: 12px;">Tanda Tangan Pihak Danova</div>
                     <div class="field">
                         <label for="signer_name">Nama Penandatangan *</label>
                         <input type="text" id="signer_name" name="signer_name" value="{{ old('signer_name', $document->signer_name) }}" required />
@@ -299,7 +299,7 @@
 
                 <!-- Pihak Klien (Opsional) -->
                 <div style="padding: 16px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm); background: var(--surface);">
-                    <div style="font-weight: 700; margin-bottom: 12px;">Tanda Tangan Pihak Klien (Opsional, untuk SPK / BAST)</div>
+                    <div style="font-weight: 600; margin-bottom: 12px;">Tanda Tangan Pihak Klien (Opsional, untuk SPK / BAST)</div>
                     <div class="field">
                         <label for="client_signer_name">Nama Penandatangan Klien</label>
                         <input type="text" id="client_signer_name" name="client_signer_name" value="{{ old('client_signer_name', $document->client_signer_name) }}" placeholder="Kosongkan untuk pakai nama PIC klien" />

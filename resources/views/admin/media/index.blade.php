@@ -3,7 +3,7 @@
 @section('title', 'Media — Admin')
 
 @section('header-title', 'Media')
-@section('header-subtitle', 'Kelola file dan gambar untuk landing page')
+@section('header-subtitle', 'Kelola file dan gambar website')
 
 @section('header-actions')
 <a class="btn btn-primary" href="{{ route('admin.media.create') }}">

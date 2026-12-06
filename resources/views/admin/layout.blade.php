@@ -5,14 +5,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <link rel="icon" type="image/png" href="/images/DanovaFavicon.png" />
-    <link rel="apple-touch-icon" href="/images/DanovaFavicon.png" />
+    <link rel="icon" type="image/png" href="/images/DanovaFavicon-192.png" />
+    <link rel="apple-touch-icon" href="/images/DanovaFavicon-192.png" />
 
     <title>@yield('title', 'Admin — Danova')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
         @include('partials.logo-styles')
@@ -51,10 +51,13 @@
 
         h1, h2, h3, h4, .card-title, .brand-text {
             font-family: 'Poppins', sans-serif;
-            font-weight: 700;
+            font-weight: 600;
             letter-spacing: -0.025em;
             color: var(--black);
         }
+
+        strong, b, th, dt, summary { font-weight: 600; }
+        :root { --radius: 16px; }
 
         /* Layout */
         .admin-layout {
@@ -77,7 +80,7 @@
         }
 
         .sidebar-header {
-            padding: 20px 24px;
+            padding: 18px 24px;
             border-bottom: 1px solid var(--light-gray);
         }
 
@@ -98,14 +101,14 @@
             align-items: center;
             justify-content: center;
             color: var(--white);
-            font-weight: 900;
+            font-weight: 600;
             font-size: 20px;
             flex-shrink: 0;
         }
 
         .brand-text {
             font-size: 16px;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .sidebar-nav {
@@ -120,7 +123,7 @@
 
         .nav-section-title {
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.1em;
             color: var(--medium-gray);
@@ -228,7 +231,7 @@
 
         .header-title h1 {
             font-size: 20px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--black);
         }
 
@@ -287,7 +290,7 @@
 
         .card-title {
             font-size: 18px;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .muted {
@@ -317,18 +320,17 @@
         .btn:hover {
             background: var(--surface);
             border-color: #BBD4F2;
-            transform: translateY(-1px);
         }
 
-        .btn-primary {
-            background: var(--primary);
+            .btn-primary {
+            background: linear-gradient(135deg, #2454A5, #3B82F6);
             color: var(--white);
-            border-color: var(--primary);
+            border-color: transparent;
         }
 
-        .btn-primary:hover {
-            background: var(--primary-hover);
-            border-color: var(--primary-hover);
+            .btn-primary:hover {
+            background: linear-gradient(135deg, #193D7F, #2454A5);
+            border-color: transparent;
         }
 
         .btn-danger {
@@ -370,7 +372,7 @@
 
         th {
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: var(--medium-gray);
@@ -500,7 +502,7 @@
         .empty-state-title {
             font-family: 'Poppins', sans-serif;
             font-size: 16px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--black);
             margin-bottom: 6px;
         }
@@ -612,19 +614,19 @@
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
-                            Pricing Plans
+                            Paket Harga
                         </a>
                         <a href="{{ route('admin.projects.index') }}" class="nav-link {{ request()->routeIs('admin.projects.*') ? 'active' : '' }}">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                             </svg>
-                            Projects
+                            Proyek
                         </a>
                         <a href="{{ route('admin.testimonials.index') }}" class="nav-link {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
                             </svg>
-                            Testimonials
+                            Testimoni
                         </a>
                         <a href="{{ route('admin.faqs.index') }}" class="nav-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}">
                             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -643,7 +645,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
-                            Settings
+                            Pengaturan
                         </a>
                     </div>
                 </div>
@@ -662,7 +664,7 @@
                         <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
                         </svg>
-                        Logout
+                        Keluar
                     </button>
                 </form>
             </div>

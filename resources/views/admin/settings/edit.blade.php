@@ -6,7 +6,7 @@
 <div class="card">
     <div class="card-header">
         <div>
-            <h1>Edit Setting</h1>
+            <h1>Edit Pengaturan</h1>
             <div class="muted"><span class="pill">{{ $setting->key }}</span></div>
         </div>
         <a class="btn" href="{{ route('admin.settings.index') }}">Kembali</a>

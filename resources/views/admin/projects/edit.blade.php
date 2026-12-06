@@ -6,7 +6,7 @@
 <div class="card">
     <div class="card-header">
         <div>
-            <h1>Edit Project</h1>
+            <h1>Edit Proyek</h1>
             <div class="muted"><span class="pill">{{ $project->slug }}</span> {{ $project->title }}</div>
         </div>
         <a class="btn" href="{{ route('admin.projects.index') }}">Kembali</a>

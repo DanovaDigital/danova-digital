@@ -2,8 +2,8 @@
 
 @section('title', 'Pricing — Admin')
 
-@section('header-title', 'Pricing Plans')
-@section('header-subtitle', 'Kelola paket harga layanan Anda')
+@section('header-title', 'Paket Harga')
+@section('header-subtitle', 'Kelola paket harga layanan')
 
 @section('header-actions')
 <a class="btn btn-primary" href="{{ route('admin.pricing-plans.create') }}">
@@ -31,7 +31,7 @@
             <tr>
                 <td>{{ $plan->sort_order }}</td>
                 <td>
-                    <div style="font-weight: 700;">{{ $plan->name }}</div>
+                    <div style="font-weight: 600;">{{ $plan->name }}</div>
                     @if ($plan->is_featured)
                     <span class="pill" style="margin-top: 4px;">Featured</span>
                     @endif

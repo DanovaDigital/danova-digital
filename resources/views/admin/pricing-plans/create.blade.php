@@ -6,7 +6,7 @@
 <div class="card">
     <div class="card-header">
         <div>
-            <h1>Tambah Pricing Plan</h1>
+            <h1>Tambah Paket Harga</h1>
             <div class="muted">Buat paket pricing baru</div>
         </div>
         <a class="btn" href="{{ route('admin.pricing-plans.index') }}">Kembali</a>

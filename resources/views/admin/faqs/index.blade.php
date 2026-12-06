@@ -3,7 +3,7 @@
 @section('title', 'FAQ — Admin')
 
 @section('header-title', 'FAQ')
-@section('header-subtitle', 'Kelola frequently asked questions')
+@section('header-subtitle', 'Kelola pertanyaan yang sering ditanyakan di website')
 
 @section('header-actions')
 <a class="btn btn-primary" href="{{ route('admin.faqs.create') }}">
@@ -30,7 +30,7 @@
             <tr>
                 <td>{{ $faq->sort_order }}</td>
                 <td>
-                    <div style="font-weight: 700;">{{ $faq->question }}</div>
+                    <div style="font-weight: 600;">{{ $faq->question }}</div>
                     <div class="muted" style="font-size: 12px;">{{ \Illuminate\Support\Str::limit($faq->answer, 140) }}</div>
                 </td>
                 <td>

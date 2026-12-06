@@ -278,6 +278,7 @@ a.case h3::after { content: '↗'; color: var(--accent); }
 /* Footer */
 .site-footer { background: var(--navy); color: #A9B8D3; padding: 64px 0 0; margin-top: 24px; }
 .site-footer .danova-logo { color: #fff; }
+.site-footer .danova-sub { color: #9FB2D3; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 48px; }
 .footer-brand p { margin: 14px 0 20px; max-width: 30ch; font-size: .95rem; }
 .footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }

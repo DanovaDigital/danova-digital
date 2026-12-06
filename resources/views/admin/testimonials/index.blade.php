@@ -2,8 +2,8 @@
 
 @section('title', 'Testimonials — Admin')
 
-@section('header-title', 'Testimonials')
-@section('header-subtitle', 'Kelola testimoni dari klien Anda')
+@section('header-title', 'Testimoni')
+@section('header-subtitle', 'Kelola testimoni klien')
 
 @section('header-actions')
 <a class="btn btn-primary" href="{{ route('admin.testimonials.create') }}">
@@ -32,7 +32,7 @@
             <tr>
                 <td>{{ $t->sort_order }}</td>
                 <td>
-                    <div style="font-weight: 700;">{{ $t->name }}</div>
+                    <div style="font-weight: 600;">{{ $t->name }}</div>
                     <div class="muted" style="font-size: 12px;">{{ $t->title }}</div>
                     @if ($t->is_featured)
                     <span class="pill" style="margin-top: 4px;">Featured</span>

@@ -2,8 +2,8 @@
 
 @section('title', 'Work — Admin')
 
-@section('header-title', 'Projects')
-@section('header-subtitle', 'Kelola portfolio project Anda')
+@section('header-title', 'Proyek')
+@section('header-subtitle', 'Kelola portofolio yang tampil di website')
 
 @section('header-actions')
 <a class="btn btn-primary" href="{{ route('admin.projects.create') }}">
@@ -33,7 +33,7 @@
                 <td>{{ $project->sort_order }}</td>
                 <td><span class="pill">{{ $project->slug }}</span></td>
                 <td>
-                    <div style="font-weight: 700;">{{ $project->title }}</div>
+                    <div style="font-weight: 600;">{{ $project->title }}</div>
                     <div class="muted" style="font-size: 12px;">{{ $project->subtitle }}</div>
                 </td>
                 <td>

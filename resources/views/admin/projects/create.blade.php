@@ -6,7 +6,7 @@
 <div class="card">
     <div class="card-header">
         <div>
-            <h1>Tambah Project</h1>
+            <h1>Tambah Proyek</h1>
             <div class="muted">Data untuk kartu Work dan halaman detail</div>
         </div>
         <a class="btn" href="{{ route('admin.projects.index') }}">Kembali</a>

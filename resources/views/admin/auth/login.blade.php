@@ -56,6 +56,7 @@
         .panel::after { width: 360px; height: 360px; left: -140px; bottom: -160px; }
         .panel > * { position: relative; z-index: 1; }
         .panel .danova-logo { color: #fff; }
+        .panel .danova-sub { color: #9FB2D3; }
         .panel h1 { font: 600 clamp(1.8rem, 3vw, 2.5rem)/1.2 'Poppins', sans-serif; color: #fff; max-width: 16ch; letter-spacing: -.01em; }
         .panel p { margin-top: 16px; max-width: 34ch; font-size: 1.05rem; }
         .panel ul { list-style: none; padding: 0; margin-top: 32px; display: grid; gap: 12px; }

@@ -6,7 +6,7 @@
 <div class="card">
     <div class="header">
         <div>
-            <h1>Tambah Setting</h1>
+            <h1>Tambah Pengaturan</h1>
             <div class="muted">Key-value untuk landing page</div>
         </div>
         <a class="btn" href="{{ route('admin.settings.index') }}">Kembali</a>

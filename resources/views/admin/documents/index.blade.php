@@ -90,7 +90,7 @@
             @endphp
             <tr>
                 <td>
-                    <div style="font-weight: 700; color: var(--primary); font-size: 13px;">{{ $doc->document_number }}</div>
+                    <div style="font-weight: 600; color: var(--primary); font-size: 13px;">{{ $doc->document_number }}</div>
                     <div style="font-weight: 600; color: var(--black);">{{ $doc->title }}</div>
                     <div class="muted" style="font-size: 12px;">{{ $doc->issue_date?->format('d/m/Y') }}</div>
                 </td>
@@ -104,7 +104,7 @@
                     @endif
                 </td>
                 <td>
-                    <div style="font-weight: 700; color: var(--black);">Rp {{ number_format($doc->grand_total, 0, ',', '.') }}</div>
+                    <div style="font-weight: 600; color: var(--black);">Rp {{ number_format($doc->grand_total, 0, ',', '.') }}</div>
                     @if($doc->document_type === 'dp_request')
                         <div class="muted" style="font-size: 12px;">DP {{ $doc->dp_percent }}%: Rp {{ number_format($doc->dp_amount, 0, ',', '.') }}</div>
                     @elseif($doc->balance_due > 0 && $doc->paid_amount > 0)

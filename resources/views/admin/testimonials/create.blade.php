@@ -6,7 +6,7 @@
 <div class="card">
     <div class="card-header">
         <div>
-            <h1>Tambah Testimonial</h1>
+            <h1>Tambah Testimoni</h1>
             <div class="muted">Data untuk section Testimonials</div>
         </div>
         <a class="btn" href="{{ route('admin.testimonials.index') }}">Kembali</a>
