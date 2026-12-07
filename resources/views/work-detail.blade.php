@@ -27,7 +27,7 @@
     $no = fn (string $key) => str_pad((string) ($blocks->search($key) + 1), 2, '0', STR_PAD_LEFT);
 @endphp
 
-@section('title', $project->title . ' — Danova Digital')
+@section('title', $project->title . ' | Danova Digital')
 @section('description', $project->subtitle ?: 'Cerita di balik website ' . $project->title . ', dirancang dan dibangun oleh Danova Digital.')
 @section('wa_message', $waMessage)
 

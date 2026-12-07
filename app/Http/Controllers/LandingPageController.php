@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Faq;
 use App\Models\Project;
 use App\Models\SiteSetting;
 use App\Models\Testimonial;
@@ -14,6 +15,7 @@ class LandingPageController extends Controller
         return view('pages.home', $this->shared() + [
             'projects' => $this->projects()->take(6),
             'testimonials' => $this->testimonials(),
+            'faqs' => Faq::query()->where('is_published', true)->orderBy('sort_order')->orderBy('id')->get(),
         ]);
     }
 

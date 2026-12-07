@@ -26,14 +26,6 @@
             <div class="help">Tampil di bawah judul pada halaman detail.</div>
         </div>
         <div class="field">
-            <label for="f-segment">Kategori</label>
-            <select id="f-segment" name="segment">
-                <option value="">Umum (tampil di beranda saja)</option>
-                <option value="umkm" @selected($v('segment') === 'umkm')>UMKM (tampil juga di halaman UMKM)</option>
-                <option value="bisnis" @selected($v('segment') === 'bisnis')>Bisnis (tampil juga di halaman Bisnis)</option>
-            </select>
-        </div>
-        <div class="field">
             <label for="f-live">Alamat website (live)</label>
             <input id="f-live" type="url" name="live_url" value="{{ $v('live_url') }}" placeholder="https://namausaha.com" />
             <div class="help">Opsional. Isi jika website masih online. Domainnya tampil di kartu portofolio.</div>

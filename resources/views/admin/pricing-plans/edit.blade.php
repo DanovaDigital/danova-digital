@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Edit Pricing — Admin')
+@section('title', 'Edit Pricing | Admin')
 
 @section('content')
 <div class="card">

@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Pricing — Admin')
+@section('title', 'Pricing | Admin')
 
 @section('header-title', 'Paket Harga')
 @section('header-subtitle', 'Hanya dipakai untuk catatan brief. Tidak tampil di website.')

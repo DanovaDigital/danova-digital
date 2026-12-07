@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Dashboard — Danova Admin')
+@section('title', 'Dashboard | Danova Admin')
 
 @section('header-title', 'Dashboard')
 @section('header-subtitle', 'Aktivitas website dan brief klien · ' . ($rangeLabel ?? '7 Hari Terakhir'))

@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Testimonials — Admin')
+@section('title', 'Testimonials | Admin')
 
 @section('header-title', 'Testimoni')
 @section('header-subtitle', 'Kelola testimoni klien')
@@ -45,7 +45,7 @@
                     @elseif ($t->avatar_url)
                     <span class="pill" style="background: rgba(107,107,107,0.1); color: #2A2A2A;">URL</span>
                     @else
-                    <span class="muted">—</span>
+                    <span class="muted">-</span>
                     @endif
                 </td>
                 <td>

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="same-origin">
-    <title>Masuk Admin — Danova Digital</title>
+    <title>Masuk Admin | Danova Digital</title>
     <link rel="icon" type="image/png" href="/images/DanovaFavicon-192.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -10,7 +10,7 @@
 
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#2454A5">
-    <title>@yield('title', 'Admin — Danova')</title>
+    <title>@yield('title', 'Admin | Danova')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

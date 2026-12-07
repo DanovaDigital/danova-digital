@@ -52,6 +52,18 @@
         if (work) track('portfolio_click', { context: work.dataset.trackPortfolio, project_id: work.dataset.projectId || '' });
     });
 
+    // Bounce on click
+    const bouncy = '.btn, .nav a, .menu-toggle, .work, .service, .mobile-whatsapp, .contact-card, .faq summary, .live-chip, .text-link';
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.addEventListener('click', e => {
+        const el = e.target.closest(bouncy);
+        if (!el || calm.matches || !el.animate) return;
+        el.animate(
+            [{ scale: 1 }, { scale: .93 }, { scale: 1.04 }, { scale: .985 }, { scale: 1 }],
+            { duration: 420, easing: 'ease-out' }
+        );
+    });
+
     // Mobile menu
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.getElementById('site-nav');

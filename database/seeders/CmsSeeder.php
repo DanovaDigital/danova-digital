@@ -15,7 +15,7 @@ class CmsSeeder extends Seeder
     {
         // Site settings - Contact
         $this->upsertSetting('contact.email', 'tanya@danovadigital.com', 'contact');
-        $this->upsertSetting('contact.email_subject', 'Project Inquiry — Danova', 'contact');
+        $this->upsertSetting('contact.email_subject', 'Tanya Proyek Website | Danova', 'contact');
         $this->upsertSetting('contact.email_body', "Hi Danova Team,\n\nNama:\nBrand/Usaha:\nWebsite/Sosmed:\nLayanan yang dibutuhkan: (Website / Landing Page / Brand System)\nBudget range:\nTimeline:\nTujuan:\n\nThanks,", 'contact');
         $this->upsertSetting('contact.whatsapp', '6285111044812', 'contact');
         $this->upsertSetting('contact.whatsapp_prefill', 'Hi Danova, saya tertarik diskusi project website.', 'contact');
@@ -34,7 +34,7 @@ class CmsSeeder extends Seeder
         $this->upsertSetting('hero.feature2_description', 'Blade SSR + performa yang ringan.', 'hero');
 
         // Pricing
-        PricingPlan::query()->updateOrCreate(
+        PricingPlan::query()->firstOrCreate(
             ['name' => 'Starter'],
             [
                 'sort_order' => 1,
@@ -57,7 +57,7 @@ class CmsSeeder extends Seeder
             ]
         );
 
-        PricingPlan::query()->updateOrCreate(
+        PricingPlan::query()->firstOrCreate(
             ['name' => 'Growth'],
             [
                 'sort_order' => 2,
@@ -81,7 +81,7 @@ class CmsSeeder extends Seeder
             ]
         );
 
-        PricingPlan::query()->updateOrCreate(
+        PricingPlan::query()->firstOrCreate(
             ['name' => 'Premium'],
             [
                 'sort_order' => 3,
@@ -106,7 +106,7 @@ class CmsSeeder extends Seeder
         );
 
         // Work projects
-        Project::query()->updateOrCreate(
+        Project::query()->firstOrCreate(
             ['slug' => 'ecommerce-brand-redesign'],
             [
                 'sort_order' => 1,
@@ -120,14 +120,14 @@ class CmsSeeder extends Seeder
                 'features' => ['Design system', 'Micro-interactions', 'Optimized checkout flow'],
                 'tech' => ['Laravel', 'Blade', 'Vite'],
                 'testimonial' => [
-                    'text' => 'Transformasinya terasa sekali — lebih premium dan lebih meyakinkan.',
+                    'text' => 'Transformasinya terasa sekali, lebih premium dan lebih meyakinkan.',
                     'author' => 'Client',
                     'role' => 'E-commerce Brand',
                 ],
             ]
         );
 
-        Project::query()->updateOrCreate(
+        Project::query()->firstOrCreate(
             ['slug' => 'saas-landing-page'],
             [
                 'sort_order' => 2,
@@ -148,7 +148,7 @@ class CmsSeeder extends Seeder
             ]
         );
 
-        Project::query()->updateOrCreate(
+        Project::query()->firstOrCreate(
             ['slug' => 'agency-portfolio-site'],
             [
                 'sort_order' => 3,
@@ -170,7 +170,7 @@ class CmsSeeder extends Seeder
         );
 
         // Testimonials
-        Testimonial::query()->updateOrCreate(
+        Testimonial::query()->firstOrCreate(
             ['name' => 'Rizky Ananda'],
             [
                 'sort_order' => 1,
@@ -182,7 +182,7 @@ class CmsSeeder extends Seeder
             ]
         );
 
-        Testimonial::query()->updateOrCreate(
+        Testimonial::query()->firstOrCreate(
             ['name' => 'Maya Kusuma'],
             [
                 'sort_order' => 2,
@@ -194,7 +194,7 @@ class CmsSeeder extends Seeder
             ]
         );
 
-        Testimonial::query()->updateOrCreate(
+        Testimonial::query()->firstOrCreate(
             ['name' => 'Arief Hidayat'],
             [
                 'sort_order' => 3,
@@ -207,69 +207,17 @@ class CmsSeeder extends Seeder
         );
 
         // FAQs
-        $faqs = [
-            [
-                'sort_order' => 1,
-                'question' => 'Berapa lama waktu pengerjaan project?',
-                'answer' => 'Starter: 10–14 hari kerja. Growth: 3–4 minggu. Premium: 6–10 minggu (tergantung scope). Timeline mulai setelah DP dan brief final diterima.',
-            ],
-            [
-                'sort_order' => 2,
-                'question' => 'Berapa kali revisi yang didapat?',
-                'answer' => 'Starter: 1–2 revisi desain. Growth: 3–4 revisi desain + 2 revisi konten. Premium: unlimited revisions dalam scope yang disepakati. Revisi major di luar scope akan dikenakan biaya tambahan.',
-            ],
-            [
-                'sort_order' => 3,
-                'question' => 'Bagaimana sistem pembayaran?',
-                'answer' => 'Skema pembayaran bertahap (milestone) 50% DP saat brief disepakati untuk memulai riset dan pengerjaan, lalu sisa 50% hanya dibayarkan setelah Anda menguji website di link staging preview dan menyetujui seluruh fungsinya. Kami juga menyediakan invoice resmi dan bukti transfer sah untuk pembukuan.',
-            ],
-            [
-                'sort_order' => 4,
-                'question' => 'Apakah termasuk domain dan hosting?',
-                'answer' => 'Ya! Setiap paket pembuatan website Danova sudah termasuk domain resmi (.com / .id) dan Cloud Hosting SSD NVMe berkecepatan tinggi gratis untuk 1 tahun pertama, lengkap dengan sertifikat keamanan SSL HTTPS dan email bisnis profesional.',
-            ],
-            [
-                'sort_order' => 5,
-                'question' => 'Siapa yang pegang file source code?',
-                'answer' => '100% Hak Milik untuk Anda tanpa vendor lock-in. Setelah pelunasan, kami serahkan semua akses cPanel, database, file source code, dan aset desain. Anda bebas memindahkan atau mengembangkannya kapan saja tanpa ikatan biaya sewa.',
-            ],
-            [
-                'sort_order' => 6,
-                'question' => 'Apakah ada maintenance atau support setelah launch?',
-                'answer' => 'Tentu. Setiap proyek dilindungi garansi teknis 30–60 hari gratis untuk perbaikan jika ditemukan bug atau error. Kami juga menyediakan paket pemeliharaan berkala jika Anda membutuhkan tim teknis standby.',
-            ],
-            [
-                'sort_order' => 7,
-                'question' => 'Bagaimana jika saya gaptek atau belum pernah kelola website?',
-                'answer' => 'Anda tidak perlu khawatir. Kami memberikan Garansi Anti-Gaptek berupa video tutorial singkat 1–2 menit cara mengedit harga produk, menambah artikel, dan mengubah nomor WhatsApp, ditambah sesi konsultasi walkthrough 1-on-1 via video call.',
-            ],
-            [
-                'sort_order' => 8,
-                'question' => 'Berapa biaya perpanjangan di tahun ke-2?',
-                'answer' => 'Biaya perpanjangan sangat transparan: Anda hanya perlu memperpanjang sewa domain dan cloud hosting standar (sekitar Rp450.000 – Rp850.000 per tahun tergantung spesifikasi traffic). Tidak ada biaya lisensi sistem software tahunan.',
-            ],
-            [
-                'sort_order' => 9,
-                'question' => 'Apakah Danova handle SEO dan copywriting?',
-                'answer' => 'Ya, kami membantu menyusun struktur headline persuasif, merapikan deskripsi layanan, dan mengoptimalkan on-page SEO (meta tag, Google Search Console, kecepatan muat halaman) agar website Anda langsung siap terindeks di Google.',
-            ],
-        ];
-
-        foreach ($faqs as $faq) {
-            Faq::query()->updateOrCreate(
-                ['question' => $faq['question']],
-                [
-                    'sort_order' => $faq['sort_order'],
-                    'is_published' => true,
-                    'answer' => $faq['answer'],
-                ]
+        foreach (require database_path('data/faqs.php') as $index => [$question, $answer]) {
+            Faq::query()->firstOrCreate(
+                ['question' => $question],
+                ['sort_order' => $index + 1, 'is_published' => true, 'answer' => $answer]
             );
         }
     }
 
     private function upsertSetting(string $key, string $value, ?string $group = null): void
     {
-        SiteSetting::query()->updateOrCreate(
+        SiteSetting::query()->firstOrCreate(
             ['key' => $key],
             [
                 'group' => $group,

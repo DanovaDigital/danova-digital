@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Upload Media — Admin')
+@section('title', 'Upload Media | Admin')
 
 @section('content')
 <div class="card">

@@ -67,7 +67,7 @@ class DocumentController extends Controller
 
         $defaultItems = [
             [
-                'name' => $lead ? ($lead->service . ($lead->plan ? ' — Paket ' . $lead->plan : '')) : 'Pembuatan Website Bisnis Custom',
+                'name' => $lead ? ($lead->service . ($lead->plan ? ', Paket ' . $lead->plan : '')) : 'Pembuatan Website Bisnis Custom',
                 'description' => $lead && $lead->notes ? $lead->notes : 'Desain UI/UX modern, pengembangan responsif, optimasi kecepatan & SEO dasar.',
                 'qty' => 1,
                 'unit_price' => 5000000,

@@ -52,6 +52,8 @@ h1, h2, h3, h4, h5, h6, strong, b, th, dt, summary { font-weight: 600; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 14px; font: 600 1rem/1.2 var(--body); text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background-color .2s, border-color .2s; }
 .btn-primary { background: var(--grad); color: var(--white); box-shadow: none; }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: none; }
+.btn-wa { background: #15803D; color: var(--white); }
+.btn-wa:hover { background: #166534; transform: translateY(-2px); }
 .btn-ghost { background: var(--white); color: var(--accent); border-color: var(--line); }
 .btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
 .btn-sm { min-height: 44px; padding: 0 16px; font-size: .95rem; border-radius: 12px; box-shadow: none; }
@@ -148,6 +150,9 @@ a.case h3::after { content: '↗'; color: var(--accent); }
 .quote::before { content: '“'; font-family: var(--head); font-size: 3.4rem; line-height: .8; color: #BFD3F2; }
 .quote blockquote { color: var(--ink); margin-top: 6px; }
 .quote figcaption { margin-top: auto; padding-top: 16px; font-size: .95rem; color: var(--muted); }
+
+.quote figcaption { display: flex; align-items: center; gap: 12px; }
+.quote figcaption img { width: 40px; height: 40px; flex: none; border-radius: 50%; object-fit: cover; }
 
 /* FAQ */
 .faq-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
@@ -388,7 +393,6 @@ a.contact-card:hover { border-color: var(--accent); }
 .member strong { display: block; font-family: var(--head); color: var(--ink); font-size: 1.12rem; }
 .member figcaption > span { display: block; margin-top: 2px; font-size: .92rem; color: var(--accent); font-weight: 600; }
 .member p { margin-top: 10px; font-size: .95rem; }
-.member.placeholder { border: 1.5px dashed #E3C96B; background: #FFFCF0; }
 @media (max-width: 860px) { .story { grid-template-columns: 1fr; gap: 16px; } .story-side { position: static; } .goals { grid-template-columns: 1fr; } }
 
 /* Work detail */

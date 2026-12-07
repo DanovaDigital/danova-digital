@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Media — Admin')
+@section('title', 'Media | Admin')
 
 @section('header-title', 'Media')
 @section('header-subtitle', 'Kelola file dan gambar website')

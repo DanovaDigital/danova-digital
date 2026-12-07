@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Portofolio — Danova Admin')
+@section('title', 'Portofolio | Danova Admin')
 
 @section('header-title', 'Portofolio')
 @section('header-subtitle', 'Kelola portofolio yang tampil di website')
@@ -39,9 +39,6 @@
                             <div class="muted">/work/{{ $project->slug }}</div>
                         </div>
                     </div>
-                </td>
-                <td>
-                    @if ($project->segment)<span class="pill">{{ $project->segment === 'umkm' ? 'UMKM' : 'Bisnis' }}</span>@else<span class="muted">Umum</span>@endif
                 </td>
                 <td>
                     @if ($project->live_url)<a href="{{ $project->live_url }}" target="_blank" rel="noopener nofollow" style="color: var(--primary); text-decoration: none; font-weight: 600;">{{ $project->liveDomain() }} ↗</a>@else<span class="muted">Belum diisi</span>@endif

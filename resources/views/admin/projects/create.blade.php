@@ -1,8 +1,8 @@
 @extends('admin.layout')
 
-@section('title', 'Tambah Proyek — Admin')
+@section('title', 'Tambah Proyek | Admin')
 @section('header-title', 'Tambah proyek')
-@section('header-subtitle', 'Proyek baru tampil di beranda, UMKM, atau Bisnis sesuai kategori')
+@section('header-subtitle', 'Proyek yang dipublikasikan tampil di beranda')
 @section('header-actions')
 <a class="btn" href="{{ route('admin.projects.index') }}">Batal</a>
 <button class="btn btn-primary" type="submit" form="project-form">Simpan</button>

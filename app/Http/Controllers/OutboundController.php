@@ -49,7 +49,7 @@ class OutboundController extends Controller
 
         $subject = $request->query('subject');
         if (!is_string($subject) || trim($subject) === '') {
-            $subject = (string) $setting('contact.email_subject', 'Project Inquiry — Danova');
+            $subject = (string) $setting('contact.email_subject', 'Tanya Proyek Website | Danova');
         }
         $subject = mb_substr(trim((string) $subject), 0, 120);
 

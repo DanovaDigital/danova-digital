@@ -17,6 +17,7 @@ class SiteSettingController extends Controller
         'contact.hours',
         'contact.city',
         'contact.address',
+        'team.members',
         'tracking.ga4_id',
         'tracking.meta_pixel_id',
     ];

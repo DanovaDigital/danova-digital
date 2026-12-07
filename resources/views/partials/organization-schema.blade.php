@@ -9,7 +9,6 @@
         'image' => asset('images/DanovaBlue-480.png'),
         'description' => 'Jasa pembuatan website untuk UMKM dan bisnis di Indonesia.',
         'areaServed' => ['@type' => 'Country', 'name' => 'Indonesia'],
-        'priceRange' => 'Rp500.000+',
     ];
     if (!empty($organizationEmail)) {
         $organization['email'] = $organizationEmail;

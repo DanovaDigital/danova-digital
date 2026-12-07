@@ -11,8 +11,8 @@
     <link rel="canonical" href="{{ url()->current() }}" />
     <meta name="robots" content="index,follow" />
 
-    <title>@yield('title', 'Danova — Kreasi Tanpa Batas')</title>
-    <meta name="description" content="@yield('description', 'Danova — Kreasi Tanpa Batas. Premium visual-first web design & development.')" />
+    <title>@yield('title', 'Danova: Kreasi Tanpa Batas')</title>
+    <meta name="description" content="@yield('description', 'Danova: Kreasi Tanpa Batas. Premium visual-first web design & development.')" />
 
     @include('partials.social-meta', [
         'socialTitle' => isset($project) ? $project['title'] . ' · Danova' : 'Danova Digital',
@@ -404,7 +404,7 @@
 <body>
     @php
     $danovaGmail = 'tanya@danovadigital.com';
-    $danovaGmailSubject = 'Project Inquiry — Danova';
+    $danovaGmailSubject = 'Tanya Proyek Website | Danova';
     $danovaGmailBody = "Hi Danova Team,\n\nNama:\nBrand/Usaha:\nWebsite/Sosmed:\nLayanan yang dibutuhkan: (Website / Landing Page / Brand System)\nBudget range:\nTimeline:\nTujuan:\n\nThanks,\n";
     $danovaGmailHref = 'https://mail.google.com/mail/?view=cm&fs=1&to=' . rawurlencode($danovaGmail)
     . '&su=' . rawurlencode($danovaGmailSubject)
@@ -481,7 +481,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p class="footer-text">© {{ date('Y') }} Danova — Kreasi Tanpa Batas</p>
+                <p class="footer-text">© {{ date('Y') }} Danova: Kreasi Tanpa Batas</p>
                 <p class="footer-tagline">Representasi dari estetika digital</p>
             </div>
         </div>

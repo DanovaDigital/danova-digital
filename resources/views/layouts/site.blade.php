@@ -1,6 +1,9 @@
 @php
     $setting = fn (string $key, $default = null) => optional($settings->get($key))->value ?? $default;
     $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) $setting('contact.whatsapp', '6285111044812'));
+    $defaultWaMessage = $setting('contact.whatsapp_prefill') ?: 'Halo Danova, saya mau tanya soal pembuatan website.';
+    $hasTeam = filled($setting('team.members'));
+    $hasFaq = \App\Models\Faq::query()->where('is_published', true)->exists();
     $ga4Id = $setting('tracking.ga4_id');
     $metaPixelId = $setting('tracking.meta_pixel_id');
     $pageTitle = trim($__env->yieldContent('title', 'Danova Digital'));
@@ -60,8 +63,8 @@
                 @include('partials.wa-button', [
                     'label' => 'Chat WhatsApp',
                     'context' => 'header',
-                    'message' => trim($__env->yieldContent('wa_message', 'Halo Danova, saya mau tanya soal pembuatan website.')),
-                    'class' => 'btn btn-primary btn-sm',
+                    'message' => trim($__env->yieldContent('wa_message', $defaultWaMessage)),
+                    'class' => 'btn btn-wa btn-sm',
                 ])
                 <button type="button" class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="site-nav">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
@@ -81,20 +84,20 @@
                     @include('partials.danova-logo')
                 </a>
                 <p>Studio pembuatan website untuk UMKM, bisnis, dan profesional di Indonesia. Rapi di layar, jelas bagi pelanggan, mudah diurus pemiliknya.</p>
-                @include('partials.wa-button', ['label' => 'Chat WhatsApp', 'context' => 'footer', 'message' => 'Halo Danova, saya mau tanya soal pembuatan website.', 'class' => 'btn btn-white btn-sm'])
+                @include('partials.wa-button', ['label' => 'Chat WhatsApp', 'context' => 'footer', 'message' => $defaultWaMessage, 'class' => 'btn btn-white btn-sm'])
             </div>
             <nav class="footer-col" aria-label="Jelajahi">
                 <h2>Jelajahi</h2>
                 <a href="{{ route('landing') }}#layanan">Layanan</a>
                 <a href="{{ route('landing') }}#portofolio">Hasil karya</a>
                 <a href="{{ route('landing') }}#proses">Cara kerja</a>
-                <a href="{{ route('landing') }}#faq">Tanya jawab</a>
+                @if ($hasFaq)<a href="{{ route('landing') }}#faq">Tanya jawab</a>@endif
             </nav>
             <nav class="footer-col" aria-label="Danova">
                 <h2>Danova</h2>
                 <a href="{{ route('tentang') }}">Tentang kami</a>
                 <a href="{{ route('tentang') }}#cerita">Cerita kami</a>
-                <a href="{{ route('tentang') }}#tim">Tim</a>
+                @if ($hasTeam)<a href="{{ route('tentang') }}#tim">Tim</a>@endif
                 <a href="{{ route('tentang') }}#kontak">Kontak</a>
             </nav>
             <div class="footer-col">
@@ -113,13 +116,13 @@
 
     @include('partials.floating-whatsapp', ['whatsappContext' => [
         'context' => 'mobile_floating',
-        'message' => trim($__env->yieldContent('wa_message', 'Halo Danova, saya mau tanya soal pembuatan website.')),
+        'message' => trim($__env->yieldContent('wa_message', $defaultWaMessage)),
     ]])
 
     @unless ($preview ?? false)
         <script>window.DANOVA = { track: @json(route('track', [], false)), gid: @json($ga4Id), mid: @json($metaPixelId) };</script>
     @endunless
-    <script defer src="{{ asset('js/site.js') }}?v=4"></script>
+    <script defer src="{{ asset('js/site.js') }}?v=5"></script>
 </body>
 
 </html>

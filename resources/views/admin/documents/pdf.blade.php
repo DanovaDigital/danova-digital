@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ $document->document_number }} — {{ $document->type_meta['short'] }}</title>
+    <title>{{ $document->document_number }} | {{ $document->type_meta['short'] }}</title>
     <style>
         @page {
             margin: 20mm 22mm 20mm 22mm;

@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Edit Proyek — Admin')
+@section('title', 'Edit Proyek | Admin')
 @section('header-title', 'Edit proyek')
 @section('header-subtitle', 'Perbarui studi kasus yang tampil di website')
 @section('header-actions')

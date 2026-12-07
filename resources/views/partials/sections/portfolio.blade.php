@@ -41,7 +41,11 @@
                 @foreach ($testimonials->take(3) as $t)
                     <figure class="card quote">
                         <blockquote>“{{ $t->quote }}”</blockquote>
-                        <figcaption><strong>{{ $t->name }}</strong>@if ($t->title), {{ $t->title }}@endif</figcaption>
+                        <figcaption>
+                            @php($avatar = $t->avatar_image ? asset('storage/' . $t->avatar_image) : $t->avatar_url)
+                            @if ($avatar)<img src="{{ $avatar }}" alt="" width="40" height="40" loading="lazy">@endif
+                            <span><strong>{{ $t->name }}</strong>@if ($t->title), {{ $t->title }}@endif</span>
+                        </figcaption>
                     </figure>
                 @endforeach
             </div>

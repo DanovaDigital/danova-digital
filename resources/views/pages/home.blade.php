@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @php
-    $waMessage = 'Halo Danova, saya mau cerita soal usaha saya dan rencana websitenya.';
+    $waMessage = optional($settings->get('contact.whatsapp_prefill'))->value ?: 'Halo Danova, saya mau cerita soal usaha saya dan rencana websitenya.';
     $liveDomains = $projects->map(fn ($p) => $p->liveDomain())->filter()->unique()->take(3);
 @endphp
 
@@ -84,12 +84,6 @@
         </div>
     </section>
 
-    @include('partials.sections.faq', ['context' => 'home_faq', 'message' => $waMessage, 'items' => [
-        ['Saya belum tahu butuh website seperti apa.', 'Tidak masalah, banyak klien kami juga memulai dari sini. Ceritakan usaha dan tujuan Anda, lalu kami bantu memetakan halaman dan fitur yang benar-benar perlu.'],
-        ['Berapa lama pengerjaannya?', 'Tergantung jumlah halaman dan fitur. Perkiraan jadwalnya kami sampaikan secara tertulis sebelum pengerjaan dimulai, jadi Anda bisa merencanakan peluncurannya.'],
-        ['Apakah saya bisa mengubah isi website sendiri?', 'Bisa. Teks, foto, dan produk bisa Anda ubah sendiri, dan kami ajari caranya sampai lancar.'],
-        ['Bisa memperbaiki website yang sudah ada?', 'Bisa, termasuk website buatan pihak lain. Kami cek dulu kondisinya, lalu kirim catatan apa saja yang perlu dirapikan.'],
-        ['Bagaimana setelah website online?', 'Kami tetap bisa dihubungi. Perbaikan, penambahan fitur, atau sekadar pertanyaan, cukup kirim pesan lewat WhatsApp.'],
-    ]])
+    @include('partials.sections.faq', ['context' => 'home_faq', 'message' => $waMessage, 'items' => $faqs->map(fn ($f) => [$f->question, $f->answer])->all()])
     @include('partials.sections.contact', ['service' => 'konsultasi', 'context' => 'home_contact', 'message' => $waMessage])
 @endsection

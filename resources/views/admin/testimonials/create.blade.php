@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Tambah Testimonial — Admin')
+@section('title', 'Tambah Testimonial | Admin')
 
 @section('content')
 <div class="card">

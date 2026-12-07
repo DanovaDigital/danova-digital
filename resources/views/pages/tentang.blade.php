@@ -6,16 +6,15 @@
     $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) $setting('contact.whatsapp', '6285111044812'));
     $waMessage = 'Halo Danova, saya mau kenalan dan cerita soal usaha saya.';
 
-    // Orang di balik Danova. Ganti dengan nama, peran, dan foto asli (taruh foto di public/images/team/).
-    // Kartu dengan 'placeholder' => true diberi tanda kuning agar mudah dikenali sebelum diisi.
-    $team = [
-        ['name' => 'Nama Pendiri', 'role' => 'Founder & Lead Developer', 'bio' => 'Memegang setiap proyek dari obrolan pertama sampai website tayang.', 'photo' => null, 'placeholder' => true],
-        ['name' => 'Nama Anggota', 'role' => 'UI/UX Designer', 'bio' => 'Memastikan setiap halaman enak dilihat dan mudah dipakai di HP.', 'photo' => null, 'placeholder' => true],
-    ];
+    // Diisi di Admin > Pengaturan > Tim, satu orang per baris: Nama | Peran | Deskripsi
+    $team = collect(preg_split('/\R/', (string) $setting('team.members', '')))
+        ->map(fn ($line) => array_pad(array_map('trim', explode('|', $line, 3)), 3, ''))
+        ->filter(fn ($parts) => $parts[0] !== '')
+        ->map(fn ($parts) => ['name' => $parts[0], 'role' => $parts[1], 'bio' => $parts[2]]);
     $initials = fn (string $name) => collect(preg_split('/\s+/', trim($name)))->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
 @endphp
 
-@section('title', 'Tentang Kami — Danova Digital')
+@section('title', 'Tentang Kami | Danova Digital')
 @section('description', 'Cerita di balik Danova Digital: kenapa kami ada, apa yang ingin kami capai, dan siapa orang yang mengerjakan website Anda.')
 @section('wa_message', $waMessage)
 
@@ -71,6 +70,7 @@
         </div>
     </section>
 
+    @if ($team->isNotEmpty())
     <section id="tim" class="section">
         <div class="wrap">
             <div class="section-head">
@@ -80,12 +80,8 @@
             </div>
             <div class="team">
                 @foreach ($team as $member)
-                    <figure class="member {{ ($member['placeholder'] ?? false) ? 'placeholder' : '' }}">
-                        @if ($member['photo'])
-                            <img src="{{ asset($member['photo']) }}" alt="Foto {{ $member['name'] }}" width="96" height="96" loading="lazy">
-                        @else
-                            <span class="member-initials" aria-hidden="true">{{ $initials($member['name']) }}</span>
-                        @endif
+                    <figure class="member">
+                        <span class="member-initials" aria-hidden="true">{{ $initials($member['name']) }}</span>
                         <figcaption>
                             <strong>{{ $member['name'] }}</strong>
                             <span>{{ $member['role'] }}</span>
@@ -96,6 +92,7 @@
             </div>
         </div>
     </section>
+    @endif
 
     <section class="section section-alt">
         <div class="wrap">

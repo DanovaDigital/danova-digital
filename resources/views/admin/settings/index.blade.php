@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Pengaturan — Danova Admin')
+@section('title', 'Pengaturan | Danova Admin')
 
 @section('header-title', 'Pengaturan')
 @section('header-subtitle', 'Kontak dan pelacakan yang dipakai website')
@@ -63,6 +63,19 @@
                 <label for="contact-address">Alamat lengkap</label>
                 <textarea id="contact-address" name="settings[contact.address]" rows="2" placeholder="Opsional">{{ $getValue('contact.address', '') }}</textarea>
                 <small class="muted" style="font-size: 12px; display: block; margin-top: 4px;">Isi hanya jika alamat kantor boleh dipublikasikan.</small>
+            </div>
+        </div>
+    </div>
+    <div class="card" style="margin-bottom: 24px;">
+        <div style="padding: 24px; border-bottom: 1px solid var(--light-gray);">
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">Tim</h3>
+            <p class="muted" style="font-size: 13px;">Tampil di halaman Tentang. Kalau kosong, bagian Tim disembunyikan.</p>
+        </div>
+        <div style="padding: 24px;">
+            <div class="field" style="margin-bottom: 0;">
+                <label for="team-members">Anggota tim</label>
+                <textarea id="team-members" name="settings[team.members]" rows="4" placeholder="Nama | Peran | Deskripsi singkat">{{ $getValue('team.members', '') }}</textarea>
+                <small class="muted" style="font-size: 12px; display: block; margin-top: 4px;">Satu orang per baris: Nama | Peran | Deskripsi singkat</small>
             </div>
         </div>
     </div>

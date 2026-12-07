@@ -1,9 +1,9 @@
 @extends('admin.layout')
 
-@section('title', 'FAQ — Admin')
+@section('title', 'FAQ | Admin')
 
 @section('header-title', 'FAQ')
-@section('header-subtitle', 'Kelola FAQ yang tampil di halaman Bisnis')
+@section('header-subtitle', 'Kelola FAQ yang tampil di beranda')
 
 @section('header-actions')
 <a class="btn btn-primary" href="{{ route('admin.faqs.create') }}">

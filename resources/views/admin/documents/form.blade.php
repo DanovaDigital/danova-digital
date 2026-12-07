@@ -97,7 +97,7 @@
                 <div class="field" style="grid-column: 1 / -1; margin-bottom: 0;">
                     <label for="lead_id">Tautkan ke Brief Masuk (Opsional)</label>
                     <select id="lead_id" name="lead_id">
-                        <option value="">— Tidak ditautkan —</option>
+                        <option value="">Tidak ditautkan</option>
                         @foreach($leads as $leadOption)
                             <option value="{{ $leadOption->id }}" @selected((string) old('lead_id', $document->lead_id) === (string) $leadOption->id)>
                                 {{ $leadOption->brand }} ({{ $leadOption->service }})
@@ -194,7 +194,7 @@
                     <input type="number" id="tax_percent" name="tax_percent" value="{{ old('tax_percent', $document->tax_percent ?? 0) }}" min="0" max="100" step="0.5" />
                 </div>
                 <div class="field">
-                    <label for="dp_percent">Persentase DP (%) — untuk Pengajuan DP</label>
+                    <label for="dp_percent">Persentase DP (%) untuk Pengajuan DP</label>
                     <input type="number" id="dp_percent" name="dp_percent" value="{{ old('dp_percent', $document->dp_percent ?? 50) }}" min="0" max="100" />
                 </div>
                 <div class="field">
