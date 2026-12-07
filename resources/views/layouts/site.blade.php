@@ -3,8 +3,8 @@
     $waDigits = \App\Models\SiteSetting::normalizeWhatsappNumber((string) $setting('contact.whatsapp', '6285111044812'));
     $ga4Id = $setting('tracking.ga4_id');
     $metaPixelId = $setting('tracking.meta_pixel_id');
-    $pageTitle = trim($__env->yieldContent('title', 'Danova Digital — Jasa Pembuatan Website'));
-    $pageDescription = trim($__env->yieldContent('description', 'Jasa pembuatan website untuk UMKM dan bisnis. Konsultasi gratis via WhatsApp.'));
+    $pageTitle = trim($__env->yieldContent('title', 'Danova Digital'));
+    $pageDescription = trim($__env->yieldContent('description', 'Studio pembuatan website untuk UMKM, bisnis, dan profesional di Indonesia. Lihat hasil karya kami dan ceritakan usaha Anda.'));
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -32,7 +32,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Instrument+Sans:wght@400;600&display=optional">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Instrument+Sans:wght@400;600&display=optional">
 
     <style>
         @include('partials.site-styles')
@@ -51,8 +51,8 @@
 
             <nav class="nav" id="site-nav" aria-label="Navigasi utama">
                 <a href="{{ route('landing') }}#layanan">Layanan</a>
-                <a href="{{ route('landing') }}#portofolio">Portofolio</a>
-                <a href="{{ route('landing') }}#proses">Proses</a>
+                <a href="{{ route('landing') }}#portofolio">Karya</a>
+                <a href="{{ route('landing') }}#proses">Cara kerja</a>
                 <a href="{{ route('tentang') }}">Tentang</a>
             </nav>
 
@@ -80,20 +80,22 @@
                 <a href="{{ route('landing') }}" class="brand" aria-label="Danova Digital, ke beranda">
                     @include('partials.danova-logo')
                 </a>
-                <p>Jasa pembuatan website untuk UMKM dan bisnis. Dari konsultasi sampai website online.</p>
+                <p>Studio pembuatan website untuk UMKM, bisnis, dan profesional di Indonesia. Rapi di layar, jelas bagi pelanggan, mudah diurus pemiliknya.</p>
                 @include('partials.wa-button', ['label' => 'Chat WhatsApp', 'context' => 'footer', 'message' => 'Halo Danova, saya mau tanya soal pembuatan website.', 'class' => 'btn btn-white btn-sm'])
             </div>
-            <nav class="footer-col" aria-label="Layanan">
-                <h2>Layanan</h2>
-                <a href="{{ route('umkm') }}">Website UMKM</a>
-                <a href="{{ route('bisnis') }}">Website Bisnis</a>
-                <a href="{{ route('bisnis') }}#kontak">Audit Website Gratis</a>
+            <nav class="footer-col" aria-label="Jelajahi">
+                <h2>Jelajahi</h2>
+                <a href="{{ route('landing') }}#layanan">Layanan</a>
+                <a href="{{ route('landing') }}#portofolio">Hasil karya</a>
+                <a href="{{ route('landing') }}#proses">Cara kerja</a>
+                <a href="{{ route('landing') }}#faq">Tanya jawab</a>
             </nav>
-            <nav class="footer-col" aria-label="Perusahaan">
-                <h2>Perusahaan</h2>
-                <a href="{{ route('tentang') }}">Tentang Kami</a>
-                <a href="{{ route('landing') }}#portofolio">Portofolio</a>
-                <a href="{{ route('landing') }}#proses">Proses Kerja</a>
+            <nav class="footer-col" aria-label="Danova">
+                <h2>Danova</h2>
+                <a href="{{ route('tentang') }}">Tentang kami</a>
+                <a href="{{ route('tentang') }}#cerita">Cerita kami</a>
+                <a href="{{ route('tentang') }}#tim">Tim</a>
+                <a href="{{ route('tentang') }}#kontak">Kontak</a>
             </nav>
             <div class="footer-col">
                 <h2>Hubungi</h2>
@@ -105,7 +107,7 @@
         </div>
         <div class="wrap footer-bottom">
             <span>© {{ date('Y') }} Danova Digital. Semua hak dilindungi.</span>
-            <span>Garansi 30 hari · Lihat dulu, baru lunas</span>
+            <span>Dirancang dan dibangun di Indonesia.</span>
         </div>
     </footer>
 

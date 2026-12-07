@@ -29,12 +29,8 @@
                         </div>
                         <span class="work-go" aria-hidden="true">→</span>
                     </div>
-                    @if (($detailed ?? false) && $project->challenge)
-                        @php($firstResult = collect($project->results)->first())
-                        <p class="work-desc">{{ \Illuminate\Support\Str::limit($project->challenge, 110) }}</p>
-                        @if (is_array($firstResult) && ! empty($firstResult['metric']))
-                            <p class="work-result"><strong>{{ $firstResult['metric'] }}</strong> {{ $firstResult['label'] ?? '' }}</p>
-                        @endif
+                    @if ($project->subtitle)
+                        <p class="work-desc">{{ \Illuminate\Support\Str::limit($project->subtitle, 110) }}</p>
                     @endif
                 </a>
             @endforeach

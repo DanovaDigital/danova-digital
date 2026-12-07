@@ -8,8 +8,9 @@
         <div class="contact-panel">
             <div class="contact-copy">
                 <span class="kicker">{{ $kicker ?? 'Kontak' }}</span>
-                <h2>{{ $title ?? 'Siap punya website?' }}</h2>
-                <p>{{ $text ?? 'Paling cepat lewat WhatsApp. Atau tinggalkan nomor, kami yang hubungi.' }}</p>
+                <h2>{{ $title ?? 'Ceritakan usaha Anda' }}</h2>
+                {{-- $text is always a string written in these templates, never user input. --}}
+                <p>{!! $text ?? 'Kirim pesan lewat WhatsApp, atau tinggalkan nomor dan kami yang menghubungi. Konsultasi pertama <mark class="free">gratis</mark>, tanpa komitmen.' !!}</p>
                 <div class="btn-row">
                     @include('partials.wa-button', ['label' => $waLabel ?? 'Chat WhatsApp', 'context' => $context, 'message' => $message, 'class' => 'btn btn-white'])
                 </div>

@@ -79,14 +79,14 @@ class AdminProjectTest extends TestCase
         $this->admin()->get($previewUrl)
             ->assertOk()
             ->assertSee('noindex,nofollow')
-            ->assertSeeInOrder(['Hasil untuk klien', '+25%', 'pesanan masuk', 'Katalog lebih mudah dibagikan'])
+            ->assertSeeInOrder(['Hasilnya', '+25%', 'pesanan masuk', 'Katalog lebih mudah dibagikan'])
             ->assertDontSee('Stack internal proyek');
 
         $project->update(['is_published' => true]);
 
         $this->get($publicUrl)
             ->assertOk()
-            ->assertSee('Hasil untuk klien')
+            ->assertSee('Hasilnya')
             ->assertDontSee('Stack internal proyek');
         $this->get(route('sitemap'))->assertSee($publicUrl);
     }

@@ -5,7 +5,7 @@
         <div class="faq-side">
             <span class="kicker">FAQ</span>
             <h2>Pertanyaan yang sering ditanyakan</h2>
-            <p>Pertanyaan lain? Tanya langsung saja, gratis.</p>
+            <p>Pertanyaan lain? Tanya langsung saja, <mark class="free">gratis</mark>.</p>
             @include('partials.wa-button', ['label' => 'Tanya via WhatsApp', 'context' => ($context ?? 'faq'), 'message' => ($message ?? 'Halo Danova, saya mau tanya soal pembuatan website.'), 'class' => 'btn btn-ghost'])
         </div>
         <div class="faq">

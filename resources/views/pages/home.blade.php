@@ -1,77 +1,95 @@
 @extends('layouts.site')
 
-@section('title', 'Danova Digital — Jasa Pembuatan Website UMKM & Bisnis')
-@section('description', 'Jasa pembuatan website untuk UMKM dan bisnis atau company profile. Lihat hasilnya dulu sebelum lunas, garansi 30 hari. Konsultasi gratis via WhatsApp.')
+@php
+    $waMessage = 'Halo Danova, saya mau cerita soal usaha saya dan rencana websitenya.';
+    $liveDomains = $projects->map(fn ($p) => $p->liveDomain())->filter()->unique()->take(3);
+@endphp
+
+@section('title', 'Danova Digital')
+@section('description', 'Studio pembuatan website untuk UMKM, bisnis, dan profesional di Indonesia. Website yang rapi, cepat di HP, dan membuat usaha Anda lebih dipercaya.')
+@section('wa_message', $waMessage)
 
 @section('content')
     <section class="hero">
         <div class="wrap hero-grid">
             <div>
-                <span class="eyebrow">Jasa pembuatan website</span>
-                <h1>Website rapi untuk usaha Anda, <span class="hl">kami buatkan</span> sampai online.</h1>
-                <p class="lead">Cukup ceritakan usahanya. Desain, domain, dan hosting kami yang urus.</p>
+                <span class="eyebrow">Studio pembuatan website</span>
+                <h1>Website yang membuat usaha Anda <span class="hl">lebih dipercaya</span>.</h1>
+                <p class="lead">Kami merancang dan membangun website untuk UMKM, bisnis, dan profesional di Indonesia. Dari obrolan pertama sampai website online, Anda didampingi orang yang sama.</p>
                 <div class="btn-row">
-                    @include('partials.wa-button', ['label' => 'Chat WhatsApp', 'context' => 'home_hero', 'message' => 'Halo Danova, saya mau tanya soal pembuatan website.'])
-                    <a href="#portofolio" class="btn btn-ghost">Lihat portofolio</a>
+                    @include('partials.wa-button', ['label' => 'Ceritakan usaha Anda', 'context' => 'home_hero', 'message' => $waMessage])
+                    <a href="#portofolio" class="btn btn-ghost">Lihat hasil karya</a>
                 </div>
-                <ul class="trust-row">
-                    <li>Konsultasi gratis</li>
-                    <li>Lihat dulu, baru lunas</li>
-                    <li>Garansi 30 hari</li>
-                </ul>
+                <p class="hero-note">Sesi konsultasi pertama <mark class="free">gratis</mark>, tanpa komitmen apa pun.</p>
+                @if ($liveDomains->isNotEmpty())
+                    <div class="live-strip">
+                        <span>Sudah tayang:</span>
+                        @foreach ($liveDomains as $domain)
+                            <span class="live-chip"><i aria-hidden="true"></i>{{ $domain }}</span>
+                        @endforeach
+                    </div>
+                @endif
             </div>
             @include('partials.hero-mockup', ['variant' => 'home'])
         </div>
     </section>
 
-    <section id="layanan" class="section section-alt">
+    <section id="layanan" class="section">
         <div class="wrap">
             <div class="section-head">
                 <span class="kicker">Layanan</span>
-                <h2>Pilih yang paling sesuai</h2>
+                <h2>Yang kami kerjakan</h2>
+                <p>Dari warung yang baru mulai sampai perusahaan yang ingin tampil lebih rapi, ini pekerjaan yang paling sering kami tangani.</p>
             </div>
-            <div class="doors">
-                <a href="{{ route('umkm') }}" class="door door-umkm">
-                    @include('partials.icon', ['name' => 'store'])
-                    <h3>Website UMKM</h3>
-                    <p>Untuk warung, toko, dan jasa lokal. Produk dan foto bisa diubah sendiri dari HP.</p>
-                    <span class="door-go">Lihat detail <span aria-hidden="true">→</span></span>
-                </a>
-                <a href="{{ route('bisnis') }}" class="door door-bisnis">
-                    @include('partials.icon', ['name' => 'building'])
-                    <h3>Website Bisnis</h3>
-                    <p>Company profile, landing page iklan, dan sistem kustom untuk perusahaan dan profesional.</p>
-                    <span class="door-go">Lihat detail <span aria-hidden="true">→</span></span>
+            <div class="services">
+                @foreach ([
+                    ['store', 'Website usaha & UMKM', 'Katalog produk, menu, harga, dan lokasi dalam satu alamat yang mudah dibagikan. Isinya bisa Anda ubah sendiri dari HP.'],
+                    ['building', 'Company profile', 'Kesan pertama yang meyakinkan saat calon klien mencari nama Anda di Google, lengkap dengan portofolio dan kontak yang jelas.'],
+                    ['zap', 'Landing page promosi', 'Satu halaman yang fokus pada satu tujuan: mengubah pengunjung dari iklan atau Instagram menjadi chat yang masuk.'],
+                    ['cog', 'Fitur & sistem khusus', 'Formulir pendaftaran, booking, katalog, atau panel admin yang mengikuti cara kerja tim Anda, bukan sebaliknya.'],
+                    ['tools', 'Redesain & perawatan', 'Website lama terasa usang atau lambat? Kami rapikan dan rawat, termasuk website yang dibuat pihak lain.'],
+                ] as [$icon, $title, $copy])
+                    <article class="service">
+                        @include('partials.icon', ['name' => $icon])
+                        <h3>{{ $title }}</h3>
+                        <p>{{ $copy }}</p>
+                    </article>
+                @endforeach
+                <a class="service service-cta" href="{{ route('out.whatsapp', ['context' => 'home_services', 'message' => 'Halo Danova, saya belum tahu butuh website seperti apa. Bisa dibantu?']) }}" rel="nofollow" data-track-wa="home_services">
+                    <h3>Belum tahu butuh yang mana?</h3>
+                    <p>Ceritakan saja usaha dan tujuannya. Kami bantu petakan pilihan yang paling masuk akal.</p>
+                    <span class="service-go">Tanya lewat WhatsApp <span aria-hidden="true">→</span></span>
                 </a>
             </div>
         </div>
     </section>
 
-    @include('partials.sections.portfolio', ['context' => 'home', 'title' => 'Hasil karya kami'])
-    @include('partials.sections.process', ['alt' => true])
+    @include('partials.sections.portfolio', ['context' => 'home', 'title' => 'Hasil karya', 'sub' => 'Website yang sudah kami bangun dan sekarang dipakai setiap hari. Klik untuk melihat ceritanya.', 'alt' => true])
+    @include('partials.sections.process')
 
-    <section id="kenapa" class="section">
+    <section id="kenapa" class="section section-alt">
         <div class="wrap why">
             <div>
                 <span class="kicker">Kenapa Danova</span>
-                <h2>Jelas sejak awal, tanpa was-was</h2>
-                <p>Kami tim kecil yang fokus membuat website untuk usaha di Indonesia. Anda bicara langsung dengan orang yang mengerjakan website Anda.</p>
+                <h2>Dikerjakan teliti, oleh orang yang sama dari awal</h2>
+                <p>Kami sengaja tetap menjadi studio kecil. Orang yang Anda ajak ngobrol di hari pertama adalah orang yang merancang dan membangun website Anda.</p>
                 <a href="{{ route('tentang') }}" class="text-link">Kenalan dengan kami <span aria-hidden="true">→</span></a>
             </div>
             <ul class="why-list">
-                <li>@include('partials.icon', ['name' => 'eye'])<div><h3>Lihat dulu, baru lunas</h3><p>Bayar 50% di awal. Sisanya setelah Anda cek dan setuju.</p></div></li>
-                <li>@include('partials.icon', ['name' => 'shield'])<div><h3>Garansi 30 hari</h3><p>Ada error setelah online? Kami perbaiki tanpa biaya.</p></div></li>
-                <li>@include('partials.icon', ['name' => 'key'])<div><h3>Website milik Anda</h3><p>Akses penuh diserahkan. Tidak terkunci pada kami.</p></div></li>
+                <li>@include('partials.icon', ['name' => 'chat'])<div><h3>Bicara langsung dengan pembuatnya</h3><p>Tidak dioper-oper. Masukan Anda sampai utuh ke orang yang mengerjakan.</p></div></li>
+                <li>@include('partials.icon', ['name' => 'phone'])<div><h3>Dirancang untuk HP lebih dulu</h3><p>Sebagian besar pelanggan Anda membuka dari HP, jadi kami memulai dari sana.</p></div></li>
+                <li>@include('partials.icon', ['name' => 'edit'])<div><h3>Mudah diurus sendiri</h3><p>Teks, foto, dan produk bisa Anda ubah tanpa harus menunggu kami.</p></div></li>
+                <li>@include('partials.icon', ['name' => 'key'])<div><h3>Sepenuhnya milik Anda</h3><p>Domain, akses, dan kode diserahkan. Anda tidak terikat pada kami.</p></div></li>
             </ul>
         </div>
     </section>
 
-    @include('partials.sections.faq', ['alt' => true, 'context' => 'home_faq', 'items' => [
-        ['Berapa biaya pembuatan website?', 'Website UMKM mulai dari paket hemat yang sudah termasuk hosting dan domain. Untuk website bisnis, biaya disesuaikan kebutuhan dan Anda terima penawaran tertulis setelah konsultasi gratis.'],
-        ['Berapa lama pengerjaannya?', 'Tergantung jumlah halaman dan fitur. Perkiraan waktunya kami sampaikan di awal, sebelum Anda membayar.'],
-        ['Saya belum tahu butuh website seperti apa.', 'Tidak masalah. Ceritakan usaha Anda lewat WhatsApp, kami bantu sarankan yang paling pas.'],
-        ['Bagaimana sistem pembayarannya?', '50% di awal, 50% setelah Anda melihat hasilnya dan setuju.'],
-        ['Kalau ada masalah setelah website online?', 'Ada garansi 30 hari untuk perbaikan error tanpa biaya. Setelah itu kami tetap bisa bantu perawatan.'],
+    @include('partials.sections.faq', ['context' => 'home_faq', 'message' => $waMessage, 'items' => [
+        ['Saya belum tahu butuh website seperti apa.', 'Tidak masalah, banyak klien kami juga memulai dari sini. Ceritakan usaha dan tujuan Anda, lalu kami bantu memetakan halaman dan fitur yang benar-benar perlu.'],
+        ['Berapa lama pengerjaannya?', 'Tergantung jumlah halaman dan fitur. Perkiraan jadwalnya kami sampaikan secara tertulis sebelum pengerjaan dimulai, jadi Anda bisa merencanakan peluncurannya.'],
+        ['Apakah saya bisa mengubah isi website sendiri?', 'Bisa. Teks, foto, dan produk bisa Anda ubah sendiri, dan kami ajari caranya sampai lancar.'],
+        ['Bisa memperbaiki website yang sudah ada?', 'Bisa, termasuk website buatan pihak lain. Kami cek dulu kondisinya, lalu kirim catatan apa saja yang perlu dirapikan.'],
+        ['Bagaimana setelah website online?', 'Kami tetap bisa dihubungi. Perbaikan, penambahan fitur, atau sekadar pertanyaan, cukup kirim pesan lewat WhatsApp.'],
     ]])
-    @include('partials.sections.contact', ['service' => 'konsultasi', 'context' => 'home_contact', 'message' => 'Halo Danova, saya mau konsultasi soal website untuk usaha saya.'])
+    @include('partials.sections.contact', ['service' => 'konsultasi', 'context' => 'home_contact', 'message' => $waMessage])
 @endsection

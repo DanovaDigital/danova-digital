@@ -17,8 +17,9 @@ use App\Models\Project;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingPageController::class, 'home'])->name('landing');
-Route::get('/umkm', [LandingPageController::class, 'umkm'])->name('umkm');
-Route::get('/bisnis', [LandingPageController::class, 'bisnis'])->name('bisnis');
+// Halaman UMKM & Bisnis digabung ke beranda; alamat lama tetap diarahkan agar link dan iklan lama tidak putus.
+Route::permanentRedirect('/umkm', '/');
+Route::permanentRedirect('/bisnis', '/');
 Route::get('/tentang', [LandingPageController::class, 'tentang'])->name('tentang');
 Route::post('/track', [TrackController::class, 'store'])->middleware('throttle:60,1')->name('track');
 Route::post('/brief', [LeadController::class, 'store'])->middleware('throttle:12,1')->name('brief.store');
@@ -30,7 +31,7 @@ Route::get('/sitemap.xml', function () {
     $now = now()->toAtomString();
 
     $urls = [];
-    foreach (['/' => '1.0', '/umkm' => '0.9', '/bisnis' => '0.9', '/tentang' => '0.6'] as $path => $priority) {
+    foreach (['/' => '1.0', '/tentang' => '0.6'] as $path => $priority) {
         $urls[] = [
             'loc' => $baseUrl . $path,
             'lastmod' => $now,

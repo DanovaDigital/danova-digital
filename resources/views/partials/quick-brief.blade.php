@@ -17,7 +17,8 @@
             <label for="{{ $context }}-notes">{{ $notesLabel ?? 'Kebutuhan singkat' }}</label>
             <textarea id="{{ $context }}-notes" name="notes" maxlength="600" rows="3" placeholder="{{ $notesPlaceholder ?? 'Contoh: mau website untuk katalog produk dan lokasi' }}"></textarea>
         </div>
-        <button type="submit" class="btn btn-ghost btn-block">Kirim, kami hubungi via WhatsApp</button>
+        <button type="submit" class="btn btn-ghost btn-block">Kirim</button>
+        <p class="form-hint">Kami balas lewat WhatsApp.</p>
         <p class="form-status" role="status" hidden></p>
     </form>
     <div class="form-done" hidden>
