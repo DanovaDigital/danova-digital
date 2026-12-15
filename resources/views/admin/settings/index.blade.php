@@ -68,6 +68,34 @@
     </div>
     <div class="card" style="margin-bottom: 24px;">
         <div style="padding: 24px; border-bottom: 1px solid var(--light-gray);">
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">Profil sosial</h3>
+            <p class="muted" style="font-size: 13px;">Opsional. Tautan lengkap (https://) ke akun resmi. Dipakai di data Google (schema) agar mesin pencari dan agen AI tahu akun mana yang milik Danova.</p>
+        </div>
+        <div style="padding: 24px; display: grid; gap: 20px;">
+            <div class="field" style="margin-bottom: 0;">
+                <label for="social-instagram">Instagram</label>
+                <input type="url" id="social-instagram" name="settings[social.instagram]" value="{{ $getValue('social.instagram', '') }}" placeholder="https://www.instagram.com/akun-anda" />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+                <label for="social-facebook">Facebook</label>
+                <input type="url" id="social-facebook" name="settings[social.facebook]" value="{{ $getValue('social.facebook', '') }}" placeholder="https://www.facebook.com/halaman-anda" />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+                <label for="social-linkedin">LinkedIn</label>
+                <input type="url" id="social-linkedin" name="settings[social.linkedin]" value="{{ $getValue('social.linkedin', '') }}" placeholder="https://www.linkedin.com/company/nama-anda" />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+                <label for="social-tiktok">TikTok</label>
+                <input type="url" id="social-tiktok" name="settings[social.tiktok]" value="{{ $getValue('social.tiktok', '') }}" placeholder="https://www.tiktok.com/@akun-anda" />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+                <label for="social-youtube">YouTube</label>
+                <input type="url" id="social-youtube" name="settings[social.youtube]" value="{{ $getValue('social.youtube', '') }}" placeholder="https://www.youtube.com/@channel-anda" />
+            </div>
+        </div>
+    </div>
+    <div class="card" style="margin-bottom: 24px;">
+        <div style="padding: 24px; border-bottom: 1px solid var(--light-gray);">
             <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">Tim</h3>
             <p class="muted" style="font-size: 13px;">Tampil di halaman Tentang. Kalau kosong, bagian Tim disembunyikan.</p>
         </div>

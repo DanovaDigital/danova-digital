@@ -136,3 +136,34 @@
         });
     });
 })();
+
+// WebMCP: expose a few read-only tools to in-browser agents. They call the same
+// /mcp endpoint that serves the MCP server card, so answers match everywhere.
+(() => {
+    const mc = navigator.modelContext;
+    if (!mc || typeof mc.registerTool !== 'function') return;
+
+    const call = async (name, args) => {
+        const res = await fetch('/mcp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args || {} } }),
+        });
+        const json = await res.json();
+        if (json.error) return { content: [{ type: 'text', text: json.error.message }], isError: true };
+        return json.result;
+    };
+
+    const tools = [
+        { name: 'get_business_info', description: 'Profil Danova Digital: deskripsi, email, WhatsApp, jam respons, kota, alamat, dan profil sosial.', inputSchema: { type: 'object', properties: {} } },
+        { name: 'list_projects', description: 'Daftar hasil karya (portofolio) Danova Digital yang sudah dipublikasikan.', inputSchema: { type: 'object', properties: {} } },
+        { name: 'get_project', description: 'Detail satu hasil karya: klien, bidang, tantangan, solusi, dan fitur.', inputSchema: { type: 'object', properties: { slug: { type: 'string', description: 'Slug karya dari list_projects.' } }, required: ['slug'] } },
+        { name: 'get_whatsapp_link', description: 'Buat tautan WhatsApp untuk menghubungi Danova, dengan pesan awal opsional. Hanya membuat tautan, tidak mengirim pesan.', inputSchema: { type: 'object', properties: { message: { type: 'string', description: 'Pesan awal (opsional).' } } } },
+    ];
+
+    tools.forEach((tool) => {
+        try {
+            mc.registerTool({ ...tool, annotations: { readOnlyHint: true }, execute: (args) => call(tool.name, args) });
+        } catch (e) { /* already registered or API changed: the page works without it */ }
+    });
+})();

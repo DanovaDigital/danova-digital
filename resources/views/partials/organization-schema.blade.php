@@ -16,14 +16,26 @@
     if (!empty($organizationPhone)) {
         $organization['telephone'] = $organizationPhone;
     }
-    // Address is only published once the owner fills it in (site settings: contact.address / contact.city).
-    if (!empty($organizationAddress) || !empty($organizationCity)) {
-        $organization['address'] = array_filter([
-            '@type' => 'PostalAddress',
-            'streetAddress' => $organizationAddress ?? null,
-            'addressLocality' => $organizationCity ?? null,
-            'addressCountry' => 'ID',
+    // Street and city are published only once the owner fills them in (site settings: contact.address / contact.city).
+    // Country is always known, so the address node is never empty.
+    $organization['address'] = array_filter([
+        '@type' => 'PostalAddress',
+        'streetAddress' => $organizationAddress ?? null,
+        'addressLocality' => $organizationCity ?? null,
+        'addressCountry' => 'ID',
+    ]);
+    if (!empty($organizationEmail) || !empty($organizationPhone)) {
+        $organization['contactPoint'] = array_filter([
+            '@type' => 'ContactPoint',
+            'contactType' => 'customer support',
+            'email' => $organizationEmail ?? null,
+            'telephone' => $organizationPhone ?? null,
+            'availableLanguage' => ['id', 'en'],
         ]);
+    }
+    // Social/directory profiles from admin settings (social.*); omitted until at least one is filled in.
+    if (!empty($organizationSameAs)) {
+        $organization['sameAs'] = array_values($organizationSameAs);
     }
     $schema = [
         '@context' => 'https://schema.org',

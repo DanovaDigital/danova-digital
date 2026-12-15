@@ -24,6 +24,11 @@ class LandingPageController extends Controller
         return view('pages.tentang', $this->shared());
     }
 
+    public function syarat(): View
+    {
+        return view('pages.syarat', $this->shared());
+    }
+
     private function shared(): array
     {
         return ['settings' => SiteSetting::query()->get()->keyBy('key')];

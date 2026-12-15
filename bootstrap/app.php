@@ -19,9 +19,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin.auth' => \App\Http\Middleware\AdminSessionAuth::class,
         ]);
 
+        // The MCP endpoint is called by agents, not browsers, so it has no CSRF token.
+        $middleware->validateCsrfTokens(except: ['mcp']);
+
         // Add analytics tracking to web middleware group
         $middleware->web(append: [
             \App\Http\Middleware\SecurityHeaders::class,
+            \App\Http\Middleware\AgentReady::class,
             \App\Http\Middleware\TrackPageView::class,
         ]);
     })

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AgentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DocumentController;
@@ -21,6 +22,8 @@ Route::get('/', [LandingPageController::class, 'home'])->name('landing');
 Route::permanentRedirect('/umkm', '/');
 Route::permanentRedirect('/bisnis', '/');
 Route::get('/tentang', [LandingPageController::class, 'tentang'])->name('tentang');
+Route::get('/syarat', [LandingPageController::class, 'syarat'])->name('syarat');
+Route::redirect('/kontak', '/tentang#kontak', 301)->name('kontak');
 Route::post('/track', [TrackController::class, 'store'])->middleware('throttle:60,1')->name('track');
 Route::post('/brief', [LeadController::class, 'store'])->middleware('throttle:12,1')->name('brief.store');
 
@@ -31,7 +34,7 @@ Route::get('/sitemap.xml', function () {
     $now = now()->toAtomString();
 
     $urls = [];
-    foreach (['/' => '1.0', '/tentang' => '0.6'] as $path => $priority) {
+    foreach (['/' => '1.0', '/tentang' => '0.6', '/syarat' => '0.3'] as $path => $priority) {
         $urls[] = [
             'loc' => $baseUrl . $path,
             'lastmod' => $now,
@@ -54,6 +57,12 @@ Route::get('/sitemap.xml', function () {
     return response($xml, 200)
         ->header('Content-Type', 'application/xml; charset=UTF-8');
 })->name('sitemap');
+
+// Agent-facing: llms.txt, MCP server card and a small read-only MCP endpoint.
+Route::get('/llms.txt', [AgentController::class, 'llms'])->name('llms');
+Route::get('/.well-known/mcp/server-card.json', [AgentController::class, 'serverCard'])->name('mcp.card');
+Route::post('/mcp', [AgentController::class, 'mcp'])->middleware('throttle:60,1')->name('mcp');
+Route::get('/mcp', fn () => response('', 405, ['Allow' => 'POST']));
 
 Route::get('/out/whatsapp', [OutboundController::class, 'whatsapp'])->name('out.whatsapp');
 Route::get('/out/email', [OutboundController::class, 'email'])->name('out.email');

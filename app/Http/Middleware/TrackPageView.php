@@ -35,7 +35,7 @@ class TrackPageView
         }
 
         // Exclude outbound tracking routes (these are tracked in analytics_events)
-        if ($request->is('out') || $request->is('out/*') || $request->is('track')) {
+        if ($request->is('out') || $request->is('out/*') || $request->is('track') || $request->is('llms.txt', 'mcp', '.well-known/*')) {
             return $response;
         }
 

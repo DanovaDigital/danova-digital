@@ -31,6 +31,7 @@
         'organizationPhone' => $waDigits ? '+' . $waDigits : null,
         'organizationCity' => $setting('contact.city'),
         'organizationAddress' => $setting('contact.address'),
+        'organizationSameAs' => \App\Support\SiteProfile::sameAs($settings->pluck('value')->all()),
     ])
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,7 +99,8 @@
                 <a href="{{ route('tentang') }}">Tentang kami</a>
                 <a href="{{ route('tentang') }}#cerita">Cerita kami</a>
                 @if ($hasTeam)<a href="{{ route('tentang') }}#tim">Tim</a>@endif
-                <a href="{{ route('tentang') }}#kontak">Kontak</a>
+                <a href="{{ route('kontak') }}">Kontak</a>
+                <a href="{{ route('syarat') }}">Syarat layanan</a>
             </nav>
             <div class="footer-col">
                 <h2>Hubungi</h2>
@@ -122,7 +124,7 @@
     @unless ($preview ?? false)
         <script>window.DANOVA = { track: @json(route('track', [], false)), gid: @json($ga4Id), mid: @json($metaPixelId) };</script>
     @endunless
-    <script defer src="{{ asset('js/site.js') }}?v=5"></script>
+    <script defer src="{{ asset('js/site.js') }}?v=6"></script>
 </body>
 
 </html>

@@ -17,6 +17,11 @@ class SiteSettingController extends Controller
         'contact.hours',
         'contact.city',
         'contact.address',
+        'social.instagram',
+        'social.facebook',
+        'social.linkedin',
+        'social.tiktok',
+        'social.youtube',
         'team.members',
         'tracking.ga4_id',
         'tracking.meta_pixel_id',
@@ -44,6 +49,11 @@ class SiteSettingController extends Controller
             ],
             'settings.*' => ['nullable', 'string', 'max:1500'],
             'settings.contact\.email' => ['nullable', 'email'],
+            'settings.social\.instagram' => ['nullable', 'url:https'],
+            'settings.social\.facebook' => ['nullable', 'url:https'],
+            'settings.social\.linkedin' => ['nullable', 'url:https'],
+            'settings.social\.tiktok' => ['nullable', 'url:https'],
+            'settings.social\.youtube' => ['nullable', 'url:https'],
         ]);
 
         $rows = [];
