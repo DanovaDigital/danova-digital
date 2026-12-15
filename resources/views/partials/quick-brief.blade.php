@@ -1,7 +1,7 @@
 {{-- Short 3-field brief. Saves to the existing leads table (POST /brief), then offers a prefilled WhatsApp link. --}}
 <div class="card form-card quick-brief" data-wa="https://wa.me/{{ $waDigits }}" data-context="{{ $context }}">
     <p class="form-title">Atau isi form singkat</p>
-    <form method="post" action="{{ route('brief.store', [], false) }}" novalidate>
+    <form toolname="kirim_brief" tooldescription="Kirim brief singkat ke Danova Digital: nama usaha, nomor WhatsApp, dan kebutuhan website. Danova akan menghubungi balik." method="post" action="{{ route('brief.store', [], false) }}" novalidate>
         @csrf
         <input type="hidden" name="draft_id" value="{{ \Illuminate\Support\Str::uuid() }}">
         <input type="hidden" name="service" value="{{ $service }}">

@@ -140,7 +140,7 @@
 // WebMCP: expose a few read-only tools to in-browser agents. They call the same
 // /mcp endpoint that serves the MCP server card, so answers match everywhere.
 (() => {
-    const mc = navigator.modelContext;
+    const mc = navigator.modelContext || navigator.modelContextTesting;
     if (!mc || typeof mc.registerTool !== 'function') return;
 
     const call = async (name, args) => {

@@ -24,6 +24,9 @@ Route::permanentRedirect('/bisnis', '/');
 Route::get('/tentang', [LandingPageController::class, 'tentang'])->name('tentang');
 Route::get('/syarat', [LandingPageController::class, 'syarat'])->name('syarat');
 Route::redirect('/kontak', '/tentang#kontak', 301)->name('kontak');
+// English aliases so agents and crawlers that look for /contact and /terms land on the right pages.
+Route::redirect('/contact', '/tentang#kontak', 301);
+Route::redirect('/terms', '/syarat', 301);
 Route::post('/track', [TrackController::class, 'store'])->middleware('throttle:60,1')->name('track');
 Route::post('/brief', [LeadController::class, 'store'])->middleware('throttle:12,1')->name('brief.store');
 
