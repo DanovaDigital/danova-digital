@@ -66,6 +66,12 @@ class AgentController extends Controller
     private function call(mixed $id, array $params): JsonResponse
     {
         $args = (array) ($params['arguments'] ?? []);
+        foreach (['slug', 'message'] as $key) {
+            if (isset($args[$key]) && !is_string($args[$key])) {
+                return $this->error($id, -32602, "Invalid arguments: {$key} must be a string");
+            }
+        }
+
         $data = match ($params['name'] ?? null) {
             'get_business_info' => SiteProfile::business(),
             'list_projects' => ['projects' => SiteProfile::projects()],

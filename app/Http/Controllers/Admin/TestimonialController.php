@@ -27,7 +27,7 @@ class TestimonialController extends Controller
             'sort_order' => ['nullable', 'integer'],
             'is_featured' => ['nullable', 'boolean'],
             'is_published' => ['nullable', 'boolean'],
-            'avatar_image' => ['nullable', 'file', 'image', 'max:5120'],
+            'avatar_image' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,gif,webp', 'extensions:jpg,jpeg,png,gif,webp', 'max:5120'],
             'name' => ['required', 'string', 'max:255'],
             'title' => ['nullable', 'string', 'max:255'],
             'quote' => ['required', 'string'],
@@ -37,9 +37,8 @@ class TestimonialController extends Controller
         // Handle avatar image upload
         $avatarImagePath = null;
         if ($request->hasFile('avatar_image')) {
-            $file = $request->file('avatar_image');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $avatarImagePath = $file->storeAs('images/testimonials', $filename, 'public');
+            // Random name, extension derived from the file content. Never trust the client's file name.
+            $avatarImagePath = $request->file('avatar_image')->store('images/testimonials', 'public');
         }
 
         Testimonial::create([
@@ -67,7 +66,7 @@ class TestimonialController extends Controller
             'sort_order' => ['nullable', 'integer'],
             'is_featured' => ['nullable', 'boolean'],
             'is_published' => ['nullable', 'boolean'],
-            'avatar_image' => ['nullable', 'file', 'image', 'max:5120'],
+            'avatar_image' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,gif,webp', 'extensions:jpg,jpeg,png,gif,webp', 'max:5120'],
             'name' => ['required', 'string', 'max:255'],
             'title' => ['nullable', 'string', 'max:255'],
             'quote' => ['required', 'string'],
@@ -82,9 +81,7 @@ class TestimonialController extends Controller
                 Storage::disk('public')->delete($testimonial->avatar_image);
             }
 
-            $file = $request->file('avatar_image');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $avatarImagePath = $file->storeAs('images/testimonials', $filename, 'public');
+            $avatarImagePath = $request->file('avatar_image')->store('images/testimonials', 'public');
         }
 
         $testimonial->update([

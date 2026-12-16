@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\PageView;
 use App\Models\Visitor;
 use App\Models\Project;
+use App\Support\AnalyticsInput;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -39,6 +40,14 @@ class TrackPageView
             return $response;
         }
 
+        // A failed analytics write is reported, but the page is still served.
+        rescue(fn () => $this->record($request, $response));
+
+        return $response;
+    }
+
+    private function record(Request $request, Response $response): void
+    {
         // Get or create visitor token
         $visitorToken = $request->cookie('visitor_id');
         if (!$visitorToken) {
@@ -52,9 +61,9 @@ class TrackPageView
         // Update visitor metadata on first visit
         if ($visitor->wasRecentlyCreated) {
             $visitor->update([
-                'first_referrer' => $request->header('referer'),
-                'first_referrer_domain' => $this->extractDomain($request->header('referer')),
-                'user_agent' => $request->userAgent(),
+                'first_referrer' => AnalyticsInput::text($request->header('referer'), 500),
+                'first_referrer_domain' => AnalyticsInput::text($this->extractDomain($request->header('referer')), 255),
+                'user_agent' => AnalyticsInput::text($request->userAgent(), 500),
                 'device_type' => $this->detectDeviceType($request->userAgent()),
             ]);
         } else {
@@ -92,23 +101,21 @@ class TrackPageView
             'session_id_hash' => $this->getSessionHash($request),
             'method' => $request->method(),
             'status_code' => $response->getStatusCode(),
-            'path' => $request->path(),
+            'path' => AnalyticsInput::text($request->path(), 500),
             'route_name' => $routeName,
             'page_type' => $pageType,
-            'page_key' => $pageKey,
+            'page_key' => AnalyticsInput::text($pageKey, 255),
             'project_id' => $projectId,
-            'referrer' => $request->header('referer'),
-            'referrer_domain' => $this->extractDomain($request->header('referer')),
-            'utm_source' => $request->query('utm_source'),
-            'utm_medium' => $request->query('utm_medium'),
-            'utm_campaign' => $request->query('utm_campaign'),
-            'utm_term' => $request->query('utm_term'),
-            'utm_content' => $request->query('utm_content'),
+            'referrer' => AnalyticsInput::text($request->header('referer'), 500),
+            'referrer_domain' => AnalyticsInput::text($this->extractDomain($request->header('referer')), 255),
+            'utm_source' => AnalyticsInput::text($request->query('utm_source'), 100),
+            'utm_medium' => AnalyticsInput::text($request->query('utm_medium'), 100),
+            'utm_campaign' => AnalyticsInput::text($request->query('utm_campaign'), 100),
+            'utm_term' => AnalyticsInput::text($request->query('utm_term'), 100),
+            'utm_content' => AnalyticsInput::text($request->query('utm_content'), 100),
             'ip_hash' => $this->hashIp($request->ip()),
-            'user_agent' => $request->userAgent(),
+            'user_agent' => AnalyticsInput::text($request->userAgent(), 500),
         ]);
-
-        return $response;
     }
 
     /**

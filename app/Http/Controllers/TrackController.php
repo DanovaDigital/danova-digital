@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AnalyticsEvent;
 use App\Models\Visitor;
+use App\Support\AnalyticsInput;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
@@ -46,10 +47,10 @@ class TrackController extends Controller
             'event_name' => $data['event'],
             'context' => $data['context'] ?? null,
             'project_id' => $data['project_id'] ?? null,
-            'referrer' => $referer,
-            'referrer_domain' => $referer ? parse_url($referer, PHP_URL_HOST) : null,
+            'referrer' => AnalyticsInput::text($referer, 500),
+            'referrer_domain' => AnalyticsInput::text($referer ? parse_url($referer, PHP_URL_HOST) : null, 255),
             'ip_hash' => $request->ip() ? hash('sha256', $request->ip() . config('app.key')) : null,
-            'user_agent' => $request->userAgent(),
+            'user_agent' => AnalyticsInput::text($request->userAgent(), 500),
         ]);
 
         return response()->noContent();

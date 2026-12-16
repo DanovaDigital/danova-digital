@@ -73,7 +73,7 @@ class ProjectController extends Controller
             'live_url' => ['nullable', 'url', 'max:255'],
             'year' => ['nullable', 'string', 'max:255'],
             'duration' => ['nullable', 'string', 'max:255'],
-            'hero_image' => ['nullable', 'file', 'image', 'max:10240'],
+            'hero_image' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,gif,webp', 'extensions:jpg,jpeg,png,gif,webp', 'max:10240'],
             'hero_image_url' => ['nullable', 'string'],
             'challenge' => ['nullable', 'string'],
             'solution' => ['nullable', 'string'],
@@ -123,9 +123,8 @@ class ProjectController extends Controller
             return null;
         }
 
-        $file = $request->file('hero_image');
-
-        return $file->storeAs('images/projects', time() . '_' . $file->getClientOriginalName(), 'public');
+        // Random name, extension derived from the file content. Never trust the client's file name.
+        return $request->file('hero_image')->store('images/projects', 'public');
     }
 
     private function deleteHeroImage(Project $project): void

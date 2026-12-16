@@ -3,14 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Models\AnalyticsEvent;
+use App\Models\PricingPlan;
+use App\Models\Project;
 use App\Models\SiteSetting;
 use App\Models\Visitor;
+use App\Support\AnalyticsInput;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
 class OutboundController extends Controller
 {
+    /** Clicks recorded per IP per minute, across all /out routes. Redirects themselves are never blocked. */
+    private const MAX_RECORDED_PER_MINUTE = 30;
+
     public function whatsapp(Request $request): RedirectResponse
     {
         $settings = SiteSetting::query()->get()->keyBy('key');
@@ -79,8 +86,8 @@ class OutboundController extends Controller
         $whatsappNumber = (string) $setting('contact.whatsapp', '6285111044812');
         $whatsappNumberDigits = SiteSetting::normalizeWhatsappNumber($whatsappNumber);
 
-        $packageName = (string) $request->query('package', '');
-        $packagePrice = (string) $request->query('price', '');
+        $packageName = AnalyticsInput::text($request->query('package'), 255) ?? '';
+        $packagePrice = AnalyticsInput::text($request->query('price'), 255) ?? '';
 
         $message = 'Hi Danova, saya tertarik dengan paket ' . $packageName . ' (' . $packagePrice . ').\n\n'
             . 'Nama:\n'
@@ -103,6 +110,16 @@ class OutboundController extends Controller
 
     private function trackOutboundEvent(Request $request, string $eventName, string $targetUrl, array $extra = []): void
     {
+        // Analytics must never stop a visitor from reaching WhatsApp or email.
+        rescue(fn () => RateLimiter::attempt(
+            'outbound-tracking:' . $request->ip(),
+            self::MAX_RECORDED_PER_MINUTE,
+            fn () => $this->recordOutboundEvent($request, $eventName, $extra),
+        ));
+    }
+
+    private function recordOutboundEvent(Request $request, string $eventName, array $extra): void
+    {
         $deviceType = $this->detectDeviceType($request->userAgent());
         if ($deviceType === 'bot') {
             return;
@@ -117,26 +134,17 @@ class OutboundController extends Controller
         $visitor = Visitor::findOrCreateByToken($visitorToken);
         if ($visitor->wasRecentlyCreated) {
             $visitor->update([
-                'first_referrer' => $request->header('referer'),
-                'first_referrer_domain' => $this->extractDomain($request->header('referer')),
-                'user_agent' => $request->userAgent(),
+                'first_referrer' => AnalyticsInput::text($request->header('referer'), 500),
+                'first_referrer_domain' => AnalyticsInput::text($this->extractDomain($request->header('referer')), 255),
+                'user_agent' => AnalyticsInput::text($request->userAgent(), 500),
                 'device_type' => $deviceType,
             ]);
         } else {
             $visitor->updateLastSeen();
         }
 
-        $context = $request->query('context');
-
-        $projectId = $request->query('project_id');
-        if (!is_numeric($projectId)) {
-            $projectId = null;
-        }
-
-        $pricingPlanId = $extra['pricing_plan_id'] ?? null;
-        if (!is_numeric($pricingPlanId)) {
-            $pricingPlanId = null;
-        }
+        $projectId = AnalyticsInput::existingId(Project::class, $request->query('project_id'));
+        $pricingPlanId = AnalyticsInput::existingId(PricingPlan::class, $extra['pricing_plan_id'] ?? null);
 
         AnalyticsEvent::create([
             'occurred_at' => now(),
@@ -145,20 +153,20 @@ class OutboundController extends Controller
             'session_id_hash' => $this->getSessionHash($request),
             'event_type' => 'outbound',
             'event_name' => $eventName,
-            'context' => is_string($context) && $context !== '' ? $context : null,
+            'context' => AnalyticsInput::text($request->query('context'), 100),
             'project_id' => $projectId,
             'pricing_plan_id' => $pricingPlanId,
             'package_name' => $extra['package_name'] ?? null,
             'package_price' => $extra['package_price'] ?? null,
-            'referrer' => $request->header('referer'),
-            'referrer_domain' => $this->extractDomain($request->header('referer')),
-            'utm_source' => $request->query('utm_source'),
-            'utm_medium' => $request->query('utm_medium'),
-            'utm_campaign' => $request->query('utm_campaign'),
-            'utm_term' => $request->query('utm_term'),
-            'utm_content' => $request->query('utm_content'),
+            'referrer' => AnalyticsInput::text($request->header('referer'), 500),
+            'referrer_domain' => AnalyticsInput::text($this->extractDomain($request->header('referer')), 255),
+            'utm_source' => AnalyticsInput::text($request->query('utm_source'), 100),
+            'utm_medium' => AnalyticsInput::text($request->query('utm_medium'), 100),
+            'utm_campaign' => AnalyticsInput::text($request->query('utm_campaign'), 100),
+            'utm_term' => AnalyticsInput::text($request->query('utm_term'), 100),
+            'utm_content' => AnalyticsInput::text($request->query('utm_content'), 100),
             'ip_hash' => $this->hashIp($request->ip()),
-            'user_agent' => $request->userAgent(),
+            'user_agent' => AnalyticsInput::text($request->userAgent(), 500),
         ]);
     }
 
